@@ -1,0 +1,241 @@
+{
+ "sheet": "buildings",
+ "source": "village_assets/buildings/buildings_sheet.png",
+ "mode": "auto",
+ "rows": [
+  4,
+  4,
+  1,
+  3
+ ],
+ "count": 13,
+ "key": {
+  "predicate": "R>110 and B>110 and G<R-35 and G<B-35",
+  "erode_px": 1,
+  "note": "baked purple shadow ellipses and dark grid lines fall inside the same predicate and go with the key"
+ },
+ "cells": [
+  {
+   "name": "cottage_small",
+   "row": 0,
+   "col": 0,
+   "file": "buildings/cottage_small.png",
+   "crop": [
+    28,
+    32,
+    193,
+    216
+   ],
+   "baseline": [
+    96,
+    216
+   ],
+   "opaque_px": 27614
+  },
+  {
+   "name": "cottage_large",
+   "row": 0,
+   "col": 1,
+   "file": "buildings/cottage_large.png",
+   "crop": [
+    290,
+    21,
+    187,
+    246
+   ],
+   "baseline": [
+    93,
+    246
+   ],
+   "opaque_px": 33515
+  },
+  {
+   "name": "chapel",
+   "row": 0,
+   "col": 2,
+   "file": "buildings/chapel.png",
+   "crop": [
+    555,
+    7,
+    142,
+    278
+   ],
+   "baseline": [
+    71,
+    278
+   ],
+   "opaque_px": 26509
+  },
+  {
+   "name": "cottage_dark",
+   "row": 0,
+   "col": 3,
+   "file": "buildings/cottage_dark.png",
+   "crop": [
+    810,
+    58,
+    141,
+    236
+   ],
+   "baseline": [
+    70,
+    236
+   ],
+   "opaque_px": 25330
+  },
+  {
+   "name": "cottage_green",
+   "row": 1,
+   "col": 0,
+   "file": "buildings/cottage_green.png",
+   "crop": [
+    48,
+    301,
+    167,
+    258
+   ],
+   "baseline": [
+    83,
+    258
+   ],
+   "opaque_px": 32508
+  },
+  {
+   "name": "forge",
+   "row": 1,
+   "col": 1,
+   "file": "buildings/forge.png",
+   "crop": [
+    268,
+    286,
+    213,
+    265
+   ],
+   "baseline": [
+    106,
+    265
+   ],
+   "opaque_px": 36547
+  },
+  {
+   "name": "watermill",
+   "row": 1,
+   "col": 2,
+   "file": "buildings/watermill.png",
+   "crop": [
+    543,
+    307,
+    219,
+    275
+   ],
+   "baseline": [
+    109,
+    275
+   ],
+   "opaque_px": 42991
+  },
+  {
+   "name": "water_wheel",
+   "row": 1,
+   "col": 2,
+   "file": "buildings/water_wheel.png",
+   "crop": [
+    543,
+    367,
+    74,
+    190
+   ],
+   "baseline": [
+    37,
+    190
+   ],
+   "opaque_px": 10339,
+   "derived_from": "watermill"
+  },
+  {
+   "name": "windmill",
+   "row": 1,
+   "col": 3,
+   "file": "buildings/windmill.png",
+   "crop": [
+    808,
+    334,
+    178,
+    228
+   ],
+   "baseline": [
+    89,
+    228
+   ],
+   "opaque_px": 21044
+  },
+  {
+   "name": "hobbit_double",
+   "row": 2,
+   "col": 0,
+   "file": "buildings/hobbit_double.png",
+   "crop": [
+    31,
+    590,
+    647,
+    174
+   ],
+   "baseline": [
+    323,
+    174
+   ],
+   "opaque_px": 80801
+  },
+  {
+   "name": "hobbit_single",
+   "row": 3,
+   "col": 0,
+   "file": "buildings/hobbit_single.png",
+   "crop": [
+    17,
+    808,
+    369,
+    193
+   ],
+   "baseline": [
+    184,
+    193
+   ],
+   "opaque_px": 50300
+  },
+  {
+   "name": "bakery",
+   "row": 3,
+   "col": 1,
+   "file": "buildings/bakery.png",
+   "crop": [
+    439,
+    788,
+    243,
+    197
+   ],
+   "baseline": [
+    121,
+    197
+   ],
+   "opaque_px": 37287
+  },
+  {
+   "name": "barn",
+   "row": 3,
+   "col": 2,
+   "file": "buildings/barn.png",
+   "crop": [
+    762,
+    765,
+    211,
+    219
+   ],
+   "baseline": [
+    105,
+    219
+   ],
+   "opaque_px": 32450
+  }
+ ]
+}

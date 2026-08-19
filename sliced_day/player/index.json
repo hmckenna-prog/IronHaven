@@ -1,0 +1,291 @@
+{
+ "sheet": "player",
+ "source": "village_assets/characters/player_sheet.png",
+ "mode": "bands",
+ "rows": [
+  4,
+  4,
+  5,
+  3
+ ],
+ "count": 16,
+ "key": {
+  "predicate": "R>110 and B>110 and G<R-35 and G<B-35",
+  "erode_px": 1,
+  "note": "baked purple shadow ellipses and dark grid lines fall inside the same predicate and go with the key"
+ },
+ "cells": [
+  {
+   "name": "idle_front_0",
+   "row": 0,
+   "col": 0,
+   "file": "player/idle_front_0.png",
+   "crop": [
+    55,
+    32,
+    175,
+    269
+   ],
+   "baseline": [
+    87,
+    269
+   ],
+   "opaque_px": 26718
+  },
+  {
+   "name": "idle_front_1",
+   "row": 0,
+   "col": 1,
+   "file": "player/idle_front_1.png",
+   "crop": [
+    309,
+    32,
+    175,
+    270
+   ],
+   "baseline": [
+    87,
+    270
+   ],
+   "opaque_px": 26755
+  },
+  {
+   "name": "idle_front_2",
+   "row": 0,
+   "col": 2,
+   "file": "player/idle_front_2.png",
+   "crop": [
+    569,
+    32,
+    133,
+    270
+   ],
+   "baseline": [
+    66,
+    270
+   ],
+   "opaque_px": 23047
+  },
+  {
+   "name": "idle_front_3",
+   "row": 0,
+   "col": 3,
+   "file": "player/idle_front_3.png",
+   "crop": [
+    815,
+    32,
+    173,
+    270
+   ],
+   "baseline": [
+    86,
+    270
+   ],
+   "opaque_px": 26745
+  },
+  {
+   "name": "walk_side_0",
+   "row": 1,
+   "col": 0,
+   "file": "player/walk_side_0.png",
+   "crop": [
+    85,
+    318,
+    80,
+    188
+   ],
+   "baseline": [
+    40,
+    188
+   ],
+   "opaque_px": 10581
+  },
+  {
+   "name": "walk_side_1",
+   "row": 1,
+   "col": 1,
+   "file": "player/walk_side_1.png",
+   "crop": [
+    336,
+    318,
+    88,
+    188
+   ],
+   "baseline": [
+    44,
+    188
+   ],
+   "opaque_px": 10733
+  },
+  {
+   "name": "walk_side_2",
+   "row": 1,
+   "col": 2,
+   "file": "player/walk_side_2.png",
+   "crop": [
+    597,
+    318,
+    100,
+    188
+   ],
+   "baseline": [
+    50,
+    188
+   ],
+   "opaque_px": 10791
+  },
+  {
+   "name": "walk_side_3",
+   "row": 1,
+   "col": 3,
+   "file": "player/walk_side_3.png",
+   "crop": [
+    846,
+    318,
+    97,
+    189
+   ],
+   "baseline": [
+    48,
+    189
+   ],
+   "opaque_px": 11197
+  },
+  {
+   "name": "back_0",
+   "row": 2,
+   "col": 0,
+   "file": "player/back_0.png",
+   "crop": [
+    48,
+    521,
+    111,
+    172
+   ],
+   "baseline": [
+    55,
+    172
+   ],
+   "opaque_px": 11265
+  },
+  {
+   "name": "back_1",
+   "row": 2,
+   "col": 1,
+   "file": "player/back_1.png",
+   "crop": [
+    251,
+    521,
+    88,
+    172
+   ],
+   "baseline": [
+    44,
+    172
+   ],
+   "opaque_px": 9887
+  },
+  {
+   "name": "back_2",
+   "row": 2,
+   "col": 2,
+   "file": "player/back_2.png",
+   "crop": [
+    425,
+    521,
+    110,
+    172
+   ],
+   "baseline": [
+    55,
+    172
+   ],
+   "opaque_px": 11011
+  },
+  {
+   "name": "back_3",
+   "row": 2,
+   "col": 3,
+   "file": "player/back_3.png",
+   "crop": [
+    625,
+    521,
+    111,
+    172
+   ],
+   "baseline": [
+    55,
+    172
+   ],
+   "opaque_px": 11177
+  },
+  {
+   "name": "hero",
+   "row": 2,
+   "col": 4,
+   "file": "player/hero.png",
+   "crop": [
+    754,
+    521,
+    256,
+    482
+   ],
+   "baseline": [
+    128,
+    482
+   ],
+   "opaque_px": 62388
+  },
+  {
+   "name": "portrait_neutral",
+   "row": 3,
+   "col": 0,
+   "file": "player/portrait_neutral.png",
+   "crop": [
+    26,
+    725,
+    213,
+    277
+   ],
+   "baseline": [
+    106,
+    277
+   ],
+   "opaque_px": 47652
+  },
+  {
+   "name": "portrait_talking",
+   "row": 3,
+   "col": 1,
+   "file": "player/portrait_talking.png",
+   "crop": [
+    265,
+    725,
+    219,
+    278
+   ],
+   "baseline": [
+    109,
+    278
+   ],
+   "opaque_px": 48021
+  },
+  {
+   "name": "portrait_grinning",
+   "row": 3,
+   "col": 2,
+   "file": "player/portrait_grinning.png",
+   "crop": [
+    531,
+    725,
+    214,
+    277
+   ],
+   "baseline": [
+    107,
+    277
+   ],
+   "opaque_px": 47707
+  }
+ ]
+}

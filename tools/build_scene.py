@@ -13,6 +13,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import scaling
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # terrain.json's ground grid is characters; its legend is keyed by name.
@@ -148,37 +151,15 @@ def sprite_index():
     return out
 
 
-def target_size(key, sprites, scales, category, footprint_w=None):
-    """Pixel size a sprite should be drawn at, from style/asset_scales.json."""
-    ts = 32
+def target_size(key, sprites, scales, category, footprint=None):
+    """Pixel size a sprite is drawn at. Delegates to tools/scaling so the game
+    and the art pipeline can never disagree about a sprite's size."""
     sp = sprites.get(key)
     if not sp:
         return None
-    base = os.path.basename(key)
-    rule = None
-    table = scales.get(category, {})
-    # longest matching prefix wins, so "market_stall_red" picks up
-    # "market_stall" and "cottage_small" is not confused with "cottage"
-    for name in sorted(table, key=len, reverse=True):
-        if base == name or base.startswith(name):
-            rule = table[name]
-            break
-    if rule is None:
-        if category == "buildings" and footprint_w:
-            rule = ["w", float(footprint_w)]
-        else:
-            d = scales["defaults"].get(category, ["w", 1.0])
-            rule = d if isinstance(d, list) else ["w", 1.0]
-    if rule == "footprint_w":
-        rule = ["w", float(footprint_w or 1)]
-    dim, n = rule[0], float(rule[1])
-    if dim == "w":
-        w = max(1, int(round(n * ts)))
-        h = max(1, int(round(sp["h"] * w / sp["w"])))
-    else:
-        h = max(1, int(round(n * ts)))
-        w = max(1, int(round(sp["w"] * h / sp["h"])))
-    return [w, h]
+    sheet, name = key.split("/", 1)
+    rule = scaling.rule_for(sheet, name, scales, footprint)
+    return list(scaling.size_for(sp["w"], sp["h"], rule))
 
 
 def build():
@@ -233,7 +214,7 @@ def build():
         if b.get("door"):
             dx, dy = b["door"]
             blocked[dy][dx] = False
-        size = target_size(key, sprites, scales, "buildings", fw) if key else None
+        size = target_size(key, sprites, scales, "buildings", (fw, fh)) if key else None
         if key and key not in sprites:
             warnings.append("building %s: missing sprite %s" % (b["id"], key))
         add({

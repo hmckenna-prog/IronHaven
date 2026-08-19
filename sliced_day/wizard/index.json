@@ -1,0 +1,291 @@
+{
+ "sheet": "wizard",
+ "source": "village_assets/characters/wizard_keith_sheet.png",
+ "mode": "bands",
+ "rows": [
+  4,
+  4,
+  4,
+  4
+ ],
+ "count": 16,
+ "key": {
+  "predicate": "R>110 and B>110 and G<R-35 and G<B-35",
+  "erode_px": 1,
+  "note": "baked purple shadow ellipses and dark grid lines fall inside the same predicate and go with the key"
+ },
+ "cells": [
+  {
+   "name": "idle_front_0",
+   "row": 0,
+   "col": 0,
+   "file": "wizard/idle_front_0.png",
+   "crop": [
+    40,
+    11,
+    190,
+    291
+   ],
+   "baseline": [
+    95,
+    291
+   ],
+   "opaque_px": 31292
+  },
+  {
+   "name": "idle_front_1",
+   "row": 0,
+   "col": 1,
+   "file": "wizard/idle_front_1.png",
+   "crop": [
+    296,
+    17,
+    188,
+    284
+   ],
+   "baseline": [
+    94,
+    284
+   ],
+   "opaque_px": 31030
+  },
+  {
+   "name": "idle_front_2",
+   "row": 0,
+   "col": 2,
+   "file": "wizard/idle_front_2.png",
+   "crop": [
+    552,
+    11,
+    162,
+    290
+   ],
+   "baseline": [
+    81,
+    290
+   ],
+   "opaque_px": 27348
+  },
+  {
+   "name": "idle_front_3",
+   "row": 0,
+   "col": 3,
+   "file": "wizard/idle_front_3.png",
+   "crop": [
+    800,
+    11,
+    189,
+    290
+   ],
+   "baseline": [
+    94,
+    290
+   ],
+   "opaque_px": 31181
+  },
+  {
+   "name": "walk_side_0",
+   "row": 1,
+   "col": 0,
+   "file": "wizard/walk_side_0.png",
+   "crop": [
+    72,
+    316,
+    115,
+    190
+   ],
+   "baseline": [
+    57,
+    190
+   ],
+   "opaque_px": 10940
+  },
+  {
+   "name": "walk_side_1",
+   "row": 1,
+   "col": 1,
+   "file": "wizard/walk_side_1.png",
+   "crop": [
+    322,
+    316,
+    114,
+    190
+   ],
+   "baseline": [
+    57,
+    190
+   ],
+   "opaque_px": 11255
+  },
+  {
+   "name": "walk_side_2",
+   "row": 1,
+   "col": 2,
+   "file": "wizard/walk_side_2.png",
+   "crop": [
+    584,
+    316,
+    115,
+    190
+   ],
+   "baseline": [
+    57,
+    190
+   ],
+   "opaque_px": 11065
+  },
+  {
+   "name": "walk_side_3",
+   "row": 1,
+   "col": 3,
+   "file": "wizard/walk_side_3.png",
+   "crop": [
+    834,
+    316,
+    112,
+    191
+   ],
+   "baseline": [
+    56,
+    191
+   ],
+   "opaque_px": 11349
+  },
+  {
+   "name": "back_0",
+   "row": 2,
+   "col": 0,
+   "file": "wizard/back_0.png",
+   "crop": [
+    48,
+    518,
+    203,
+    175
+   ],
+   "baseline": [
+    101,
+    175
+   ],
+   "opaque_px": 12997
+  },
+  {
+   "name": "back_1",
+   "row": 2,
+   "col": 1,
+   "file": "wizard/back_1.png",
+   "crop": [
+    251,
+    518,
+    249,
+    175
+   ],
+   "baseline": [
+    124,
+    175
+   ],
+   "opaque_px": 19857
+  },
+  {
+   "name": "back_2",
+   "row": 2,
+   "col": 2,
+   "file": "wizard/back_2.png",
+   "crop": [
+    500,
+    518,
+    235,
+    175
+   ],
+   "baseline": [
+    117,
+    175
+   ],
+   "opaque_px": 17183
+  },
+  {
+   "name": "back_3",
+   "row": 2,
+   "col": 3,
+   "file": "wizard/back_3.png",
+   "crop": [
+    769,
+    515,
+    228,
+    186
+   ],
+   "baseline": [
+    114,
+    186
+   ],
+   "opaque_px": 23030
+  },
+  {
+   "name": "portrait_wry",
+   "row": 3,
+   "col": 0,
+   "file": "wizard/portrait_wry.png",
+   "crop": [
+    3,
+    702,
+    248,
+    301
+   ],
+   "baseline": [
+    124,
+    301
+   ],
+   "opaque_px": 44925
+  },
+  {
+   "name": "portrait_talking",
+   "row": 3,
+   "col": 1,
+   "file": "wizard/portrait_talking.png",
+   "crop": [
+    251,
+    708,
+    249,
+    294
+   ],
+   "baseline": [
+    124,
+    294
+   ],
+   "opaque_px": 44317
+  },
+  {
+   "name": "portrait_laughing",
+   "row": 3,
+   "col": 2,
+   "file": "wizard/portrait_laughing.png",
+   "crop": [
+    500,
+    702,
+    248,
+    301
+   ],
+   "baseline": [
+    124,
+    301
+   ],
+   "opaque_px": 44775
+  },
+  {
+   "name": "hero",
+   "row": 3,
+   "col": 3,
+   "file": "wizard/hero.png",
+   "crop": [
+    748,
+    701,
+    249,
+    302
+   ],
+   "baseline": [
+    124,
+    302
+   ],
+   "opaque_px": 45222
+  }
+ ]
+}

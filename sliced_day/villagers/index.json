@@ -1,0 +1,462 @@
+{
+ "sheet": "villagers",
+ "source": "village_assets/characters/villagers_sheet.png",
+ "mode": "auto",
+ "rows": [
+  5,
+  5,
+  5,
+  5,
+  6
+ ],
+ "count": 26,
+ "key": {
+  "predicate": "R>110 and B>110 and G<R-35 and G<B-35",
+  "erode_px": 1,
+  "note": "baked purple shadow ellipses and dark grid lines fall inside the same predicate and go with the key"
+ },
+ "cells": [
+  {
+   "name": "farmer",
+   "row": 0,
+   "col": 0,
+   "file": "villagers/farmer.png",
+   "crop": [
+    54,
+    11,
+    119,
+    185
+   ],
+   "baseline": [
+    59,
+    185
+   ],
+   "opaque_px": 12032
+  },
+  {
+   "name": "basket_woman",
+   "row": 0,
+   "col": 1,
+   "file": "villagers/basket_woman.png",
+   "crop": [
+    267,
+    16,
+    106,
+    178
+   ],
+   "baseline": [
+    53,
+    178
+   ],
+   "opaque_px": 12197
+  },
+  {
+   "name": "smith",
+   "row": 0,
+   "col": 2,
+   "file": "villagers/smith.png",
+   "crop": [
+    462,
+    16,
+    103,
+    181
+   ],
+   "baseline": [
+    51,
+    181
+   ],
+   "opaque_px": 10642
+  },
+  {
+   "name": "baker",
+   "row": 0,
+   "col": 3,
+   "file": "villagers/baker.png",
+   "crop": [
+    667,
+    16,
+    102,
+    178
+   ],
+   "baseline": [
+    51,
+    178
+   ],
+   "opaque_px": 10770
+  },
+  {
+   "name": "innkeeper",
+   "row": 0,
+   "col": 4,
+   "file": "villagers/innkeeper.png",
+   "crop": [
+    861,
+    14,
+    116,
+    182
+   ],
+   "baseline": [
+    58,
+    182
+   ],
+   "opaque_px": 10712
+  },
+  {
+   "name": "angler",
+   "row": 1,
+   "col": 0,
+   "file": "villagers/angler.png",
+   "crop": [
+    17,
+    218,
+    136,
+    183
+   ],
+   "baseline": [
+    68,
+    183
+   ],
+   "opaque_px": 11047
+  },
+  {
+   "name": "elder_man",
+   "row": 1,
+   "col": 1,
+   "file": "villagers/elder_man.png",
+   "crop": [
+    255,
+    224,
+    102,
+    172
+   ],
+   "baseline": [
+    51,
+    172
+   ],
+   "opaque_px": 10105
+  },
+  {
+   "name": "elder_woman",
+   "row": 1,
+   "col": 2,
+   "file": "villagers/elder_woman.png",
+   "crop": [
+    472,
+    216,
+    81,
+    182
+   ],
+   "baseline": [
+    40,
+    182
+   ],
+   "opaque_px": 11049
+  },
+  {
+   "name": "monk",
+   "row": 1,
+   "col": 3,
+   "file": "villagers/monk.png",
+   "crop": [
+    670,
+    213,
+    97,
+    188
+   ],
+   "baseline": [
+    48,
+    188
+   ],
+   "opaque_px": 12570
+  },
+  {
+   "name": "guard",
+   "row": 1,
+   "col": 4,
+   "file": "villagers/guard.png",
+   "crop": [
+    859,
+    214,
+    115,
+    188
+   ],
+   "baseline": [
+    57,
+    188
+   ],
+   "opaque_px": 11735
+  },
+  {
+   "name": "elf_woman",
+   "row": 2,
+   "col": 0,
+   "file": "villagers/elf_woman.png",
+   "crop": [
+    62,
+    421,
+    83,
+    185
+   ],
+   "baseline": [
+    41,
+    185
+   ],
+   "opaque_px": 10018
+  },
+  {
+   "name": "elf_archer",
+   "row": 2,
+   "col": 1,
+   "file": "villagers/elf_archer.png",
+   "crop": [
+    265,
+    424,
+    118,
+    182
+   ],
+   "baseline": [
+    59,
+    182
+   ],
+   "opaque_px": 10687
+  },
+  {
+   "name": "halfling_man",
+   "row": 2,
+   "col": 2,
+   "file": "villagers/halfling_man.png",
+   "crop": [
+    467,
+    441,
+    90,
+    158
+   ],
+   "baseline": [
+    45,
+    158
+   ],
+   "opaque_px": 8734
+  },
+  {
+   "name": "halfling_baker",
+   "row": 2,
+   "col": 3,
+   "file": "villagers/halfling_baker.png",
+   "crop": [
+    678,
+    426,
+    79,
+    177
+   ],
+   "baseline": [
+    39,
+    177
+   ],
+   "opaque_px": 10933
+  },
+  {
+   "name": "shepherd",
+   "row": 2,
+   "col": 4,
+   "file": "villagers/shepherd.png",
+   "crop": [
+    848,
+    421,
+    126,
+    185
+   ],
+   "baseline": [
+    63,
+    185
+   ],
+   "opaque_px": 12808
+  },
+  {
+   "name": "grey_elder",
+   "row": 3,
+   "col": 0,
+   "file": "villagers/grey_elder.png",
+   "crop": [
+    55,
+    626,
+    95,
+    180
+   ],
+   "baseline": [
+    47,
+    180
+   ],
+   "opaque_px": 10554
+  },
+  {
+   "name": "woodcutter",
+   "row": 3,
+   "col": 1,
+   "file": "villagers/woodcutter.png",
+   "crop": [
+    232,
+    623,
+    130,
+    188
+   ],
+   "baseline": [
+    65,
+    188
+   ],
+   "opaque_px": 11738
+  },
+  {
+   "name": "herbalist",
+   "row": 3,
+   "col": 2,
+   "file": "villagers/herbalist.png",
+   "crop": [
+    470,
+    626,
+    108,
+    183
+   ],
+   "baseline": [
+    54,
+    183
+   ],
+   "opaque_px": 11871
+  },
+  {
+   "name": "scribe_woman",
+   "row": 3,
+   "col": 3,
+   "file": "villagers/scribe_woman.png",
+   "crop": [
+    654,
+    626,
+    100,
+    182
+   ],
+   "baseline": [
+    50,
+    182
+   ],
+   "opaque_px": 11557
+  },
+  {
+   "name": "water_carrier",
+   "row": 3,
+   "col": 4,
+   "file": "villagers/water_carrier.png",
+   "crop": [
+    879,
+    623,
+    105,
+    188
+   ],
+   "baseline": [
+    52,
+    188
+   ],
+   "opaque_px": 11731
+  },
+  {
+   "name": "child_runner",
+   "row": 4,
+   "col": 0,
+   "file": "villagers/child_runner.png",
+   "crop": [
+    39,
+    852,
+    114,
+    161
+   ],
+   "baseline": [
+    57,
+    161
+   ],
+   "opaque_px": 8641
+  },
+  {
+   "name": "child_hoop",
+   "row": 4,
+   "col": 1,
+   "file": "villagers/child_hoop.png",
+   "crop": [
+    209,
+    846,
+    128,
+    167
+   ],
+   "baseline": [
+    64,
+    167
+   ],
+   "opaque_px": 9865
+  },
+  {
+   "name": "child_sword",
+   "row": 4,
+   "col": 2,
+   "file": "villagers/child_sword.png",
+   "crop": [
+    380,
+    840,
+    123,
+    173
+   ],
+   "baseline": [
+    61,
+    173
+   ],
+   "opaque_px": 8905
+  },
+  {
+   "name": "child_cat",
+   "row": 4,
+   "col": 3,
+   "file": "villagers/child_cat.png",
+   "crop": [
+    534,
+    846,
+    110,
+    171
+   ],
+   "baseline": [
+    55,
+    171
+   ],
+   "opaque_px": 9142
+  },
+  {
+   "name": "child_toddler",
+   "row": 4,
+   "col": 4,
+   "file": "villagers/child_toddler.png",
+   "crop": [
+    731,
+    885,
+    74,
+    125
+   ],
+   "baseline": [
+    37,
+    125
+   ],
+   "opaque_px": 5459
+  },
+  {
+   "name": "child_net",
+   "row": 4,
+   "col": 5,
+   "file": "villagers/child_net.png",
+   "crop": [
+    859,
+    841,
+    128,
+    174
+   ],
+   "baseline": [
+    64,
+    174
+   ],
+   "opaque_px": 10444
+  }
+ ]
+}

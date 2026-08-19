@@ -1,0 +1,1262 @@
+{
+ "sheet": "props",
+ "source": "village_assets/props/props_sheet.png",
+ "mode": "auto",
+ "rows": [
+  15,
+  7,
+  9,
+  11,
+  18,
+  13
+ ],
+ "count": 73,
+ "key": {
+  "predicate": "R>110 and B>110 and G<R-35 and G<B-35",
+  "erode_px": 1,
+  "note": "baked purple shadow ellipses and dark grid lines fall inside the same predicate and go with the key"
+ },
+ "cells": [
+  {
+   "name": "well",
+   "row": 0,
+   "col": 0,
+   "file": "props/well.png",
+   "crop": [
+    23,
+    16,
+    131,
+    162
+   ],
+   "baseline": [
+    65,
+    162
+   ],
+   "opaque_px": 15297
+  },
+  {
+   "name": "market_stall_red",
+   "row": 0,
+   "col": 1,
+   "file": "props/market_stall_red.png",
+   "crop": [
+    190,
+    19,
+    147,
+    151
+   ],
+   "baseline": [
+    73,
+    151
+   ],
+   "opaque_px": 15341
+  },
+  {
+   "name": "market_stall_blue",
+   "row": 0,
+   "col": 2,
+   "file": "props/market_stall_blue.png",
+   "crop": [
+    370,
+    19,
+    148,
+    152
+   ],
+   "baseline": [
+    74,
+    152
+   ],
+   "opaque_px": 18450
+  },
+  {
+   "name": "crate_apples",
+   "row": 0,
+   "col": 3,
+   "file": "props/crate_apples.png",
+   "crop": [
+    544,
+    23,
+    65,
+    68
+   ],
+   "baseline": [
+    32,
+    68
+   ],
+   "opaque_px": 3949
+  },
+  {
+   "name": "sack_grain",
+   "row": 0,
+   "col": 4,
+   "file": "props/sack_grain.png",
+   "crop": [
+    549,
+    109,
+    56,
+    67
+   ],
+   "baseline": [
+    28,
+    67
+   ],
+   "opaque_px": 3049
+  },
+  {
+   "name": "crate_cabbage",
+   "row": 0,
+   "col": 5,
+   "file": "props/crate_cabbage.png",
+   "crop": [
+    621,
+    22,
+    64,
+    69
+   ],
+   "baseline": [
+    32,
+    69
+   ],
+   "opaque_px": 4097
+  },
+  {
+   "name": "sack",
+   "row": 0,
+   "col": 6,
+   "file": "props/sack.png",
+   "crop": [
+    623,
+    107,
+    57,
+    69
+   ],
+   "baseline": [
+    28,
+    69
+   ],
+   "opaque_px": 2653
+  },
+  {
+   "name": "crate_carrot",
+   "row": 0,
+   "col": 7,
+   "file": "props/crate_carrot.png",
+   "crop": [
+    697,
+    25,
+    67,
+    58
+   ],
+   "baseline": [
+    33,
+    58
+   ],
+   "opaque_px": 3521
+  },
+  {
+   "name": "crate",
+   "row": 0,
+   "col": 8,
+   "file": "props/crate.png",
+   "crop": [
+    706,
+    104,
+    50,
+    74
+   ],
+   "baseline": [
+    25,
+    74
+   ],
+   "opaque_px": 3692
+  },
+  {
+   "name": "crate_slat",
+   "row": 0,
+   "col": 9,
+   "file": "props/crate_slat.png",
+   "crop": [
+    782,
+    111,
+    57,
+    65
+   ],
+   "baseline": [
+    28,
+    65
+   ],
+   "opaque_px": 3697
+  },
+  {
+   "name": "sack_b",
+   "row": 0,
+   "col": 10,
+   "file": "props/sack_b.png",
+   "crop": [
+    784,
+    25,
+    53,
+    63
+   ],
+   "baseline": [
+    26,
+    63
+   ],
+   "opaque_px": 2335
+  },
+  {
+   "name": "barrel",
+   "row": 0,
+   "col": 11,
+   "file": "props/barrel.png",
+   "crop": [
+    861,
+    16,
+    57,
+    74
+   ],
+   "baseline": [
+    28,
+    74
+   ],
+   "opaque_px": 3548
+  },
+  {
+   "name": "barrel_b",
+   "row": 0,
+   "col": 12,
+   "file": "props/barrel_b.png",
+   "crop": [
+    861,
+    102,
+    57,
+    76
+   ],
+   "baseline": [
+    28,
+    76
+   ],
+   "opaque_px": 3656
+  },
+  {
+   "name": "sack_c",
+   "row": 0,
+   "col": 13,
+   "file": "props/sack_c.png",
+   "crop": [
+    938,
+    19,
+    56,
+    69
+   ],
+   "baseline": [
+    28,
+    69
+   ],
+   "opaque_px": 2643
+  },
+  {
+   "name": "barrel_c",
+   "row": 0,
+   "col": 14,
+   "file": "props/barrel_c.png",
+   "crop": [
+    938,
+    102,
+    56,
+    76
+   ],
+   "baseline": [
+    28,
+    76
+   ],
+   "opaque_px": 3639
+  },
+  {
+   "name": "hay_cart",
+   "row": 1,
+   "col": 0,
+   "file": "props/hay_cart.png",
+   "crop": [
+    21,
+    197,
+    168,
+    108
+   ],
+   "baseline": [
+    84,
+    108
+   ],
+   "opaque_px": 11618
+  },
+  {
+   "name": "haystack",
+   "row": 1,
+   "col": 1,
+   "file": "props/haystack.png",
+   "crop": [
+    210,
+    184,
+    129,
+    124
+   ],
+   "baseline": [
+    64,
+    124
+   ],
+   "opaque_px": 11315
+  },
+  {
+   "name": "woodpile",
+   "row": 1,
+   "col": 2,
+   "file": "props/woodpile.png",
+   "crop": [
+    370,
+    200,
+    141,
+    86
+   ],
+   "baseline": [
+    70,
+    86
+   ],
+   "opaque_px": 8922
+  },
+  {
+   "name": "chopping_block",
+   "row": 1,
+   "col": 3,
+   "file": "props/chopping_block.png",
+   "crop": [
+    544,
+    201,
+    73,
+    85
+   ],
+   "baseline": [
+    36,
+    85
+   ],
+   "opaque_px": 3460
+  },
+  {
+   "name": "anvil",
+   "row": 1,
+   "col": 4,
+   "file": "props/anvil.png",
+   "crop": [
+    645,
+    219,
+    93,
+    58
+   ],
+   "baseline": [
+    46,
+    58
+   ],
+   "opaque_px": 3343
+  },
+  {
+   "name": "bellows",
+   "row": 1,
+   "col": 5,
+   "file": "props/bellows.png",
+   "crop": [
+    758,
+    201,
+    93,
+    85
+   ],
+   "baseline": [
+    46,
+    85
+   ],
+   "opaque_px": 3165
+  },
+  {
+   "name": "trough",
+   "row": 1,
+   "col": 6,
+   "file": "props/trough.png",
+   "crop": [
+    875,
+    221,
+    115,
+    49
+   ],
+   "baseline": [
+    57,
+    49
+   ],
+   "opaque_px": 5428
+  },
+  {
+   "name": "laundry_line",
+   "row": 2,
+   "col": 0,
+   "file": "props/laundry_line.png",
+   "crop": [
+    17,
+    325,
+    172,
+    95
+   ],
+   "baseline": [
+    86,
+    95
+   ],
+   "opaque_px": 5859
+  },
+  {
+   "name": "flower_planter",
+   "row": 2,
+   "col": 1,
+   "file": "props/flower_planter.png",
+   "crop": [
+    218,
+    340,
+    121,
+    84
+   ],
+   "baseline": [
+    60,
+    84
+   ],
+   "opaque_px": 8151
+  },
+  {
+   "name": "flower_planter_b",
+   "row": 2,
+   "col": 2,
+   "file": "props/flower_planter_b.png",
+   "crop": [
+    357,
+    336,
+    72,
+    88
+   ],
+   "baseline": [
+    36,
+    88
+   ],
+   "opaque_px": 4962
+  },
+  {
+   "name": "flower_pot",
+   "row": 2,
+   "col": 3,
+   "file": "props/flower_pot.png",
+   "crop": [
+    451,
+    332,
+    60,
+    92
+   ],
+   "baseline": [
+    30,
+    92
+   ],
+   "opaque_px": 3791
+  },
+  {
+   "name": "beehive",
+   "row": 2,
+   "col": 4,
+   "file": "props/beehive.png",
+   "crop": [
+    534,
+    313,
+    67,
+    113
+   ],
+   "baseline": [
+    33,
+    113
+   ],
+   "opaque_px": 5726
+  },
+  {
+   "name": "beehive_b",
+   "row": 2,
+   "col": 5,
+   "file": "props/beehive_b.png",
+   "crop": [
+    618,
+    313,
+    67,
+    113
+   ],
+   "baseline": [
+    33,
+    113
+   ],
+   "opaque_px": 5752
+  },
+  {
+   "name": "notice_board",
+   "row": 2,
+   "col": 6,
+   "file": "props/notice_board.png",
+   "crop": [
+    708,
+    319,
+    125,
+    108
+   ],
+   "baseline": [
+    62,
+    108
+   ],
+   "opaque_px": 10960
+  },
+  {
+   "name": "lantern_post",
+   "row": 2,
+   "col": 7,
+   "file": "props/lantern_post.png",
+   "crop": [
+    856,
+    299,
+    62,
+    137
+   ],
+   "baseline": [
+    31,
+    137
+   ],
+   "opaque_px": 3315
+  },
+  {
+   "name": "lantern_post_b",
+   "row": 2,
+   "col": 8,
+   "file": "props/lantern_post_b.png",
+   "crop": [
+    935,
+    299,
+    62,
+    137
+   ],
+   "baseline": [
+    31,
+    137
+   ],
+   "opaque_px": 3264
+  },
+  {
+   "name": "hanging_sign",
+   "row": 3,
+   "col": 0,
+   "file": "props/hanging_sign.png",
+   "crop": [
+    14,
+    442,
+    118,
+    110
+   ],
+   "baseline": [
+    59,
+    110
+   ],
+   "opaque_px": 6855
+  },
+  {
+   "name": "stone_wall",
+   "row": 3,
+   "col": 1,
+   "file": "props/stone_wall.png",
+   "crop": [
+    14,
+    572,
+    172,
+    62
+   ],
+   "baseline": [
+    86,
+    62
+   ],
+   "opaque_px": 10360
+  },
+  {
+   "name": "fence_rail",
+   "row": 3,
+   "col": 2,
+   "file": "props/fence_rail.png",
+   "crop": [
+    155,
+    477,
+    182,
+    62
+   ],
+   "baseline": [
+    91,
+    62
+   ],
+   "opaque_px": 5203
+  },
+  {
+   "name": "fence_picket",
+   "row": 3,
+   "col": 3,
+   "file": "props/fence_picket.png",
+   "crop": [
+    193,
+    570,
+    138,
+    64
+   ],
+   "baseline": [
+    69,
+    64
+   ],
+   "opaque_px": 6718
+  },
+  {
+   "name": "stone_wall_gate",
+   "row": 3,
+   "col": 4,
+   "file": "props/stone_wall_gate.png",
+   "crop": [
+    337,
+    553,
+    235,
+    81
+   ],
+   "baseline": [
+    117,
+    81
+   ],
+   "opaque_px": 14500
+  },
+  {
+   "name": "fence_rail_b",
+   "row": 3,
+   "col": 5,
+   "file": "props/fence_rail_b.png",
+   "crop": [
+    359,
+    475,
+    166,
+    64
+   ],
+   "baseline": [
+    83,
+    64
+   ],
+   "opaque_px": 5063
+  },
+  {
+   "name": "fence_picket_b",
+   "row": 3,
+   "col": 6,
+   "file": "props/fence_picket_b.png",
+   "crop": [
+    536,
+    475,
+    185,
+    64
+   ],
+   "baseline": [
+    92,
+    64
+   ],
+   "opaque_px": 8921
+  },
+  {
+   "name": "fence_picket_c",
+   "row": 3,
+   "col": 7,
+   "file": "props/fence_picket_c.png",
+   "crop": [
+    584,
+    570,
+    139,
+    64
+   ],
+   "baseline": [
+    69,
+    64
+   ],
+   "opaque_px": 6694
+  },
+  {
+   "name": "stone_wall_b",
+   "row": 3,
+   "col": 8,
+   "file": "props/stone_wall_b.png",
+   "crop": [
+    739,
+    475,
+    115,
+    62
+   ],
+   "baseline": [
+    57,
+    62
+   ],
+   "opaque_px": 6949
+  },
+  {
+   "name": "garden_gate",
+   "row": 3,
+   "col": 9,
+   "file": "props/garden_gate.png",
+   "crop": [
+    751,
+    559,
+    88,
+    83
+   ],
+   "baseline": [
+    44,
+    83
+   ],
+   "opaque_px": 5571
+  },
+  {
+   "name": "wooden_platform",
+   "row": 3,
+   "col": 10,
+   "file": "props/wooden_platform.png",
+   "crop": [
+    866,
+    484,
+    139,
+    157
+   ],
+   "baseline": [
+    69,
+    157
+   ],
+   "opaque_px": 20151
+  },
+  {
+   "name": "tree_stump",
+   "row": 4,
+   "col": 0,
+   "file": "props/tree_stump.png",
+   "crop": [
+    17,
+    843,
+    79,
+    67
+   ],
+   "baseline": [
+    39,
+    67
+   ],
+   "opaque_px": 3511
+  },
+  {
+   "name": "cabbage_plot",
+   "row": 4,
+   "col": 1,
+   "file": "props/cabbage_plot.png",
+   "crop": [
+    23,
+    656,
+    105,
+    154
+   ],
+   "baseline": [
+    52,
+    154
+   ],
+   "opaque_px": 15234
+  },
+  {
+   "name": "tree_stump_b",
+   "row": 4,
+   "col": 2,
+   "file": "props/tree_stump_b.png",
+   "crop": [
+    114,
+    851,
+    68,
+    58
+   ],
+   "baseline": [
+    34,
+    58
+   ],
+   "opaque_px": 2527
+  },
+  {
+   "name": "carrot_plot",
+   "row": 4,
+   "col": 3,
+   "file": "props/carrot_plot.png",
+   "crop": [
+    145,
+    650,
+    103,
+    160
+   ],
+   "baseline": [
+    51,
+    160
+   ],
+   "opaque_px": 15143
+  },
+  {
+   "name": "boulder",
+   "row": 4,
+   "col": 4,
+   "file": "props/boulder.png",
+   "crop": [
+    199,
+    841,
+    71,
+    69
+   ],
+   "baseline": [
+    35,
+    69
+   ],
+   "opaque_px": 3590
+  },
+  {
+   "name": "ladder",
+   "row": 4,
+   "col": 5,
+   "file": "props/ladder.png",
+   "crop": [
+    267,
+    682,
+    62,
+    125
+   ],
+   "baseline": [
+    31,
+    125
+   ],
+   "opaque_px": 4529
+  },
+  {
+   "name": "boulder_b",
+   "row": 4,
+   "col": 6,
+   "file": "props/boulder_b.png",
+   "crop": [
+    288,
+    841,
+    69,
+    69
+   ],
+   "baseline": [
+    34,
+    69
+   ],
+   "opaque_px": 3357
+  },
+  {
+   "name": "fishing_net",
+   "row": 4,
+   "col": 7,
+   "file": "props/fishing_net.png",
+   "crop": [
+    349,
+    700,
+    90,
+    105
+   ],
+   "baseline": [
+    45,
+    105
+   ],
+   "opaque_px": 3287
+  },
+  {
+   "name": "pebbles",
+   "row": 4,
+   "col": 8,
+   "file": "props/pebbles.png",
+   "crop": [
+    375,
+    852,
+    58,
+    59
+   ],
+   "baseline": [
+    29,
+    59
+   ],
+   "opaque_px": 1582
+  },
+  {
+   "name": "pebbles_b",
+   "row": 4,
+   "col": 9,
+   "file": "props/pebbles_b.png",
+   "crop": [
+    452,
+    856,
+    53,
+    54
+   ],
+   "baseline": [
+    26,
+    54
+   ],
+   "opaque_px": 972
+  },
+  {
+   "name": "basket",
+   "row": 4,
+   "col": 10,
+   "file": "props/basket.png",
+   "crop": [
+    453,
+    708,
+    68,
+    95
+   ],
+   "baseline": [
+    34,
+    95
+   ],
+   "opaque_px": 3683
+  },
+  {
+   "name": "wheelbarrow",
+   "row": 4,
+   "col": 11,
+   "file": "props/wheelbarrow.png",
+   "crop": [
+    541,
+    774,
+    125,
+    95
+   ],
+   "baseline": [
+    62,
+    95
+   ],
+   "opaque_px": 5524
+  },
+  {
+   "name": "milk_pail",
+   "row": 4,
+   "col": 12,
+   "file": "props/milk_pail.png",
+   "crop": [
+    552,
+    683,
+    47,
+    66
+   ],
+   "baseline": [
+    23,
+    66
+   ],
+   "opaque_px": 1978
+  },
+  {
+   "name": "bucket_water",
+   "row": 4,
+   "col": 13,
+   "file": "props/bucket_water.png",
+   "crop": [
+    621,
+    682,
+    46,
+    67
+   ],
+   "baseline": [
+    23,
+    67
+   ],
+   "opaque_px": 1994
+  },
+  {
+   "name": "bench",
+   "row": 4,
+   "col": 14,
+   "file": "props/bench.png",
+   "crop": [
+    687,
+    679,
+    142,
+    77
+   ],
+   "baseline": [
+    71,
+    77
+   ],
+   "opaque_px": 8613
+  },
+  {
+   "name": "bench_low",
+   "row": 4,
+   "col": 15,
+   "file": "props/bench_low.png",
+   "crop": [
+    691,
+    803,
+    135,
+    38
+   ],
+   "baseline": [
+    67,
+    38
+   ],
+   "opaque_px": 3733
+  },
+  {
+   "name": "bench_b",
+   "row": 4,
+   "col": 16,
+   "file": "props/bench_b.png",
+   "crop": [
+    851,
+    678,
+    152,
+    78
+   ],
+   "baseline": [
+    76,
+    78
+   ],
+   "opaque_px": 9190
+  },
+  {
+   "name": "bench_low_b",
+   "row": 4,
+   "col": 17,
+   "file": "props/bench_low_b.png",
+   "crop": [
+    859,
+    803,
+    136,
+    39
+   ],
+   "baseline": [
+    68,
+    39
+   ],
+   "opaque_px": 3752
+  },
+  {
+   "name": "wildflowers",
+   "row": 5,
+   "col": 0,
+   "file": "props/wildflowers.png",
+   "crop": [
+    20,
+    932,
+    71,
+    74
+   ],
+   "baseline": [
+    35,
+    74
+   ],
+   "opaque_px": 2994
+  },
+  {
+   "name": "mushrooms",
+   "row": 5,
+   "col": 1,
+   "file": "props/mushrooms.png",
+   "crop": [
+    111,
+    933,
+    72,
+    73
+   ],
+   "baseline": [
+    36,
+    73
+   ],
+   "opaque_px": 3429
+  },
+  {
+   "name": "bush_flowering",
+   "row": 5,
+   "col": 2,
+   "file": "props/bush_flowering.png",
+   "crop": [
+    203,
+    941,
+    67,
+    65
+   ],
+   "baseline": [
+    33,
+    65
+   ],
+   "opaque_px": 3004
+  },
+  {
+   "name": "bush",
+   "row": 5,
+   "col": 3,
+   "file": "props/bush.png",
+   "crop": [
+    288,
+    939,
+    70,
+    66
+   ],
+   "baseline": [
+    35,
+    66
+   ],
+   "opaque_px": 3635
+  },
+  {
+   "name": "mushrooms_b",
+   "row": 5,
+   "col": 4,
+   "file": "props/mushrooms_b.png",
+   "crop": [
+    375,
+    953,
+    58,
+    50
+   ],
+   "baseline": [
+    29,
+    50
+   ],
+   "opaque_px": 1578
+  },
+  {
+   "name": "grass_tuft",
+   "row": 5,
+   "col": 5,
+   "file": "props/grass_tuft.png",
+   "crop": [
+    453,
+    966,
+    47,
+    38
+   ],
+   "baseline": [
+    23,
+    38
+   ],
+   "opaque_px": 1030
+  },
+  {
+   "name": "grass_tuft_b",
+   "row": 5,
+   "col": 6,
+   "file": "props/grass_tuft_b.png",
+   "crop": [
+    499,
+    928,
+    26,
+    27
+   ],
+   "baseline": [
+    13,
+    27
+   ],
+   "opaque_px": 323
+  },
+  {
+   "name": "grass_tuft_c",
+   "row": 5,
+   "col": 7,
+   "file": "props/grass_tuft_c.png",
+   "crop": [
+    525,
+    969,
+    37,
+    32
+   ],
+   "baseline": [
+    18,
+    32
+   ],
+   "opaque_px": 581
+  },
+  {
+   "name": "signpost",
+   "row": 5,
+   "col": 8,
+   "file": "props/signpost.png",
+   "crop": [
+    584,
+    906,
+    70,
+    97
+   ],
+   "baseline": [
+    35,
+    97
+   ],
+   "opaque_px": 3733
+  },
+  {
+   "name": "gravestone",
+   "row": 5,
+   "col": 9,
+   "file": "props/gravestone.png",
+   "crop": [
+    672,
+    923,
+    64,
+    82
+   ],
+   "baseline": [
+    32,
+    82
+   ],
+   "opaque_px": 4361
+  },
+  {
+   "name": "gravestone_cross",
+   "row": 5,
+   "col": 10,
+   "file": "props/gravestone_cross.png",
+   "crop": [
+    757,
+    923,
+    64,
+    82
+   ],
+   "baseline": [
+    32,
+    82
+   ],
+   "opaque_px": 4110
+  },
+  {
+   "name": "birdhouse",
+   "row": 5,
+   "col": 11,
+   "file": "props/birdhouse.png",
+   "crop": [
+    841,
+    885,
+    51,
+    117
+   ],
+   "baseline": [
+    25,
+    117
+   ],
+   "opaque_px": 2926
+  },
+  {
+   "name": "scarecrow",
+   "row": 5,
+   "col": 12,
+   "file": "props/scarecrow.png",
+   "crop": [
+    907,
+    870,
+    107,
+    136
+   ],
+   "baseline": [
+    53,
+    136
+   ],
+   "opaque_px": 5283
+  }
+ ]
+}

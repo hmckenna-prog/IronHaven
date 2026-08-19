@@ -1,0 +1,757 @@
+{
+ "sheet": "fauna",
+ "source": "village_assets/fauna/fauna_sheet.png",
+ "mode": "auto",
+ "rows": [
+  6,
+  5,
+  7,
+  6,
+  5,
+  9
+ ],
+ "count": 43,
+ "key": {
+  "predicate": "R>110 and B>110 and G<R-35 and G<B-35",
+  "erode_px": 1,
+  "note": "baked purple shadow ellipses and dark grid lines fall inside the same predicate and go with the key"
+ },
+ "cells": [
+  {
+   "name": "sheep_graze",
+   "row": 0,
+   "col": 0,
+   "file": "fauna/sheep_graze.png",
+   "crop": [
+    10,
+    29,
+    150,
+    126
+   ],
+   "baseline": [
+    75,
+    126
+   ],
+   "opaque_px": 11759
+  },
+  {
+   "name": "sheep",
+   "row": 0,
+   "col": 1,
+   "file": "fauna/sheep.png",
+   "crop": [
+    178,
+    21,
+    151,
+    137
+   ],
+   "baseline": [
+    75,
+    137
+   ],
+   "opaque_px": 12404
+  },
+  {
+   "name": "sheep_black_a",
+   "row": 0,
+   "col": 2,
+   "file": "fauna/sheep_black_a.png",
+   "crop": [
+    354,
+    27,
+    139,
+    131
+   ],
+   "baseline": [
+    69,
+    131
+   ],
+   "opaque_px": 11822
+  },
+  {
+   "name": "sheep_black_b",
+   "row": 0,
+   "col": 3,
+   "file": "fauna/sheep_black_b.png",
+   "crop": [
+    523,
+    27,
+    137,
+    131
+   ],
+   "baseline": [
+    68,
+    131
+   ],
+   "opaque_px": 11820
+  },
+  {
+   "name": "lamb",
+   "row": 0,
+   "col": 4,
+   "file": "fauna/lamb.png",
+   "crop": [
+    698,
+    52,
+    123,
+    106
+   ],
+   "baseline": [
+    61,
+    106
+   ],
+   "opaque_px": 7296
+  },
+  {
+   "name": "lamb_b",
+   "row": 0,
+   "col": 5,
+   "file": "fauna/lamb_b.png",
+   "crop": [
+    871,
+    44,
+    121,
+    114
+   ],
+   "baseline": [
+    60,
+    114
+   ],
+   "opaque_px": 7760
+  },
+  {
+   "name": "bull",
+   "row": 1,
+   "col": 0,
+   "file": "fauna/bull.png",
+   "crop": [
+    6,
+    198,
+    211,
+    161
+   ],
+   "baseline": [
+    105,
+    161
+   ],
+   "opaque_px": 20493
+  },
+  {
+   "name": "cow",
+   "row": 1,
+   "col": 1,
+   "file": "fauna/cow.png",
+   "crop": [
+    272,
+    206,
+    208,
+    155
+   ],
+   "baseline": [
+    104,
+    155
+   ],
+   "opaque_px": 18971
+  },
+  {
+   "name": "calf",
+   "row": 1,
+   "col": 2,
+   "file": "fauna/calf.png",
+   "crop": [
+    505,
+    231,
+    144,
+    124
+   ],
+   "baseline": [
+    72,
+    124
+   ],
+   "opaque_px": 10114
+  },
+  {
+   "name": "pig",
+   "row": 1,
+   "col": 3,
+   "file": "fauna/pig.png",
+   "crop": [
+    692,
+    229,
+    175,
+    124
+   ],
+   "baseline": [
+    87,
+    124
+   ],
+   "opaque_px": 14430
+  },
+  {
+   "name": "piglet",
+   "row": 1,
+   "col": 4,
+   "file": "fauna/piglet.png",
+   "crop": [
+    889,
+    265,
+    112,
+    88
+   ],
+   "baseline": [
+    56,
+    88
+   ],
+   "opaque_px": 6640
+  },
+  {
+   "name": "hen_peck",
+   "row": 2,
+   "col": 0,
+   "file": "fauna/hen_peck.png",
+   "crop": [
+    16,
+    393,
+    105,
+    106
+   ],
+   "baseline": [
+    52,
+    106
+   ],
+   "opaque_px": 5849
+  },
+  {
+   "name": "hen",
+   "row": 2,
+   "col": 1,
+   "file": "fauna/hen.png",
+   "crop": [
+    151,
+    385,
+    91,
+    119
+   ],
+   "baseline": [
+    45,
+    119
+   ],
+   "opaque_px": 6548
+  },
+  {
+   "name": "hen_white",
+   "row": 2,
+   "col": 2,
+   "file": "fauna/hen_white.png",
+   "crop": [
+    285,
+    393,
+    90,
+    115
+   ],
+   "baseline": [
+    45,
+    115
+   ],
+   "opaque_px": 6392
+  },
+  {
+   "name": "rooster",
+   "row": 2,
+   "col": 3,
+   "file": "fauna/rooster.png",
+   "crop": [
+    427,
+    374,
+    117,
+    135
+   ],
+   "baseline": [
+    58,
+    135
+   ],
+   "opaque_px": 8467
+  },
+  {
+   "name": "chick",
+   "row": 2,
+   "col": 4,
+   "file": "fauna/chick.png",
+   "crop": [
+    567,
+    444,
+    52,
+    61
+   ],
+   "baseline": [
+    26,
+    61
+   ],
+   "opaque_px": 1998
+  },
+  {
+   "name": "chick_b",
+   "row": 2,
+   "col": 5,
+   "file": "fauna/chick_b.png",
+   "crop": [
+    641,
+    447,
+    51,
+    56
+   ],
+   "baseline": [
+    25,
+    56
+   ],
+   "opaque_px": 1826
+  },
+  {
+   "name": "chick_c",
+   "row": 2,
+   "col": 6,
+   "file": "fauna/chick_c.png",
+   "crop": [
+    711,
+    444,
+    51,
+    60
+   ],
+   "baseline": [
+    25,
+    60
+   ],
+   "opaque_px": 1922
+  },
+  {
+   "name": "dog_sit",
+   "row": 3,
+   "col": 0,
+   "file": "fauna/dog_sit.png",
+   "crop": [
+    19,
+    526,
+    126,
+    147
+   ],
+   "baseline": [
+    63,
+    147
+   ],
+   "opaque_px": 10168
+  },
+  {
+   "name": "dog",
+   "row": 3,
+   "col": 1,
+   "file": "fauna/dog.png",
+   "crop": [
+    190,
+    536,
+    162,
+    137
+   ],
+   "baseline": [
+    81,
+    137
+   ],
+   "opaque_px": 11169
+  },
+  {
+   "name": "collie",
+   "row": 3,
+   "col": 2,
+   "file": "fauna/collie.png",
+   "crop": [
+    400,
+    541,
+    122,
+    134
+   ],
+   "baseline": [
+    61,
+    134
+   ],
+   "opaque_px": 9091
+  },
+  {
+   "name": "puppy",
+   "row": 3,
+   "col": 3,
+   "file": "fauna/puppy.png",
+   "crop": [
+    574,
+    580,
+    98,
+    96
+   ],
+   "baseline": [
+    49,
+    96
+   ],
+   "opaque_px": 6032
+  },
+  {
+   "name": "cat",
+   "row": 3,
+   "col": 4,
+   "file": "fauna/cat.png",
+   "crop": [
+    775,
+    566,
+    100,
+    112
+   ],
+   "baseline": [
+    50,
+    112
+   ],
+   "opaque_px": 6831
+  },
+  {
+   "name": "cat_black",
+   "row": 3,
+   "col": 5,
+   "file": "fauna/cat_black.png",
+   "crop": [
+    909,
+    565,
+    102,
+    115
+   ],
+   "baseline": [
+    51,
+    115
+   ],
+   "opaque_px": 6971
+  },
+  {
+   "name": "horse",
+   "row": 4,
+   "col": 0,
+   "file": "fauna/horse.png",
+   "crop": [
+    11,
+    687,
+    224,
+    204
+   ],
+   "baseline": [
+    112,
+    204
+   ],
+   "opaque_px": 21237
+  },
+  {
+   "name": "donkey",
+   "row": 4,
+   "col": 1,
+   "file": "fauna/donkey.png",
+   "crop": [
+    254,
+    687,
+    198,
+    201
+   ],
+   "baseline": [
+    99,
+    201
+   ],
+   "opaque_px": 17229
+  },
+  {
+   "name": "goat",
+   "row": 4,
+   "col": 2,
+   "file": "fauna/goat.png",
+   "crop": [
+    467,
+    726,
+    129,
+    164
+   ],
+   "baseline": [
+    64,
+    164
+   ],
+   "opaque_px": 9941
+  },
+  {
+   "name": "goose",
+   "row": 4,
+   "col": 3,
+   "file": "fauna/goose.png",
+   "crop": [
+    608,
+    748,
+    95,
+    141
+   ],
+   "baseline": [
+    47,
+    141
+   ],
+   "opaque_px": 5583
+  },
+  {
+   "name": "waterfowl_group",
+   "row": 4,
+   "col": 4,
+   "file": "fauna/waterfowl_group.png",
+   "crop": [
+    714,
+    693,
+    304,
+    197
+   ],
+   "baseline": [
+    152,
+    197
+   ],
+   "opaque_px": 20168
+  },
+  {
+   "name": "duck",
+   "row": 4,
+   "col": 4,
+   "file": "fauna/duck.png",
+   "crop": [
+    714,
+    769,
+    119,
+    120
+   ],
+   "baseline": [
+    59,
+    120
+   ],
+   "opaque_px": 6775,
+   "derived_from": "waterfowl_group"
+  },
+  {
+   "name": "songbird",
+   "row": 4,
+   "col": 4,
+   "file": "fauna/songbird.png",
+   "crop": [
+    809,
+    705,
+    107,
+    84
+   ],
+   "baseline": [
+    53,
+    84
+   ],
+   "opaque_px": 3734,
+   "derived_from": "waterfowl_group"
+  },
+  {
+   "name": "duckling",
+   "row": 4,
+   "col": 4,
+   "file": "fauna/duckling.png",
+   "crop": [
+    836,
+    833,
+    49,
+    57
+   ],
+   "baseline": [
+    24,
+    57
+   ],
+   "opaque_px": 1589,
+   "derived_from": "waterfowl_group"
+  },
+  {
+   "name": "crow",
+   "row": 4,
+   "col": 4,
+   "file": "fauna/crow.png",
+   "crop": [
+    903,
+    797,
+    114,
+    93
+   ],
+   "baseline": [
+    57,
+    93
+   ],
+   "opaque_px": 4190,
+   "derived_from": "waterfowl_group"
+  },
+  {
+   "name": "songbird_red",
+   "row": 4,
+   "col": 4,
+   "file": "fauna/songbird_red.png",
+   "crop": [
+    931,
+    693,
+    87,
+    96
+   ],
+   "baseline": [
+    43,
+    96
+   ],
+   "opaque_px": 3880,
+   "derived_from": "waterfowl_group"
+  },
+  {
+   "name": "rabbit",
+   "row": 5,
+   "col": 0,
+   "file": "fauna/rabbit.png",
+   "crop": [
+    11,
+    908,
+    103,
+    108
+   ],
+   "baseline": [
+    51,
+    108
+   ],
+   "opaque_px": 6005
+  },
+  {
+   "name": "hedgehog",
+   "row": 5,
+   "col": 1,
+   "file": "fauna/hedgehog.png",
+   "crop": [
+    143,
+    931,
+    111,
+    85
+   ],
+   "baseline": [
+    55,
+    85
+   ],
+   "opaque_px": 6976
+  },
+  {
+   "name": "frog",
+   "row": 5,
+   "col": 2,
+   "file": "fauna/frog.png",
+   "crop": [
+    344,
+    935,
+    101,
+    82
+   ],
+   "baseline": [
+    50,
+    82
+   ],
+   "opaque_px": 5697
+  },
+  {
+   "name": "butterfly",
+   "row": 5,
+   "col": 3,
+   "file": "fauna/butterfly.png",
+   "crop": [
+    471,
+    907,
+    58,
+    49
+   ],
+   "baseline": [
+    29,
+    49
+   ],
+   "opaque_px": 1810
+  },
+  {
+   "name": "bee",
+   "row": 5,
+   "col": 4,
+   "file": "fauna/bee.png",
+   "crop": [
+    498,
+    969,
+    43,
+    48
+   ],
+   "baseline": [
+    21,
+    48
+   ],
+   "opaque_px": 1171
+  },
+  {
+   "name": "bee_b",
+   "row": 5,
+   "col": 5,
+   "file": "fauna/bee_b.png",
+   "crop": [
+    551,
+    925,
+    41,
+    48
+   ],
+   "baseline": [
+    20,
+    48
+   ],
+   "opaque_px": 1180
+  },
+  {
+   "name": "dragonfly",
+   "row": 5,
+   "col": 6,
+   "file": "fauna/dragonfly.png",
+   "crop": [
+    613,
+    928,
+    103,
+    69
+   ],
+   "baseline": [
+    51,
+    69
+   ],
+   "opaque_px": 2855
+  },
+  {
+   "name": "fish_pond",
+   "row": 5,
+   "col": 7,
+   "file": "fauna/fish_pond.png",
+   "crop": [
+    724,
+    925,
+    170,
+    98
+   ],
+   "baseline": [
+    85,
+    98
+   ],
+   "opaque_px": 15731
+  },
+  {
+   "name": "mouse",
+   "row": 5,
+   "col": 8,
+   "file": "fauna/mouse.png",
+   "crop": [
+    911,
+    947,
+    106,
+    71
+   ],
+   "baseline": [
+    53,
+    71
+   ],
+   "opaque_px": 3733
+  }
+ ]
+}

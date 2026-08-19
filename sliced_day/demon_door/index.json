@@ -1,0 +1,103 @@
+{
+ "sheet": "demon_door",
+ "source": "village_assets/props/demon_door_states.png",
+ "mode": "grid",
+ "rows": [
+  2,
+  2
+ ],
+ "count": 5,
+ "key": {
+  "predicate": "R>110 and B>110 and G<R-35 and G<B-35",
+  "erode_px": 1,
+  "note": "baked purple shadow ellipses and dark grid lines fall inside the same predicate and go with the key"
+ },
+ "cells": [
+  {
+   "name": "dormant",
+   "row": 0,
+   "col": 0,
+   "file": "demon_door/dormant.png",
+   "crop": [
+    69,
+    12,
+    549,
+    360
+   ],
+   "baseline": [
+    274,
+    360
+   ],
+   "opaque_px": 60614
+  },
+  {
+   "name": "awake",
+   "row": 0,
+   "col": 1,
+   "file": "demon_door/awake.png",
+   "crop": [
+    757,
+    12,
+    549,
+    360
+   ],
+   "baseline": [
+    274,
+    360
+   ],
+   "opaque_px": 98181
+  },
+  {
+   "name": "brazier",
+   "row": 0,
+   "col": 1,
+   "file": "demon_door/brazier.png",
+   "crop": [
+    757,
+    262,
+    105,
+    110
+   ],
+   "baseline": [
+    52,
+    110
+   ],
+   "opaque_px": 8796,
+   "derived_from": "awake"
+  },
+  {
+   "name": "speaking",
+   "row": 1,
+   "col": 0,
+   "file": "demon_door/speaking.png",
+   "crop": [
+    69,
+    396,
+    550,
+    360
+   ],
+   "baseline": [
+    275,
+    360
+   ],
+   "opaque_px": 60540
+  },
+  {
+   "name": "open",
+   "row": 1,
+   "col": 1,
+   "file": "demon_door/open.png",
+   "crop": [
+    757,
+    396,
+    550,
+    363
+   ],
+   "baseline": [
+    275,
+    363
+   ],
+   "opaque_px": 97809
+  }
+ ]
+}

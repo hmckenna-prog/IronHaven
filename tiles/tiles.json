@@ -1,0 +1,67 @@
+{
+ "tile": 32,
+ "pieces": [
+  "n",
+  "e",
+  "s",
+  "w",
+  "ne",
+  "se",
+  "sw",
+  "nw",
+  "i_ne",
+  "i_se",
+  "i_sw",
+  "i_nw"
+ ],
+ "variants": 3,
+ "priority": {
+  "g1": 0,
+  "g2": 0,
+  "g3": 0,
+  "g4": 0,
+  "forest": 0,
+  "forest2": 0,
+  "tilled": 1,
+  "sand": 2,
+  "path": 3,
+  "road": 4,
+  "stair": 5,
+  "cobble": 5,
+  "bridge": 6,
+  "water": 7,
+  "water_deep": 8
+ },
+ "sets": [
+  {
+   "name": "grass_dirt",
+   "inner": "g1",
+   "outer": [
+    "path",
+    "road",
+    "tilled"
+   ],
+   "roughness": 0.55
+  },
+  {
+   "name": "grass_cobble",
+   "inner": "g1",
+   "outer": [
+    "cobble",
+    "stair"
+   ],
+   "roughness": 0.4
+  },
+  {
+   "name": "grass_water",
+   "inner": "g1",
+   "outer": [
+    "water",
+    "water_deep"
+   ],
+   "roughness": 0.8
+  }
+ ],
+ "note": "Overlays are drawn by the lower-priority surface on top of the higher-priority tile, so a boundary is grass encroaching on a path rather than a straight cut. Resolver: game/autotile.py.",
+ "water_frames": 4
+}

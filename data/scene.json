@@ -503,8 +503,8 @@
     19
    ],
    "size": [
-    224,
-    439
+    163,
+    320
    ],
    "layer": "building",
    "interact": null
@@ -585,8 +585,8 @@
     25
    ],
    "size": [
-    160,
-    268
+    153,
+    256
    ],
    "layer": "building",
    "interact": null
@@ -740,8 +740,8 @@
     40
    ],
    "size": [
-    160,
-    268
+    153,
+    256
    ],
    "layer": "building",
    "interact": null
@@ -3795,8 +3795,8 @@
     57
    ],
    "size": [
-    28,
-    43
+    33,
+    51
    ],
    "note": "south road mouth, walks north into the square",
    "layer": "entity",
@@ -3816,8 +3816,8 @@
     27
    ],
    "size": [
-    28,
-    43
+    35,
+    54
    ],
    "note": "east edge of the square, clear space around him",
    "layer": "entity",

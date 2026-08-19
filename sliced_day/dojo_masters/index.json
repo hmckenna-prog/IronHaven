@@ -1,0 +1,291 @@
+{
+ "sheet": "dojo_masters",
+ "source": "village_assets/characters/dojo_masters_sheet.png",
+ "mode": "bands",
+ "rows": [
+  4,
+  4,
+  4,
+  4
+ ],
+ "count": 16,
+ "key": {
+  "predicate": "R>110 and B>110 and G<R-35 and G<B-35",
+  "erode_px": 1,
+  "note": "baked purple shadow ellipses and dark grid lines fall inside the same predicate and go with the key"
+ },
+ "cells": [
+  {
+   "name": "abbot_idle",
+   "row": 0,
+   "col": 0,
+   "file": "dojo_masters/abbot_idle.png",
+   "crop": [
+    75,
+    14,
+    106,
+    235
+   ],
+   "baseline": [
+    53,
+    235
+   ],
+   "opaque_px": 15721
+  },
+  {
+   "name": "abbot_stance",
+   "row": 0,
+   "col": 1,
+   "file": "dojo_masters/abbot_stance.png",
+   "crop": [
+    313,
+    24,
+    152,
+    220
+   ],
+   "baseline": [
+    76,
+    220
+   ],
+   "opaque_px": 17154
+  },
+  {
+   "name": "abbot_walk",
+   "row": 0,
+   "col": 2,
+   "file": "dojo_masters/abbot_walk.png",
+   "crop": [
+    590,
+    16,
+    103,
+    232
+   ],
+   "baseline": [
+    51,
+    232
+   ],
+   "opaque_px": 14873
+  },
+  {
+   "name": "abbot_portrait",
+   "row": 0,
+   "col": 3,
+   "file": "dojo_masters/abbot_portrait.png",
+   "crop": [
+    800,
+    9,
+    191,
+    238
+   ],
+   "baseline": [
+    95,
+    238
+   ],
+   "opaque_px": 26409
+  },
+  {
+   "name": "scribe_idle",
+   "row": 1,
+   "col": 0,
+   "file": "dojo_masters/scribe_idle.png",
+   "crop": [
+    73,
+    275,
+    133,
+    229
+   ],
+   "baseline": [
+    66,
+    229
+   ],
+   "opaque_px": 16245
+  },
+  {
+   "name": "scribe_stance",
+   "row": 1,
+   "col": 1,
+   "file": "dojo_masters/scribe_stance.png",
+   "crop": [
+    267,
+    278,
+    232,
+    224
+   ],
+   "baseline": [
+    116,
+    224
+   ],
+   "opaque_px": 17027
+  },
+  {
+   "name": "scribe_walk",
+   "row": 1,
+   "col": 2,
+   "file": "dojo_masters/scribe_walk.png",
+   "crop": [
+    589,
+    278,
+    98,
+    227
+   ],
+   "baseline": [
+    49,
+    227
+   ],
+   "opaque_px": 13392
+  },
+  {
+   "name": "scribe_portrait",
+   "row": 1,
+   "col": 3,
+   "file": "dojo_masters/scribe_portrait.png",
+   "crop": [
+    798,
+    266,
+    195,
+    237
+   ],
+   "baseline": [
+    97,
+    237
+   ],
+   "opaque_px": 26949
+  },
+  {
+   "name": "wild_one_idle",
+   "row": 2,
+   "col": 0,
+   "file": "dojo_masters/wild_one_idle.png",
+   "crop": [
+    17,
+    519,
+    222,
+    224
+   ],
+   "baseline": [
+    111,
+    224
+   ],
+   "opaque_px": 19772
+  },
+  {
+   "name": "wild_one_stance",
+   "row": 2,
+   "col": 1,
+   "file": "dojo_masters/wild_one_stance.png",
+   "crop": [
+    313,
+    521,
+    164,
+    220
+   ],
+   "baseline": [
+    82,
+    220
+   ],
+   "opaque_px": 19298
+  },
+  {
+   "name": "wild_one_walk",
+   "row": 2,
+   "col": 2,
+   "file": "dojo_masters/wild_one_walk.png",
+   "crop": [
+    595,
+    520,
+    102,
+    223
+   ],
+   "baseline": [
+    51,
+    223
+   ],
+   "opaque_px": 14380
+  },
+  {
+   "name": "wild_one_portrait",
+   "row": 2,
+   "col": 3,
+   "file": "dojo_masters/wild_one_portrait.png",
+   "crop": [
+    777,
+    520,
+    236,
+    223
+   ],
+   "baseline": [
+    118,
+    223
+   ],
+   "opaque_px": 35621
+  },
+  {
+   "name": "chef_idle",
+   "row": 3,
+   "col": 0,
+   "file": "dojo_masters/chef_idle.png",
+   "crop": [
+    48,
+    759,
+    173,
+    252
+   ],
+   "baseline": [
+    86,
+    252
+   ],
+   "opaque_px": 26347
+  },
+  {
+   "name": "chef_stance",
+   "row": 3,
+   "col": 1,
+   "file": "dojo_masters/chef_stance.png",
+   "crop": [
+    303,
+    759,
+    183,
+    252
+   ],
+   "baseline": [
+    91,
+    252
+   ],
+   "opaque_px": 24843
+  },
+  {
+   "name": "chef_walk",
+   "row": 3,
+   "col": 2,
+   "file": "dojo_masters/chef_walk.png",
+   "crop": [
+    583,
+    760,
+    112,
+    251
+   ],
+   "baseline": [
+    56,
+    251
+   ],
+   "opaque_px": 17819
+  },
+  {
+   "name": "chef_portrait",
+   "row": 3,
+   "col": 3,
+   "file": "dojo_masters/chef_portrait.png",
+   "crop": [
+    779,
+    761,
+    226,
+    249
+   ],
+   "baseline": [
+    113,
+    249
+   ],
+   "opaque_px": 33893
+  }
+ ]
+}

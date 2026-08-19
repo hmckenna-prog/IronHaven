@@ -3,7 +3,7 @@
 | phase | name | status | check | render |
 |---|---|---|---|---|
 | 0 | scaffold | done | window opens, validate_scene 312/312 | `renders/phase00.png` |
-| 1 | sunny palette and ground tiles | pending | | |
+| 1 | sunny palette and ground tiles | done | curved path + pond with a bay, 0 hard seams | `renders/phase01_tiles.png` |
 | 2 | terrain, roads and the square | pending | | |
 | 3 | buildings | pending | | |
 | 4 | the player | pending | | |
@@ -31,3 +31,33 @@
 - `tools/validate_scene.py`: **312 checks, 0 failed**, including ground matching
   `terrain.json` char for char and a flood fill from the well reaching every
   walkable tile.
+
+## Phase 1 — sunny palette and ground tiles
+
+- `style/palette_day.json` derived from the pack's sampled source palette by
+  `tools/palette.py`: value +16% with a soft ceiling at 0.82 so highlights do
+  not clip, hue warmed 10% toward yellow, saturation +20% on greens and thatch
+  and +5% elsewhere, outline ink held at `#0E0D14`. Measured before choosing the
+  numbers: the pack's median HSV value is 0.44 and its greens run #2E3329 to
+  #5B876F, so it really is lit for dusk.
+- `tools/daylight.py` grades all 229 sprites into `sliced_day/` **and** resizes
+  them to final size — box filter, then snap back to the sprite's own graded
+  palette and binarise alpha, so the output is flat-shaded pixel art with hard
+  edges rather than a resampled smudge. The game blits 1:1 and never scales
+  (DECISIONS D10).
+- `tools/make_tiles.py` authors all 30 ground tiles — the pack has none
+  (ASSET_GAPS G01): grass x4, dirt/road/path x2 each, cobble x2, tilled, sand,
+  stair, bridge, forest x2, and water x2 plus deep water with a 4-frame shimmer.
+  Dithered clusters, 3-4 discrete value steps, no gradients, no AA. Every
+  periodic pattern uses a frequency that divides 32 so the tiles wrap seamlessly.
+- 468 autotile overlays: the three sets the prompt names plus sand and bridge,
+  4 edges + 4 outer corners + 4 inner corners, **3 variants each** so a long
+  boundary does not repeat one scallop tile after tile. Resolver in
+  `game/autotile.py`; the softer surface draws over the harder one, so a path
+  edge is grass encroaching on dirt.
+- One global light in `game/light.py`: sun upper-left, warm-grey shadow ellipse
+  down-right at 35%, softened with nested ellipses rather than a blur so it stays
+  in keeping with the art.
+- CHECK: `renders/phase01_tiles.png` renders a curved path and a pond with a bay
+  through the real resolver. No hard straight seam anywhere, and a scan of the
+  frame finds **0** magenta-ish pixels.
