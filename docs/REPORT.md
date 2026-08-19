@@ -31,6 +31,14 @@ Run them all:
 for t in validate_scene verify_terrain verify_key verify_walk verify_crowd verify_notables verify_props verify_ambient check_palette check_density; do .venv/bin/python tools/$t.py; done
 ```
 
+They also all pass against a **fresh clone** of the repo, which is how two bugs
+were caught at the end: `validate_scene` and `verify_key` were both looking in
+`sliced/`, the regenerable intermediate that is gitignored, so on a clone one
+failed its sprite-existence check and the other silently checked zero sprites.
+Both now prefer `sliced_day/` — what the game actually loads, and what is
+committed. The real windowed launch path was exercised separately on the cocoa
+driver, not just the headless one.
+
 ---
 
 ## What each phase produced
@@ -259,6 +267,7 @@ Full text in [`ASSET_GAPS.md`](../ASSET_GAPS.md).
 | G09 | No trees at all | Authored oak, pine and birch, three scales × two shapes |
 | G10 | No audio, and no ffmpeg here | Hooks stubbed with the four named cues |
 | G11 | Windmill sails are painted into the sprite across the tower | 2px shear instead of rotation; said plainly rather than shipped broken |
+| G12 | The daylight LUT could push edge pixels into the key colour range | Guard in `daylight.py` using the same predicate the test asserts |
 
 ---
 
