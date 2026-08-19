@@ -6,7 +6,7 @@
 | 1 | sunny palette and ground tiles | done | curved path + pond with a bay, 0 hard seams | `renders/phase01_tiles.png` |
 | 2 | terrain, roads and the square | done | 3600 tiles 0 mismatches, flood fill 2346/2346 | `renders/phase02_terrain.png` |
 | 3 | buildings | done | 20/20 on exact rects, doors walkable and connected | `renders/phase03_buildings.png` |
-| 4 | the player | pending | | |
+| 4 | the player | **done - PLAYABLE** | reaches square + bridge, 19 colliders 0 breaches | `renders/phase04_walk.gif` |
 | 5 | villagers | pending | | |
 | 6 | the wizard and the dojo masters | pending | | |
 | 7 | animals, plots and props | pending | | |
@@ -121,3 +121,35 @@ CHECK: `validate_scene.py` 312/312 — every structure on its exact rect, every
 door tile walkable and connected to the square by flood fill, nothing overlapping
 water, road or another footprint. `tools/verify_placement.py` draws every
 footprint, collider and door over the map for visual confirmation.
+
+## Phase 4 — the player  *** PLAYABLE ***
+
+The game is playable from here:
+
+```bash
+.venv/bin/python -m game.main
+```
+
+WASD or arrows to walk, `E` or `space` to interact, `Esc`/`Q` to quit.
+
+- Player sliced from `player_sheet.png`: 4 front idles, a 4-frame side walk
+  mirrored for the opposite direction, 4 back frames, 3 portrait busts. He
+  cycles his front idles slowly when standing still, so he lights his pipe and
+  raises his staff instead of standing frozen.
+- Movement is four-directional in pixels, not tiles, with **axis separation** so
+  you slide along a wall instead of stopping dead on it, and no diagonal speed
+  bonus. Collision uses a 12x8px feet box rather than the whole sprite, so his
+  head can overlap the wall he is standing in front of.
+- Camera follows with a light lerp and clamps to the map bounds.
+- Interact system: nearest registered target within 2.2 tiles gets a soft pulsing
+  ground ring and a small label, and `E` fires it. The well works already.
+- Dialogue box with a portrait, name, and one line at a time typing out; the
+  player is frozen while it is open.
+- Spawns at the south road mouth, so the first thing you do is walk north into
+  the square.
+
+CHECK `tools/verify_walk.py`, headless: the scripted route visits 82 tiles,
+reaches the market square (34 tiles inside it), crosses the bridge (10 bridge
+tiles), and never once stands on a blocked tile. Then it shoves the player for
+2 seconds into the pond from both sides, into the stream, into the forest twice,
+and **into all 19 building colliders from below — 0 breaches.**

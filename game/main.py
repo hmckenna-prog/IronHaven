@@ -22,7 +22,11 @@ def parse_args(argv=None):
                     help="render the whole 60x60 map to one PNG and exit")
     ap.add_argument("--seconds", type=float, default=10.0,
                     help="GIF length in seconds (default 10)")
-    ap.add_argument("--fps", type=int, default=12, help="GIF frame rate")
+    ap.add_argument("--fps", type=int, default=10, help="GIF frame rate")
+    ap.add_argument("--gif-scale", type=float, default=0.5,
+                    help="scale GIF frames by this factor to keep the file small")
+    ap.add_argument("--gif-colors", type=int, default=96,
+                    help="GIF palette size")
     ap.add_argument("--warmup", type=float, default=0.0,
                     help="seconds of simulation to run before capturing")
     ap.add_argument("--at", metavar="X,Y",

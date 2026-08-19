@@ -58,10 +58,19 @@ class App(object):
                 self.running = False
             elif e.type == pygame.KEYDOWN:
                 if e.key in (pygame.K_ESCAPE, pygame.K_q):
-                    self.running = False
-                for s in self.systems:
-                    if hasattr(s, "keydown") and s.keydown(e):
-                        break
+                    if self.dialogue.active:
+                        self.dialogue.close()
+                    else:
+                        self.running = False
+                elif e.key in (pygame.K_e, pygame.K_SPACE, pygame.K_RETURN):
+                    if self.dialogue.active:
+                        self.dialogue.advance()
+                    else:
+                        self.interact.fire()
+                else:
+                    for s in self.systems:
+                        if hasattr(s, "keydown") and s.keydown(e):
+                            break
 
     def update(self, dt):
         self.time += dt
@@ -69,6 +78,9 @@ class App(object):
         for s in self.systems:
             if hasattr(s, "update"):
                 s.update(dt)
+        # camera follows the player, clamped to the map (game/camera.py)
+        if hasattr(self, "player") and not getattr(self.args, "at", None):
+            self.camera.follow(self.player.x, self.player.y)
 
     def draw(self):
         self.screen.fill((32, 44, 36))
@@ -137,27 +149,44 @@ class App(object):
         return 0
 
     def capture_gif(self, path):
+        """Animated GIF, written by Pillow - there is no ffmpeg on this machine.
+
+        Frames are downscaled with NEAREST (never a smooth filter, Ground Rule 6)
+        and share one palette, so the animation does not dither-crawl between
+        frames and the file stays small enough to live in the repo.
+        """
         from PIL import Image
         self._warm()
         dt = 1.0 / config.FPS
         step = max(1, int(round(config.FPS / float(self.args.fps))))
         total = int(self.args.seconds * config.FPS)
+        k = max(0.1, min(1.0, self.args.gif_scale))
+        ow, oh = int(config.SCREEN_W * k), int(config.SCREEN_H * k)
         frames = []
         for i in range(total):
             self.update(dt)
             if i % step == 0:
                 self.draw()
                 raw = pygame.image.tostring(self.screen, "RGB")
-                frames.append(Image.frombytes(
-                    "RGB", (config.SCREEN_W, config.SCREEN_H), raw))
+                im = Image.frombytes("RGB", (config.SCREEN_W, config.SCREEN_H), raw)
+                if k != 1.0:
+                    im = im.resize((ow, oh), Image.NEAREST)
+                frames.append(im)
         os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
-        # quantize with a shared palette so the GIF does not dither-crawl
-        pal = frames[0].quantize(colors=255, method=Image.MEDIANCUT)
+        # one shared palette built from a montage of sampled frames, so every
+        # frame quantizes to the same colours and the GIF does not shimmer
+        sample = frames[::max(1, len(frames) // 8)]
+        montage = Image.new("RGB", (ow, oh * len(sample)))
+        for i, f in enumerate(sample):
+            montage.paste(f, (0, i * oh))
+        pal = montage.quantize(colors=max(8, min(256, self.args.gif_colors)),
+                              method=Image.MEDIANCUT)
         frames = [f.quantize(palette=pal, dither=Image.NONE) for f in frames]
         frames[0].save(path, save_all=True, append_images=frames[1:],
                        duration=int(1000.0 / self.args.fps), loop=0,
                        optimize=True, disposal=2)
         kb = os.path.getsize(path) / 1024.0
-        print("wrote %s (%d frames, %.0f KB)" % (path, len(frames), kb))
+        print("wrote %s (%d frames, %dx%d, %.0f KB)"
+              % (path, len(frames), ow, oh, kb))
         pygame.quit()
         return 0

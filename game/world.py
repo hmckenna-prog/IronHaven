@@ -5,7 +5,10 @@ is Ground Rule 8, and everything between decor and entity goes through the one
 y-sorted pass in game/render.py.
 """
 from .buildings import Buildings
+from .dialogue import Dialogue
 from .forest import Forest
+from .interact import Interactables
+from .player import Player
 from .render import Renderer
 from .terrain import Terrain
 
@@ -13,6 +16,8 @@ from .terrain import Terrain
 def build_world(app):
     app.terrain = Terrain(app)
     app.renderer = Renderer(app)
+    app.dialogue = Dialogue(app)
+    app.interact = Interactables(app)
 
     # phase 2: the canopy standing on the F tiles
     app.forest = Forest(app.scene, app.assets)
@@ -22,4 +27,39 @@ def build_world(app):
     app.buildings = Buildings(app)
     app.renderer.add_static(app.buildings.items())
 
+    # phase 4: the player
+    app.player = Player(app)
+    app.renderer.add_provider(app.player.items)
+
+    # the well is an interactable from the start - it is the centre of the town
+    well = app.scene.by_id.get("interact_well")
+    if well:
+        app.interact.register(
+            "well", (well["rect"][0] + well["rect"][2] + 1) / 2.0,
+            well["rect"][3] + 1, "the old well", lambda: _use_well(app),
+            height=34)
+
+    # update order: player, then the systems that watch it, then the renderer
+    app.systems.append(app.player)
+    app.systems.append(app.interact)
+    app.systems.append(app.dialogue)
     app.systems.append(app.renderer)
+
+    # HUD-ish overlays draw after the world, in this order
+    app.renderer.add_overlay(app.interact.draw)
+    app.renderer.add_overlay(app.dialogue.draw)
+
+    if getattr(app.args, "script", None):
+        from .scripted import ScriptedWalk
+        app.script = ScriptedWalk(app, app.args.script)
+        # the script drives the player, so it must run before the player's own
+        # input read; inserting at 0 puts it there
+        app.systems.insert(0, app.script)
+        app.player.scripted = True
+
+
+def _use_well(app):
+    app.dialogue.open("the old well", [
+        "You lower the bucket. It comes up cold, and tasting faintly of stone.",
+        "Someone has scratched a tally into the rim. Forty-one marks.",
+    ], portrait=None)
