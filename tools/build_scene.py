@@ -113,6 +113,24 @@ CHARACTER_SPRITE = {
     "dojo_master_chef": "dojo_masters/chef_idle",
 }
 
+# Props you cannot walk through. Everything not listed here is ground dressing
+# the player walks over - wildflowers, mushrooms, pebbles, grass tufts - or
+# something you are meant to pass through, like the torii gate, the garden gates
+# and the footbridge.
+SOLID_PROPS = {
+    "well", "market_stall", "notice_board", "anvil", "bellows", "hay_cart",
+    "haystack", "woodpile", "trough", "beehive", "koi_pond", "temple_bell",
+    "practice_dummy", "weapon_rack", "boulder", "scarecrow", "chopping_block",
+    "wheelbarrow", "brazier", "lantern_post", "torch_post", "signpost",
+    "stone_lantern", "bamboo_cluster", "pine_twisted", "gravestone",
+    "cabbage_plot", "carrot_plot", "flower_planter", "barrel", "crate",
+    "tree_stump", "laundry_line", "ladder", "bench", "milk_pail", "birdhouse",
+}
+# props that occupy more than their own tile
+PROP_SPAN = {"well": (2, 2), "market_stall": (2, 1), "hay_cart": (2, 1),
+             "koi_pond": (3, 2), "laundry_line": (2, 1), "temple_bell": (2, 1),
+             "haystack": (2, 1), "weapon_rack": (2, 1), "notice_board": (2, 1)}
+
 # 2-frame animation pairs the fauna sheet supplies outright
 FAUNA_FRAMES = {
     "fauna/sheep": ["fauna/sheep", "fauna/sheep_graze"],
@@ -244,12 +262,17 @@ def build():
         if key not in sprites:
             warnings.append("prop %s: missing sprite %s" % (p["id"], key))
             continue
+        collider = None
+        if p["asset"] in SOLID_PROPS:
+            spanx, spany = PROP_SPAN.get(p["asset"], (1, 1))
+            collider = [p["tile_x"], p["tile_y"],
+                        p["tile_x"] + spanx - 1, p["tile_y"] + spany - 1]
         add({"id": p["id"], "kind": "prop", "asset": p["asset"],
              "sprite": key, "path": sprites[key]["file"],
              "tile_x": p["tile_x"], "tile_y": p["tile_y"],
              "size": target_size(key, sprites, scales, "props"),
              "note": p.get("note", ""), "layer": "decor",
-             "collider": None,
+             "collider": collider,
              "interact": "well" if p["asset"] == "well" else None})
 
     # ---- fauna -----------------------------------------------------------
@@ -322,6 +345,33 @@ def build():
              "layer": it.get("layer", "decor"),
              "collider": None, "interact": it["id"]})
 
+    # ---- prop colliders --------------------------------------------------
+    # Applied after the buildings so a prop can never seal a doorway: any tile
+    # that is a building's door, or directly in front of one, is left clear.
+    door_guard = set()
+    for b in placements["buildings"]:
+        if b.get("door"):
+            dx, dy = b["door"]
+            for ddx in (-1, 0, 1):
+                for ddy in (-1, 0, 1):
+                    door_guard.add((dx + ddx, dy + ddy))
+    prop_blocked = 0
+    prop_skipped = []
+    for e in out:
+        if e["kind"] != "prop" or not e.get("collider"):
+            continue
+        cx0, cy0, cx1, cy1 = e["collider"]
+        for y in range(cy0, cy1 + 1):
+            for x in range(cx0, cx1 + 1):
+                if not (0 <= x < W and 0 <= y < H):
+                    continue
+                if (x, y) in door_guard:
+                    prop_skipped.append((e["id"], x, y))
+                    continue
+                if not blocked[y][x]:
+                    blocked[y][x] = True
+                    prop_blocked += 1
+
     # ---- seal unreachable canopy gaps ------------------------------------
     # The supplied grid leaves 28 single- or double-tile grass pockets inside
     # the 5-tile forest frame, fully ringed by F tiles. The legend calls grass
@@ -354,6 +404,18 @@ def build():
                 blocked[y][x] = True
                 sealed.append([x, y])
 
+    # ---- re-resolve spawns against the FINAL collision grid ---------------
+    # nearest_walkable() ran while entries were being built, before prop
+    # colliders and the canopy seal existed, so a spawn could be left inside a
+    # collider that appeared afterwards - the Scribe ended up inside the dojo
+    # weapon rack. Redo them now that `blocked` is final.
+    for e in out:
+        if "spawn" not in e:
+            continue
+        if e.get("behavior") in ("swim", "perch", "flit"):
+            continue
+        e["spawn"] = nearest_walkable(int(e["tile_x"]), int(e["tile_y"]))
+
     scene = {
         "metadata": meta,
         "sealed_pockets": sealed,
@@ -369,6 +431,10 @@ def build():
     with open(os.path.join(ROOT, "data", "scene.json"), "w") as f:
         json.dump(scene, f, indent=1)
 
+    if prop_skipped:
+        print("  %d prop collider tiles skipped to keep doorways clear"
+              % len(prop_skipped))
+    print("  %d tiles blocked by prop colliders" % prop_blocked)
     counts = {}
     for e in out:
         counts[e["kind"]] = counts.get(e["kind"], 0) + 1

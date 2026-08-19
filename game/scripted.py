@@ -24,31 +24,57 @@ ROUTES = {
 
 
 class ScriptedWalk(object):
+    """Drives the player along a route of tile waypoints.
+
+    The legs are pathfound rather than walked in a straight line: once props
+    gained colliders, lantern posts and market stalls stood in the middle of
+    several straight legs and the walk stalled against them. Pathfinding also
+    means a route stays valid if the layout changes.
+    """
+
     def __init__(self, app, name):
         self.app = app
         self.route = [tuple(p) for p in ROUTES.get(name, ROUTES["walk"])]
-        self.i = 1
         self.done = False
+        self.leg = 0
+        self.path = []
+        self.step = 0
         if self.route:
             t = app.scene.tile
-            sx, sy = self.route[0]
+            sx, sy = app.pathfinder.nearest_walkable(*self.route[0])
             app.player.x = (sx + 0.5) * t
             app.player.y = (sy + 0.7) * t
+        self._next_leg()
+
+    def _next_leg(self):
+        p = self.app.player
+        while self.leg + 1 < len(self.route):
+            self.leg += 1
+            goal = self.app.pathfinder.nearest_walkable(*self.route[self.leg])
+            self.path = self.app.pathfinder.path((p.tile_x, p.tile_y), goal)
+            self.step = 1 if len(self.path) > 1 else 0
+            if self.path:
+                return
+        self.done = True
+        self.path = []
 
     def update(self, dt):
         p = self.app.player
-        if self.done or self.i >= len(self.route):
+        if self.done:
             p.apply(0.0, 0.0, dt)
             return
+        if self.step >= len(self.path):
+            self._next_leg()
+            if self.done:
+                p.apply(0.0, 0.0, dt)
+                return
         t = self.app.scene.tile
-        tx, ty = self.route[self.i]
+        tx, ty = self.path[self.step]
         gx, gy = (tx + 0.5) * t, (ty + 0.7) * t
         dx, dy = gx - p.x, gy - p.y
         d = math.hypot(dx, dy)
-        if d < 5.0:
-            self.i += 1
-            if self.i >= len(self.route):
-                self.done = True
+        if d < 3.0:
+            self.step += 1
             p.apply(0.0, 0.0, dt)
             return
         p.apply(dx / d, dy / d, dt)

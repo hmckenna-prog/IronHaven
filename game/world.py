@@ -8,6 +8,7 @@ from .buildings import Buildings
 from .dialogue import Dialogue
 from .forest import Forest
 from .interact import Interactables
+from .pathing import Pathfinder
 from .player import Player
 from .render import Renderer
 from .terrain import Terrain
@@ -31,6 +32,13 @@ def build_world(app):
     app.player = Player(app)
     app.renderer.add_provider(app.player.items)
 
+    # phase 5: the crowd
+    app.pathfinder = Pathfinder(app.scene)
+    from .villagers import Crowd
+    app.crowd = Crowd(app)
+    app.renderer.add_provider(app.crowd.items)
+    app.crowd.register_interactions()
+
     # the well is an interactable from the start - it is the centre of the town
     well = app.scene.by_id.get("interact_well")
     if well:
@@ -41,6 +49,7 @@ def build_world(app):
 
     # update order: player, then the systems that watch it, then the renderer
     app.systems.append(app.player)
+    app.systems.append(app.crowd)
     app.systems.append(app.interact)
     app.systems.append(app.dialogue)
     app.systems.append(app.renderer)

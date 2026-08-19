@@ -7,7 +7,7 @@
 | 2 | terrain, roads and the square | done | 3600 tiles 0 mismatches, flood fill 2346/2346 | `renders/phase02_terrain.png` |
 | 3 | buildings | done | 20/20 on exact rects, doors walkable and connected | `renders/phase03_buildings.png` |
 | 4 | the player | **done - PLAYABLE** | reaches square + bridge, 19 colliders 0 breaches | `renders/phase04_walk.gif` |
-| 5 | villagers | pending | | |
+| 5 | villagers | done | 26 in motion, 130/130 legs walkable, 0 breaches | `renders/phase05_villagers.gif` |
 | 6 | the wizard and the dojo masters | pending | | |
 | 7 | animals, plots and props | pending | | |
 | 8 | ambient life | pending | | |
@@ -153,3 +153,52 @@ reaches the market square (34 tiles inside it), crosses the bridge (10 bridge
 tiles), and never once stands on a blocked tile. Then it shoves the player for
 2 seconds into the pond from both sides, into the stream, into the forest twice,
 and **into all 19 building colliders from below — 0 breaches.**
+
+## Phase 5 — villagers
+
+26 villagers, one per sprite on the sheet, each with a name, a home building, a
+work anchor and a patrol. Rosters and dialogue in `game/roster.py`.
+
+**The walk cycle is synthesised.** The sheet has one front idle per character and
+no walk rows (ASSET_GAPS G02), so `game/villagers.py` builds motion from that
+single frame: the sprite lifts 1px on the up-beat, the part below the hip line
+shifts 1px sideways so it reads as a stride rather than a hop, the whole sprite
+mirrors for facing, and every villager carries a phase offset so the crowd does
+not bob in lockstep. Standing villagers also shift their weight occasionally
+rather than freezing.
+
+- Work anchors are **resolved from scene data**, never hardcoded: the stall
+  props' tiles, the forge's and chapel's door tiles, the tilled soil for the
+  fields, the pond's own shore, the flower planters and beehives for the orchard.
+  Move a building in `placements.json` and its workers follow.
+- Patrols are pathfound with A* on the real walkable grid (`game/pathing.py`),
+  four-connected so nobody cuts diagonally through a building corner.
+- Villagers steer around the player and each other with a separation force, and
+  repath when the crowd blocks them, instead of clipping through.
+- Every villager has real dialogue written for their trade and age — the shepherd
+  counting an idiot ewe, the innkeeper on the wizard's tab, a toddler whose entire
+  vocabulary is "Duck!"
+
+Three problems found and fixed by measuring rather than assuming:
+
+1. **17 of 26 piled into the square.** The chapel, well and bakery anchors each
+   resolve to a single tile, and extra workers were falling back to a square
+   tile. Now they spread outward from their own anchor, keeping the density where
+   the prompt asks for it.
+2. **The angler worked 30 tiles up the stream.** The pond anchor was every
+   walkable tile adjacent to any water; restricted to the pond ellipse.
+3. **The square drained over time.** An evenly weighted home/work/square loop put
+   everyone in transit at once and a capture ten seconds in showed an empty
+   middle. Routes are now weighted toward work (work twice, a tile beside it
+   once, the square once, home once).
+
+Also gave props their colliders here rather than waiting for Phase 7, because a
+villager spawned standing inside the well. 93 tiles blocked, with a guard that
+never lets a prop collider land on a doorway or the tile in front of one.
+
+CHECK `tools/verify_crowd.py`: 26 villagers, spawn tiles all distinct, walkable
+and on legal surfaces; **130 of 130 patrol legs walkable end to end**; over a
+10-second window all 26 spend time walking and all 26 move a real distance;
+**0 collider breaches**; the square area holds 14-21 villagers throughout
+(target 13-17 once the prompt's separate stall and well counts are summed);
+6 children, 5 of them at the well, orchard or pond.
