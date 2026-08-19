@@ -27,7 +27,9 @@
    "T": "tilled",
    "w": "water",
    "W": "water_deep",
-   "B": "bridge"
+   "B": "bridge",
+   "k": "rock",
+   "o": "stepping_stone"
   }
  },
  "sealed_pockets": [
@@ -86,10 +88,6 @@
   [
    57,
    20
-  ],
-  [
-   4,
-   21
   ],
   [
    3,
@@ -200,6 +198,16 @@
   "stair": {
    "color": "#B9BEC4",
    "walkable": true
+  },
+  "rock": {
+   "color": "#8C8F86",
+   "walkable": true,
+   "note": "wet mossy rock - the island the demon door stands on"
+  },
+  "stepping_stone": {
+   "color": "#9A9C92",
+   "walkable": true,
+   "note": "a stone standing in the water; the causeway to the door"
   }
  },
  "features": {
@@ -347,6 +355,54 @@
     0.28
    ],
    "open_at": "the four road mouths and the stream mouths"
+  },
+  "demon_door_island": {
+   "rows": {
+    "37": [
+     45,
+     48
+    ],
+    "38": [
+     45,
+     48
+    ],
+    "39": [
+     45,
+     48
+    ],
+    "40": [
+     44,
+     49
+    ]
+   },
+   "surface": "rock",
+   "note": "carved out of the pond; reachable only by the stepping stones"
+  },
+  "stepping_stones": {
+   "tiles": [
+    [
+     46,
+     41
+    ],
+    [
+     46,
+     42
+    ],
+    [
+     46,
+     43
+    ],
+    [
+     46,
+     44
+    ],
+    [
+     46,
+     45
+    ]
+   ],
+   "surface": "stepping_stone",
+   "note": "causeway from the pond's south shore at (46,46) north to the island's approach tile at (46,40)"
   }
  },
  "ground": [
@@ -387,15 +443,15 @@
   "FF1F11pT31111p121131pp12CCCCCCCCCCCC2221223wWw211411231F1FFF",
   "FFFF22pT11111p312241pp11CCCCCCCCCCCCp311111wWWw11141121F4FFF",
   "FF2FF1pp11111p1411121111pp111RRR141pp12111wWWWWwww211113FFFF",
-  "FFFFF1pp33132p141311211ppp111RRR111pp11211wWWWWWWWw1211FFFFF",
-  "FFFF11p121311p113111121111111RRR111111111wWWWWWWWWWw1111FFFF",
-  "FFF322p111111pp12121111122113RRR121321112wWWWWWWWWWw111F3FFF",
-  "FFFF41p111111pppp111311311121RRR11221111wWWWWWWWWWWWw2124FFF",
-  "FFFF31pppp1112211123122211211RRR111122331wWWWWWWWWWw112F2FFF",
-  "FFF1111ppp1111111143344121111RRR111311111wWWWWWWWWWw13111FFF",
-  "FFFFF111131221421211412121111RRRppppp13312wWWWWWWWw111121FFF",
-  "FFF11112111111311231111321121RRRpp31111311wWWwWwww111411FFFF",
-  "FFF44112321111233112211ppppppRRR1111131111wWw1w1313111141FFF",
+  "FFFFF1pp33132p141311211ppp111RRR111pp11211wWWkkkkWw1211FFFFF",
+  "FFFF11p121311p113111121111111RRR111111111wWWWkkkkWWw1111FFFF",
+  "FFF322p111111pp12121111122113RRR121321112wWWWkkkkWWw111F3FFF",
+  "FFFF41p111111pppp111311311121RRR11221111wWWWkkkkkkWWw2124FFF",
+  "FFFF31pppp1112211123122211211RRR111122331wWWWWoWWWWw112F2FFF",
+  "FFF1111ppp1111111143344121111RRR111311111wWWWWoWWWWw13111FFF",
+  "FFFFF111131221421211412121111RRRppppp13312wWWWoWWWw111121FFF",
+  "FFF11112111111311231111321121RRRpp31111311wWWwowww111411FFFF",
+  "FFF44112321111233112211ppppppRRR1111131111wWw1o1313111141FFF",
   "FFF11111211113112411231111pppRRR1111111111wWw13141121111FFFF",
   "FFF11121222124111311112141211RRR1131112311wWw1112113121FFFFF",
   "FFFF1111112114111331221113111RRR1312313411wWw3121111132FFFFF",
@@ -431,15 +487,15 @@
   "111110011111000000000111110010000000000100000011100000001111",
   "111100000000000000000111110000000000000001110011100000001111",
   "111100000000000000000111110000000000010001110011100000001111",
-  "111001111000000000000111110010000000000000000011100000000111",
-  "111111111000000000000000000000000111000111000011101000011111",
-  "111111111000000110000000000000000111000111000111000000001111",
-  "111110000100001000000100000010000000000000000111000000000111",
+  "111000000000000000000111110010000000000000000011100000000111",
+  "111110000000000000000000000000000111000111000011101000011111",
+  "111100000000000110000000000000000111000111000111000000001111",
+  "111110000000001000000100000010000000000000000111000000000111",
   "111100000000000001110000000000010000010000000111011111011111",
   "111000000011100001110000000000110000000000000111011111001111",
-  "111100100011100000000000000000000010000000000111011111011111",
+  "111100000011100000000000000000000010000000000111011111011111",
   "110000001000000010000000001110001100001110000111011111000111",
-  "110010010000000000000000000100010000001110001110000000000111",
+  "110010000000000000000000000100010000001110001110000000000111",
   "111000000000011000000100000000000100000000001110000000001111",
   "000000000000000000000000010001100000000000000000000000000000",
   "000000000000000000000000001001100010000000000000000000000000",
@@ -452,13 +508,13 @@
   "111110000000000111100000000000000000001000111111111000011111",
   "111100000000000000000000000000000000000001111111111100001111",
   "111000001110000000010111110000001011100001111111111100010111",
-  "111100000000000000000111110000000011100011111111111110000111",
-  "111101000000000000000111110000000000000001111111111100010111",
-  "111000010000000111000111110000000000000001111111111100000111",
-  "111110000000000000000000000000000000000000111111111000000111",
-  "111000000000000000000000001000000000000000111111110000001111",
-  "111000000000000000000000000000000001111101111010000000000111",
-  "111000000000000000000000000000001001111100111000000000001111",
+  "111100000000000000000111110000000011100011111000011110000111",
+  "111101000000000000000111110000000000000001111101111100010111",
+  "111000010000000111000111110000000000000001111101111100000111",
+  "111110000000000000000000000000000000000000111101111000000111",
+  "111000000000000000000000001000000000000000111101110000001111",
+  "111000000000000000000000000000000001111101111000000000000111",
+  "111000000000000000000000000000001001111100111101000000001111",
   "111000000000000000000011100000000001111101111000000000011111",
   "111100000000000000000011100000000001111100111000000000011111",
   "111100000000000000000000000000000000000000011100000000000111",
@@ -1055,23 +1111,23 @@
    "asset": "demon_door",
    "sprite": "demon_door/door_dormant",
    "path": "demon_door/door_dormant.png",
-   "tile_x": 6.5,
-   "tile_y": 22,
+   "tile_x": 46.5,
+   "tile_y": 40,
    "footprint": [
-    5,
-    19,
-    8,
-    21
+    45,
+    37,
+    48,
+    39
    ],
    "door": [
-    6,
-    22
+    46,
+    40
    ],
    "collider": [
-    5,
-    19,
-    8,
-    21
+    45,
+    37,
+    48,
+    39
    ],
    "size": [
     192,
@@ -2541,19 +2597,19 @@
    "asset": "brazier",
    "sprite": "demon_door/brazier",
    "path": "demon_door/brazier.png",
-   "tile_x": 4,
-   "tile_y": 22,
+   "tile_x": 44,
+   "tile_y": 40,
    "size": [
     46,
     48
    ],
-   "note": "flanks the demon door, left",
+   "note": "flanks the demon door on the island",
    "layer": "decor",
    "collider": [
-    4,
-    22,
-    4,
-    22
+    44,
+    40,
+    44,
+    40
    ],
    "interact": null
   },
@@ -2563,19 +2619,19 @@
    "asset": "brazier",
    "sprite": "demon_door/brazier",
    "path": "demon_door/brazier.png",
-   "tile_x": 9,
-   "tile_y": 22,
+   "tile_x": 49,
+   "tile_y": 40,
    "size": [
     46,
     48
    ],
-   "note": "flanks the demon door, right",
+   "note": "flanks the demon door on the island",
    "layer": "decor",
    "collider": [
-    9,
-    22,
-    9,
-    22
+    49,
+    40,
+    49,
+    40
    ],
    "interact": null
   },
@@ -2585,19 +2641,19 @@
    "asset": "torch_post",
    "sprite": "props/lantern_post",
    "path": "props/lantern_post.png",
-   "tile_x": 6,
-   "tile_y": 25,
+   "tile_x": 45,
+   "tile_y": 46,
    "size": [
     29,
     64
    ],
-   "note": "lights the demon door trail",
+   "note": "lights the stepping-stone causeway from the south shore",
    "layer": "decor",
    "collider": [
-    6,
-    25,
-    6,
-    25
+    45,
+    46,
+    45,
+    46
    ],
    "interact": null
   },
@@ -2607,19 +2663,19 @@
    "asset": "torch_post",
    "sprite": "props/lantern_post",
    "path": "props/lantern_post.png",
-   "tile_x": 7,
-   "tile_y": 27,
+   "tile_x": 47,
+   "tile_y": 46,
    "size": [
     29,
     64
    ],
-   "note": "lights the demon door trail",
+   "note": "lights the stepping-stone causeway from the south shore",
    "layer": "decor",
    "collider": [
-    7,
-    27,
-    7,
-    27
+    47,
+    46,
+    47,
+    46
    ],
    "interact": null
   },
@@ -3852,11 +3908,11 @@
    "frames": [
     "fauna/duckling.png"
    ],
-   "tile_x": 44,
-   "tile_y": 40,
+   "tile_x": 43,
+   "tile_y": 41,
    "spawn": [
-    44,
-    40
+    43,
+    41
    ],
    "size": [
     16,
@@ -3902,11 +3958,11 @@
    "frames": [
     "fauna/duckling.png"
    ],
-   "tile_x": 49,
-   "tile_y": 39,
+   "tile_x": 50,
+   "tile_y": 42,
    "spawn": [
-    49,
-    39
+    50,
+    42
    ],
    "size": [
     16,
@@ -3922,20 +3978,20 @@
    "id": "fish_1",
    "kind": "fauna",
    "asset": "fish",
-   "sprite": "fauna/fish_pond",
-   "path": "fauna/fish_pond.png",
+   "sprite": "fauna/fish",
+   "path": "fauna/fish.png",
    "frames": [
-    "fauna/fish_pond.png"
+    "fauna/fish.png"
    ],
-   "tile_x": 45,
-   "tile_y": 38,
+   "tile_x": 43,
+   "tile_y": 39,
    "spawn": [
-    45,
-    38
+    43,
+    39
    ],
    "size": [
     32,
-    18
+    17
    ],
    "pen": "pond",
    "behavior": "swim",
@@ -3947,10 +4003,10 @@
    "id": "fish_2",
    "kind": "fauna",
    "asset": "fish",
-   "sprite": "fauna/fish_pond",
-   "path": "fauna/fish_pond.png",
+   "sprite": "fauna/fish",
+   "path": "fauna/fish.png",
    "frames": [
-    "fauna/fish_pond.png"
+    "fauna/fish.png"
    ],
    "tile_x": 48,
    "tile_y": 41,
@@ -3960,7 +4016,7 @@
    ],
    "size": [
     32,
-    18
+    17
    ],
    "pen": "pond",
    "behavior": "swim",
@@ -4299,14 +4355,14 @@
    "kind": "interactable",
    "asset": "demon_door",
    "rect": [
-    5,
-    19,
-    8,
-    21
+    45,
+    37,
+    48,
+    39
    ],
    "approach_tile": [
-    6,
-    22
+    46,
+    40
    ],
    "states": [
     "dormant: eyes closed, braziers cold",
@@ -4315,7 +4371,7 @@
     "open: doors parted, blue portal swirl, faint light spill on the ground"
    ],
    "trigger": "dormant until the player steps on the trail within 3 tiles, then awake; interact to speak; opens only after its riddle line is answered",
-   "notes": "two braziers flank it at (4,22) and (9,22); torch posts light the trail at (6,25) and (7,27)",
+   "notes": "stands on a rock island in the pond; two braziers flank it at (44,40) and (49,40), and torch posts light the causeway mouth at (45,46) and (47,46)",
    "layer": "building",
    "collider": null,
    "interact": "demon_door"

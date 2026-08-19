@@ -6,7 +6,7 @@
   2,
   2
  ],
- "count": 9,
+ "count": 10,
  "key": {
   "predicate": "R>110 and B>110 and G<R-35 and G<B-35",
   "erode_px": 1,
@@ -29,6 +29,24 @@
     360
    ],
    "opaque_px": 123670
+  },
+  {
+   "name": "brazier_cold",
+   "row": 0,
+   "col": 0,
+   "file": "demon_door/brazier_cold.png",
+   "crop": [
+    69,
+    262,
+    105,
+    110
+   ],
+   "baseline": [
+    52,
+    110
+   ],
+   "opaque_px": 7330,
+   "derived_from": "dormant"
   },
   {
    "name": "door_dormant",

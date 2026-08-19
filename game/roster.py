@@ -63,6 +63,8 @@ ROSTER = [
         "sprite": "angler", "name": "Fen Marrow", "age": ADULT,
         "home": "cottage_nw_2", "work": DOCK,
         "lines": ["Pond's got three big carp in it. Had four.",
+                  "I don't fish the far side. Not since they cut those stones "
+                  "out to the rock.",
                   "Fish don't care that you're in a hurry."],
     },
     {
@@ -70,7 +72,8 @@ ROSTER = [
         "home": "hobbit_hole_1", "work": STALL,
         "lines": ["I've sat on this bench through two floods and one very bad "
                   "wedding.",
-                  "That door in the west woods? Leave it be. It's got opinions."],
+                  "That face out on the pond rock? Leave it be. It's got "
+                  "opinions, and it's had nine hundred years to sharpen them."],
     },
     {
         "sprite": "elder_woman", "name": "Goodwife Perrin", "age": ELDER,
@@ -102,7 +105,8 @@ ROSTER = [
         "sprite": "elf_archer", "name": "Ilwen Fairshot", "age": ADULT,
         "home": "cottage_ne_1", "work": SQUARE,
         "lines": ["I walk the treeline twice a day. Habit, mostly.",
-                  "Something in the west woods watches back. I don't go alone."],
+                  "There's a face on the rock in the middle of the pond, and "
+                  "some days it's watching the water. Some days it isn't."],
     },
     {
         "sprite": "halfling_man", "name": "Bodo Tunnelly", "age": ADULT,

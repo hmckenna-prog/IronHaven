@@ -157,8 +157,13 @@ each with their own portrait bust and a distinct voice. Only the Wild One paces;
 the other three cycle idle and stance.
 
 The demon door cycles all four states, and **its question genuinely gates the
-opening**: closing the conversation on that line leaves it awake. Braziers and
-trail torches flicker warm once lit, on independent phases.
+opening**: closing the conversation on that line leaves it awake. Its braziers are
+cold while it sleeps and catch light when it wakes, and the trail torches flicker
+warm on independent phases.
+
+*(The door was later moved from the west forest to a rock island in the pond at
+your request — see "After Phase 9" below. Everything above still holds; only its
+location changed.)*
 
 ### Phase 7 — animals, plots and props · [`renders/phase07_props.png`](../renders/phase07_props.png)
 
@@ -314,5 +319,56 @@ to exist.
 **Two smaller things worth knowing about.** The supplied layout puts the dojo's
 south entrance directly above `cottage_ne_1`'s footprint, so the Chef's feet are
 behind that cottage's roof (D12) — moving either by two tiles would clear it. And
-the 28 sealed canopy pockets (D07) are gaps in `terrain.json` rather than in the
+the 26 sealed canopy pockets (D07) are gaps in `terrain.json` rather than in the
 renderer; filling them with `F` in the source grid would make the seal unnecessary.
+
+---
+
+## After Phase 9 — the demon door moved to the pond
+
+Requested after the build was finished, and done as a migration script
+(`tools/migrate_door_to_pond.py`) rather than by hand, so it is auditable and
+validates its own work before writing.
+
+The door now stands on a **rock island carved out of the pond** at (45,37)-(48,39),
+reached by a **five-stone causeway** running north up x=46 from the south shore.
+The stones are the only way to it — every other tile around the island is water.
+Two new walkable legend surfaces carry it, `rock` and `stepping_stone`, each with
+an authored tile; the rock gets its own autotile overlay set so the island has a
+soft shoreline into the water rather than a hard edge.
+
+Getting the island's *shape* right took two attempts, and the second one is why
+the migration validates itself. The first gave it wider shoulders, and four of
+those tiles came out walkable but unreachable — boxed in by the door's collider on
+one side, a brazier's collider below, and water on the other two. The migration now
+simulates the flood fill with those colliders applied and refuses to write if any
+island or causeway tile would be stranded.
+
+Three knock-on fixes, each found by a check rather than by eye:
+
+- **Swimmers.** Ducks and fish picked targets anywhere in the pond ellipse, which
+  now includes a rock. They check for water before moving.
+- **Villager anchors.** The pond work anchor took any walkable tile beside water,
+  so a stepping stone counted as shore and a child spawned in the middle of the
+  pond. `rock` and `stepping_stone` are excluded from every anchor.
+- **The braziers were always alight** (D15). The dormant state has cold braziers
+  sitting right there, so `brazier_cold` is sub-cropped too and the door draws both
+  itself, swapping them with its own state.
+
+Also fixed while in there: the pond fish was a painted diorama on opaque blue
+water, drawing a visible rectangle once the island put a different tone beside it.
+It is lifted out by its outline now (ASSET_GAPS G13).
+
+Three pond animals were standing where the island is and were moved to open water.
+Two villagers' lines referred to the door being in the west woods and now refer to
+the pond. The old west trail is left in place as a woodland dead end.
+
+**All ten verification tools still pass**, now 314 checks in `validate_scene`.
+
+Current renders: [`final_map.png`](../renders/final_map.png) ·
+[`phase06_demon_door.png`](../renders/phase06_demon_door.png) (open) ·
+[`demon_door_dormant.png`](../renders/demon_door_dormant.png) ·
+[`demon_door_crossing.gif`](../renders/demon_door_crossing.gif) (walking the
+stones). `phase02_terrain.png` and `phase03_buildings.png` are left as originally
+captured, because they document a partial world and re-rendering them now would
+show the finished town under a name that promises terrain or buildings only.

@@ -66,6 +66,16 @@
   "stair": {
    "color": "#B9BEC4",
    "walkable": true
+  },
+  "rock": {
+   "color": "#8C8F86",
+   "walkable": true,
+   "note": "wet mossy rock - the island the demon door stands on"
+  },
+  "stepping_stone": {
+   "color": "#9A9C92",
+   "walkable": true,
+   "note": "a stone standing in the water; the causeway to the door"
   }
  },
  "features": {
@@ -213,6 +223,54 @@
     0.28
    ],
    "open_at": "the four road mouths and the stream mouths"
+  },
+  "demon_door_island": {
+   "rows": {
+    "37": [
+     45,
+     48
+    ],
+    "38": [
+     45,
+     48
+    ],
+    "39": [
+     45,
+     48
+    ],
+    "40": [
+     44,
+     49
+    ]
+   },
+   "surface": "rock",
+   "note": "carved out of the pond; reachable only by the stepping stones"
+  },
+  "stepping_stones": {
+   "tiles": [
+    [
+     46,
+     41
+    ],
+    [
+     46,
+     42
+    ],
+    [
+     46,
+     43
+    ],
+    [
+     46,
+     44
+    ],
+    [
+     46,
+     45
+    ]
+   ],
+   "surface": "stepping_stone",
+   "note": "causeway from the pond's south shore at (46,46) north to the island's approach tile at (46,40)"
   }
  },
  "ground": [
@@ -253,15 +311,15 @@
   "FF1F11pT31111p121131pp12CCCCCCCCCCCC2221223wWw211411231F1FFF",
   "FFFF22pT11111p312241pp11CCCCCCCCCCCCp311111wWWw11141121F4FFF",
   "FF2FF1pp11111p1411121111pp111RRR141pp12111wWWWWwww211113FFFF",
-  "FFFFF1pp33132p141311211ppp111RRR111pp11211wWWWWWWWw1211FFFFF",
-  "FFFF11p121311p113111121111111RRR111111111wWWWWWWWWWw1111FFFF",
-  "FFF322p111111pp12121111122113RRR121321112wWWWWWWWWWw111F3FFF",
-  "FFFF41p111111pppp111311311121RRR11221111wWWWWWWWWWWWw2124FFF",
-  "FFFF31pppp1112211123122211211RRR111122331wWWWWWWWWWw112F2FFF",
-  "FFF1111ppp1111111143344121111RRR111311111wWWWWWWWWWw13111FFF",
-  "FFFFF111131221421211412121111RRRppppp13312wWWWWWWWw111121FFF",
-  "FFF11112111111311231111321121RRRpp31111311wWWwWwww111411FFFF",
-  "FFF44112321111233112211ppppppRRR1111131111wWw1w1313111141FFF",
+  "FFFFF1pp33132p141311211ppp111RRR111pp11211wWWkkkkWw1211FFFFF",
+  "FFFF11p121311p113111121111111RRR111111111wWWWkkkkWWw1111FFFF",
+  "FFF322p111111pp12121111122113RRR121321112wWWWkkkkWWw111F3FFF",
+  "FFFF41p111111pppp111311311121RRR11221111wWWWkkkkkkWWw2124FFF",
+  "FFFF31pppp1112211123122211211RRR111122331wWWWWoWWWWw112F2FFF",
+  "FFF1111ppp1111111143344121111RRR111311111wWWWWoWWWWw13111FFF",
+  "FFFFF111131221421211412121111RRRppppp13312wWWWoWWWw111121FFF",
+  "FFF11112111111311231111321121RRRpp31111311wWWwowww111411FFFF",
+  "FFF44112321111233112211ppppppRRR1111131111wWw1o1313111141FFF",
   "FFF11111211113112411231111pppRRR1111111111wWw13141121111FFFF",
   "FFF11121222124111311112141211RRR1131112311wWw1112113121FFFFF",
   "FFFF1111112114111331221113111RRR1312313411wWw3121111132FFFFF",

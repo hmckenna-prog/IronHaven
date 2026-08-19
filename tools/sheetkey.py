@@ -201,3 +201,82 @@ def rows_of(boxes, overlap=0.35):
     for row in rows:
         row.sort(key=lambda b: b[1])
     return rows
+
+
+# ---------------------------------------------------------------------------
+# isolating a subject painted on an opaque background
+# ---------------------------------------------------------------------------
+
+def isolate_subject(rgb, y0, x0, y1, x1, wall_max=90, min_area=200):
+    """Lift the main subject out of a cell that was painted on an opaque
+    background, using its own outline rather than its colour.
+
+    The fauna sheet's pond fish is the case this exists for: it is a little
+    underwater diorama - one big fish on flat blue water with weeds, bubbles and
+    a second small fish - and the fish is almost exactly the same hue as the
+    water behind it, so any colour key either keeps the water or eats the fish.
+
+    What works instead: these sprites all carry a closed dark outline. Flood fill
+    inward from the cell border, treating outline pixels as walls; everything the
+    fill reaches is background. What survives is the outline plus whatever it
+    encloses - the fish, and also the weeds and bubbles - so keep only the largest
+    connected piece and drop the rest.
+
+    Returns a boolean keep-mask for the cell region, or None if it found nothing.
+    """
+    sub = rgb[y0:y1 + 1, x0:x1 + 1]
+    h, w = sub.shape[0], sub.shape[1]
+    wall = sub.max(axis=2) < wall_max
+
+    # flood fill from the border across everything that is not wall
+    outside = np.zeros((h, w), dtype=bool)
+    stack = []
+    for x in range(w):
+        for y in (0, h - 1):
+            if not wall[y, x] and not outside[y, x]:
+                outside[y, x] = True
+                stack.append((y, x))
+    for y in range(h):
+        for x in (0, w - 1):
+            if not wall[y, x] and not outside[y, x]:
+                outside[y, x] = True
+                stack.append((y, x))
+    while stack:
+        cy, cx = stack.pop()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ny, nx = cy + dy, cx + dx
+            if 0 <= ny < h and 0 <= nx < w and not wall[ny, nx] \
+                    and not outside[ny, nx]:
+                outside[ny, nx] = True
+                stack.append((ny, nx))
+
+    candidate = ~outside
+    if not candidate.any():
+        return None
+    boxes = components(candidate, min_area=min_area)
+    if not boxes:
+        return None
+    # largest by area
+    boxes.sort(key=lambda b: -b[4])
+    by0, bx0, by1, bx1 = boxes[0][0], boxes[0][1], boxes[0][2], boxes[0][3]
+
+    # re-label just that box so we keep only its own pixels, not the whole rect
+    keep = np.zeros((h, w), dtype=bool)
+    region = candidate[by0:by1 + 1, bx0:bx1 + 1]
+    seen = np.zeros_like(region)
+    ys, xs = np.nonzero(region)
+    # seed from the largest component's own pixels: walk it again
+    start = (int(ys[0]), int(xs[0]))
+    st = [start]
+    seen[start] = True
+    while st:
+        cy, cx = st.pop()
+        keep[by0 + cy, bx0 + cx] = True
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                ny, nx = cy + dy, cx + dx
+                if 0 <= ny < region.shape[0] and 0 <= nx < region.shape[1] \
+                        and region[ny, nx] and not seen[ny, nx]:
+                    seen[ny, nx] = True
+                    st.append((ny, nx))
+    return keep if keep.any() else None

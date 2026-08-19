@@ -26,8 +26,12 @@ TILE_TO_CHAR = {
     "cobble_1.png": "C", "cobble_2.png": "C",
     "stair_1.png": "s", "sand_1.png": "S", "tilled_1.png": "T",
     "bridge_deck.png": "B", "bridge_rail_n.png": "B", "bridge_rail_s.png": "B",
+    "rock_1.png": "k", "rock_2.png": "k",
 }
 for f in range(4):
+    TILE_TO_CHAR["stepping_stone_1_f%d.png" % f] = "o"
+    TILE_TO_CHAR["stepping_stone_2_f%d.png" % f] = "o"
+    TILE_TO_CHAR["stepping_stone_shallow_f%d.png" % f] = "o"
     TILE_TO_CHAR["water_1_f%d.png" % f] = "w"
     TILE_TO_CHAR["water_2_f%d.png" % f] = "w"
     TILE_TO_CHAR["water_deep_f%d.png" % f] = "W"

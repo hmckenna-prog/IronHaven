@@ -75,6 +75,8 @@ docs/REPORT.md      what each phase produced, and what to do next
 - **[renders/final.png](renders/final.png)** — the market square at midday.
 - **[renders/final_map.png](renders/final_map.png)** — the whole 60x60 town in one
   image.
+- **[renders/demon_door_crossing.gif](renders/demon_door_crossing.gif)** — crossing
+  the stepping stones to the door on its island in the pond.
 - **[renders/final_walk.gif](renders/final_walk.gif)** — walking through the
   crowded square.
 

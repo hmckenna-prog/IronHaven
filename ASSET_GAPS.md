@@ -82,11 +82,13 @@ means each carries a few pixels of sand with it. Invisible in play: all three
 stand on the sand-tiled dojo yard the terrain grid already provides at
 (33,11)-(39,17), so the carried sand lands on matching sand.
 
-## G08 — no brazier sprite of its own; lifted from the demon door
+## G08 — no brazier sprite of its own; lifted from the demon door — *resolved*
 
-Two braziers flank the demon door at (4,22) and (9,22). The props sheet has none,
-so the lit brazier is sub-cropped out of the door's `awake` state, where it
-appears at full size. It is a clean extraction — flame, iron basket and all.
+Two braziers flank the demon door. The props sheet has none, so both are
+sub-cropped out of the door's own state sprites: the lit one from `awake`, and —
+added later — the **cold** one from `dormant`, so the braziers are dark while the
+door sleeps and catch light when it wakes (DECISIONS D15). Clean extractions
+both: flame, iron basket and all. No longer a gap in practice.
 
 ## G09 — no trees anywhere in the pack, and the forest needs three species
 
@@ -150,3 +152,22 @@ in the key range, using the same predicate and the same 2px edge band
 `verify_key.py` asserts against, so the invariant holds end to end: nothing the
 game loads has a magenta edge pixel. Loosening the test would have been the wrong
 fix. `sliced/` and `sliced_day/` both report 0.
+
+## G13 — the pond fish is painted on opaque water, and matches its background
+
+`fauna_sheet.png`'s pond fish is not a sprite on the magenta key: it is a small
+underwater diorama, one big fish on flat blue water with weeds, bubbles and a
+second little orange fish. Placed as-is it drew a blue rectangle on the pond,
+which was invisible while the fish sat in open water and became obvious the moment
+the demon door's island put a different tone next to it.
+
+Colour keying cannot help — the fish is very nearly the same hue as the water
+behind it, so any threshold either keeps the water or eats the fish. It is lifted
+out by its **outline** instead (`sheetkey.isolate_subject`): flood fill inward from
+the cell border treating the dark outline as a wall, then keep only the largest
+surviving connected piece, which discards the weeds, the bubbles and the second
+fish. The threshold is tuned by measurement — at 95 the fill leaked through the
+outline and the largest survivor was the small orange fish; 135 closes it.
+
+Result is a clean 108x59 fish on transparency. A fish drawn on the key like every
+other animal would not have needed any of this.

@@ -329,3 +329,24 @@ and counts those that change position or image, grouped by kind. **19 kinds, PAS
 - `docs/REPORT.md` written; README points at it and at the final renders.
 
 **All ten verification tools pass.**
+
+## After Phase 9 — the demon door moved to the pond (requested)
+
+The door now stands on a rock island carved out of the pond at (45,37)-(48,39),
+reached by a five-stone causeway up x=46 from the south shore at (46,46). The
+stones are the only way to it. Two new walkable surfaces, `rock` and
+`stepping_stone`, each with an authored tile; rock gets its own autotile overlay
+set so the island has a soft shoreline.
+
+Done as `tools/migrate_door_to_pond.py`, which validates its own work — including
+simulating the flood fill with the door's and braziers' colliders applied, after a
+first island shape left four tiles walkable but unreachable.
+
+Knock-ons handled: swimmers check for water before moving; `rock` and
+`stepping_stone` are excluded from villager work anchors; the braziers are now cold
+when the door sleeps (`brazier_cold` sub-cropped from the dormant state); the pond
+fish is lifted off its painted background by its outline; three displaced pond
+animals moved to open water; two villagers' lines rewritten; the Phase 6 capture
+route crosses the pond.
+
+**All ten tools still pass** — `validate_scene` now 314 checks, 0 failed.

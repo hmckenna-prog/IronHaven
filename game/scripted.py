@@ -18,8 +18,9 @@ ROUTES = {
     # phase 6: the dojo
     "dojo": [(31, 22), (33, 19), (35, 18), (36, 16), (36, 13), (38, 13),
              (39, 15), (37, 17), (35, 17)],
-    # phase 6: down the west trail to the demon door
-    "demon": [(18, 30), (13, 29), (9, 28), (7, 26), (6, 24), (6, 23), (6, 22)],
+    # phase 6: round the pond's south shore and out along the stepping stones
+    "demon": [(38, 33), (40, 38), (43, 44), (45, 46), (46, 46), (46, 45),
+              (46, 43), (46, 41), (46, 40)],
 }
 
 

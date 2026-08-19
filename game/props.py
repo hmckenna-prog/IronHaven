@@ -30,6 +30,10 @@ class Props(object):
         for p in self.scene.kind("prop"):
             if not p.get("path"):
                 continue
+            if p["asset"] == "brazier":
+                # game/demondoor.py draws these, swapping cold for lit with the
+                # door's own state
+                continue
             img = self.assets.sprite(p["path"], p.get("size"))
             if img is None:
                 continue

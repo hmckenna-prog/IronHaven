@@ -17,6 +17,7 @@ BASE_TILE = {
     "cobble": "cobble_1.png", "stair": "stair_1.png",
     "sand": "sand_1.png", "tilled": "tilled_1.png",
     "bridge": "bridge_deck.png",
+    "rock": "rock_1.png",
 }
 WATER_FRAMES = 4
 WATER_FPS = 4.0
@@ -37,6 +38,19 @@ class Terrain(object):
         v = 1 if ((x * 7 + y * 13) % 5) < 3 else 2
         return self.assets.tile("water_%d_f%d.png" % (v, frame))
 
+    def stepping_stone_tile(self, x, y, frame):
+        """A stone standing in water. The stone that sits in shallow water gets
+        the shallow variant, so its surroundings match the pond around it."""
+        shallow = False
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if self.scene.surface(x + dx, y + dy) == "water":
+                shallow = True
+                break
+        if shallow:
+            return self.assets.tile("stepping_stone_shallow_f%d.png" % frame)
+        v = 1 if ((x * 5 + y * 7) % 4) < 2 else 2
+        return self.assets.tile("stepping_stone_%d_f%d.png" % (v, frame))
+
     def bridge_tile(self, x, y):
         """A top-down bridge is a deck with a parapet down each side, so the
         part depends on whether this B tile has bridge above and below it."""
@@ -51,6 +65,11 @@ class Terrain(object):
     def base_for(self, surf, x, y, frame):
         if surf == "bridge":
             return self.bridge_tile(x, y)
+        if surf == "stepping_stone":
+            return self.stepping_stone_tile(x, y, frame)
+        if surf == "rock":
+            v = 1 if ((x * 3 + y * 5) % 5) < 3 else 2
+            return self.assets.tile("rock_%d.png" % v)
         if surf in ("water", "water_deep"):
             return self.water_tile(surf, x, y, frame)
         if surf == "cobble":

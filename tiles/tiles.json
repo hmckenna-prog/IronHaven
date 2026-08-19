@@ -24,13 +24,15 @@
   "forest2": 0,
   "tilled": 1,
   "sand": 2,
+  "rock": 2,
   "path": 3,
   "road": 4,
   "stair": 5,
   "cobble": 5,
   "bridge": 6,
   "water": 7,
-  "water_deep": 8
+  "water_deep": 8,
+  "stepping_stone": 8
  },
  "sets": [
   {

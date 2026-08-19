@@ -24,6 +24,9 @@ CHAR_TO_SURFACE = {
     "F": "forest", "R": "road", "p": "path", "C": "cobble",
     "s": "stair", "S": "sand", "T": "tilled",
     "w": "water", "W": "water_deep", "B": "bridge",
+    # added when the demon door moved to the pond: the rock island it stands on
+    # and the stepping stones that are the only way out to it
+    "k": "rock", "o": "stepping_stone",
 }
 
 # Which sliced sprite each placements.json asset name resolves to. The
@@ -99,7 +102,7 @@ FAUNA_SPRITE = {
     "dog": ["fauna/dog", "fauna/dog_sit", "fauna/collie", "fauna/puppy"],
     "cat": ["fauna/cat", "fauna/cat_black"],
     "duck": ["fauna/duck", "fauna/duckling"],
-    "fish": ["fauna/fish_pond"],
+    "fish": ["fauna/fish"],
     "songbird": ["fauna/songbird", "fauna/songbird_red", "fauna/crow"],
     "butterfly": ["fauna/butterfly"],
 }

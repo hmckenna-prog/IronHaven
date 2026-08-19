@@ -10,7 +10,7 @@
   5,
   9
  ],
- "count": 43,
+ "count": 44,
  "key": {
   "predicate": "R>110 and B>110 and G<R-35 and G<B-35",
   "erode_px": 1,
@@ -735,6 +735,24 @@
     98
    ],
    "opaque_px": 15731
+  },
+  {
+   "name": "fish",
+   "row": 5,
+   "col": 7,
+   "file": "fauna/fish.png",
+   "crop": [
+    752,
+    937,
+    108,
+    59
+   ],
+   "baseline": [
+    54,
+    59
+   ],
+   "opaque_px": 3845,
+   "derived_from": "fish_pond"
   },
   {
    "name": "mouse",

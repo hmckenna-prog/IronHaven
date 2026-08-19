@@ -207,3 +207,61 @@ decides their order. `ground` and `ground_overlay` still sit below the band and
 smoke and the windmill's sails ride over everything, tiles stay underneath.
 Reading the rule as three bands rather than six strata is what makes it do the
 thing it is obviously for.
+
+## D14 — the demon door moved to a rock island in the pond (requested change)
+
+You asked for the door to move to the pond with a stepping-stone path across the
+water to it. That overrides Ground Rule 5, which says the layout is supplied and
+not to be re-planned — but the layout is yours, and an explicit instruction beats
+a standing rule. Everything else in the layout is untouched.
+
+Done as `tools/migrate_door_to_pond.py` rather than by hand-editing the two data
+files, so the change is auditable, re-runnable, and validates its own work before
+writing anything.
+
+**What moved.** The door's footprint goes from (5,19)-(8,21) in the west forest to
+(45,37)-(48,39) in the middle of the pond, with its door tile at (46,40). Its two
+braziers move to (44,40) and (49,40) on the island's front shelf; its two torch
+posts move to (45,46) and (47,46), flanking the causeway mouth on the south shore.
+
+**The island.** 18 tiles carved out of the pond: x45-48 across y37-39 under the
+door, widening to x44-49 at y40 for the shelf that carries the approach tile and
+the braziers. Two new legend surfaces, both walkable: `rock` for the island and
+`stepping_stone` for the causeway, each with its own authored tile.
+
+The shape took two attempts. The first gave the island wider shoulders at y38-39,
+and four of those tiles came out **walkable but unreachable** — each boxed in by
+the door's own collider on one side, a brazier's collider below, and water on the
+other two. `build_scene.py` duly sealed them, which is the right behaviour but the
+wrong island. The migration now simulates the flood fill itself, with the door's
+and the braziers' colliders applied, and refuses to write if any island or
+causeway tile would be stranded.
+
+**The causeway.** Five stones down x=46 from y41 to y45, running from the south
+shore at (46,46) to the island's approach tile at (46,40). They are the only way
+out to the door: every other tile around the island is water.
+
+**Consequences handled.** Three pond animals — `duck_1`, `duck_3` and `fish_1` —
+were standing where the island now is, and were moved to open water; the island
+cannot be built without displacing them. Swimming animals now check for water
+before moving, because the pond is no longer a plain ellipse and a duck would
+otherwise paddle across the rock. Villager work anchors exclude `rock` and
+`stepping_stone`, because the pond anchor picked up a stepping stone as "shore"
+and a child spawned standing in the middle of the water. Two villagers' lines
+referred to the door being in the west woods and now refer to the pond, and the
+angler has a new line about the stones. The Phase 6 capture route now crosses the
+pond instead of walking the west trail.
+
+**The old west trail is left in place** as a woodland dead end. It is still a
+pleasant path into the forest, removing terrain carries more risk than leaving it,
+and the flood-fill invariant is unaffected either way.
+
+## D15 — the braziers are now cold when the door sleeps
+
+The prompt asks for "dormant with cold braziers", and until now the braziers were
+always alight, because the only brazier on the sheet was the one I sub-cropped out
+of the door's *awake* state (G08). The dormant state has cold ones sitting right
+there, so `brazier_cold` is now sub-cropped too, and `game/demondoor.py` draws
+both braziers itself — swapping cold for lit with its own state — rather than
+leaving them as ordinary static props. The beat the prompt asked for now actually
+lands.

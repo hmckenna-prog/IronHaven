@@ -141,6 +141,8 @@
   "forest": "#14401F",
   "bridge": "#8B6A45",
   "sand": "#E0CE9C",
-  "stair": "#B9BEC4"
+  "stair": "#B9BEC4",
+  "rock": "#8C8F86",
+  "stepping_stone": "#9A9C92"
  }
 }

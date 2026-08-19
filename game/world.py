@@ -58,6 +58,7 @@ def build_world(app):
 
     app.demon_door = DemonDoor(app)
     app.renderer.add_provider(lambda: [i for i in [app.demon_door.item()] if i]
+                              + app.demon_door.brazier_items()
                               + app.demon_door.light_items())
     app.demon_door.register_interactions()
 

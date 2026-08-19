@@ -59,10 +59,17 @@ class Animal(object):
         if self.behavior == "swim" and self.pond:
             cx, cy = self.pond["centre"]
             rx, ry = self.pond["radius_x"] - 1, self.pond["radius_y"] - 1
-            a = r.uniform(0, 6.2832)
-            k = math.sqrt(r.random())
-            return ((cx + math.cos(a) * rx * k + 0.5) * t,
-                    (cy + math.sin(a) * ry * k + 0.5) * t)
+            # The pond is no longer a plain ellipse: the demon door's rock island
+            # and its stepping stones stand in the middle of it. Reject targets
+            # that are not actually water, or a duck paddles across the island.
+            for _ in range(20):
+                a = r.uniform(0, 6.2832)
+                k = math.sqrt(r.random())
+                gx = cx + math.cos(a) * rx * k
+                gy = cy + math.sin(a) * ry * k
+                if self.scene.surface(int(gx), int(gy)) in ("water", "water_deep"):
+                    return ((gx + 0.5) * t, (gy + 0.5) * t)
+            return self.home
         if self.behavior == "flit":
             hx, hy = self.home
             return (hx + r.uniform(-2.4, 2.4) * t, hy + r.uniform(-2.0, 2.0) * t)
@@ -98,7 +105,15 @@ class Animal(object):
         nx = self.x + dx / d * self.speed
         ny = self.y + dy / d * self.speed
         t = self.scene.tile
-        if self.behavior in ("swim", "flit"):
+        if self.behavior == "swim":
+            # stay on water: the island and the stones are in the pond now
+            if self.scene.surface(int(nx // t), int(ny // t)) in ("water",
+                                                                 "water_deep"):
+                self.x, self.y = nx, ny
+            else:
+                self.target = None
+                self.pause = self.rng.uniform(0.3, 1.2)
+        elif self.behavior == "flit":
             self.x, self.y = nx, ny
         else:
             # land animals respect the collision grid

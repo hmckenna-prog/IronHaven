@@ -105,7 +105,11 @@ SHEETS = [
         "subcrops": {
             "awake": {"brazier": [0, 250, 105, 110],
                       "door_awake": [100, 0, 350, 360]},
-            "dormant": {"door_dormant": [100, 0, 350, 360]},
+            # the cold brazier, from the dormant state. Without it the braziers
+            # flanking the door are always alight, and "the braziers light with
+            # it" has nothing to land on.
+            "dormant": {"brazier_cold": [0, 250, 105, 110],
+                        "door_dormant": [100, 0, 350, 360]},
             "speaking": {"door_speaking": [100, 0, 350, 360]},
             "open": {"door_open": [100, 0, 350, 363]},
         },
@@ -185,6 +189,13 @@ SHEETS = [
         # cell; components inside it split them, left to right.
         "splits": {"waterfowl_group": ["duck", "songbird", "duckling", "crow",
                                        "songbird_red"]},
+        # The pond fish is painted on opaque blue water with weeds and bubbles,
+        # and is nearly the same hue as the water, so it is lifted out by its
+        # outline instead of by colour. See sheetkey.isolate_subject.
+        # wall_max tuned by measurement: at 95 the fill leaked through the big
+        # fish's outline and the largest surviving piece was the small orange
+        # fish at the bottom. 135 closes the outline.
+        "isolate": {"fish_pond": {"name": "fish", "wall_max": 135}},
     },
     {
         "id": "props", "category": "props",
@@ -396,6 +407,34 @@ def slice_sheet(spec, report=False):
                 if t:
                     emit(sub, t[1], t[0], t[3], t[2], ri, ci,
                          int(fg[t[0]:t[2] + 1, t[1]:t[3] + 1].sum()), origin=name)
+
+            iso = spec.get("isolate", {}).get(name)
+            if iso:
+                keep = sk.isolate_subject(rgb, y0, x0, y1, x1,
+                                          wall_max=iso.get("wall_max", 90))
+                if keep is not None:
+                    ys, xs = np.nonzero(keep)
+                    ky0, ky1 = int(ys.min()), int(ys.max())
+                    kx0, kx1 = int(xs.min()), int(xs.max())
+                    sub = np.zeros((ky1 - ky0 + 1, kx1 - kx0 + 1, 4),
+                                   dtype=np.uint8)
+                    src = rgb[y0 + ky0:y0 + ky1 + 1, x0 + kx0:x0 + kx1 + 1]
+                    m = keep[ky0:ky1 + 1, kx0:kx1 + 1]
+                    sub[:, :, :3] = src.astype(np.uint8)
+                    sub[:, :, 3] = np.where(m, 255, 0).astype(np.uint8)
+                    sub[:, :, :3][~m] = 0
+                    iname = iso.get("name", name + "_isolated")
+                    Image.fromarray(sub).save(
+                        os.path.join(outdir, iname + ".png"))
+                    entries.append({
+                        "name": iname, "row": ri, "col": ci,
+                        "file": "%s/%s.png" % (spec["id"], iname),
+                        "crop": [int(x0 + kx0), int(y0 + ky0),
+                                 int(kx1 - kx0 + 1), int(ky1 - ky0 + 1)],
+                        "baseline": [(kx1 - kx0 + 1) // 2, ky1 - ky0 + 1],
+                        "opaque_px": int(m.sum()),
+                        "derived_from": name,
+                    })
 
             if name in splits:
                 parts = sk.components(fg[y0:y1 + 1, x0:x1 + 1], min_area=40)

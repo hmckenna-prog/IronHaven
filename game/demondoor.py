@@ -110,9 +110,33 @@ class DemonDoor(object):
             it["glow_y"] = by - int(img.get_height() * 0.62)
         return it
 
+    def brazier_items(self):
+        """The two braziers that flank the door on its island, drawn here rather
+        than as ordinary props so they can be cold while the door sleeps and lit
+        once it wakes. Both sprites come off the sheet: the cold one out of the
+        dormant state, the lit one out of the awake state."""
+        out = []
+        t = self.app.scene.tile
+        name = "brazier" if self.lit else "brazier_cold"
+        for p in self.braziers:
+            img = self.app.assets.sprite("demon_door/%s.png" % name,
+                                         p.get("size"))
+            if img is None:
+                continue
+            bx = int((p["tile_x"] + 0.5) * t)
+            by = int((p["tile_y"] + 1) * t)
+            out.append({
+                "img": img,
+                "x": bx - img.get_width() // 2,
+                "y": by - img.get_height(),
+                "baseline": by,
+                "layer": "decor", "shadow": True,
+                "id": p["id"],
+            })
+        return out
+
     def light_items(self):
-        """Warm flicker on the braziers and the trail torches once it is awake.
-        Drawn as glows on top of the props, which are placed in Phase 7."""
+        """Warm flicker on the braziers and the trail torches once it is awake."""
         if not self.lit:
             return []
         t = self.app.scene.tile

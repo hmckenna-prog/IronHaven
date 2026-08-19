@@ -34,6 +34,10 @@ OVERLAY_PREFIX = {
     "tilled": "tilled", "sand": "sand", "path": "path", "road": "road",
     "cobble": "cobble", "stair": "stair", "bridge": "bridge",
     "water": "water", "water_deep": "water_deep",
+    # rock overlays into the water around the island, giving it a soft rocky
+    # shoreline. stepping_stone has no set: it shares deep water's priority so it
+    # never overlays anything, and its own tile already contains its water.
+    "rock": "rock",
 }
 
 

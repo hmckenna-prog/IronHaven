@@ -228,14 +228,19 @@ class Crowd(object):
                and not on_well(x, y) and not near_wizard(x, y)]
         out["square"] = cob or [(29, 31)]
         # the pond shore. Restricted to the pond itself: taking every walkable
-        # tile adjacent to water put the angler thirty tiles up the stream.
+        # tile adjacent to water put the angler thirty tiles up the stream. Also
+        # restricted to real shore: the demon door's island and its stepping
+        # stones are walkable and adjacent to water, and a child spawned standing
+        # on a stone in the middle of the pond.
+        SHORE = ("g1", "g2", "g3", "g4", "path", "road", "cobble", "sand",
+                 "tilled")
         pond = s.features["pond"]
         pcx, pcy = pond["centre"]
         prx, pry = pond["radius_x"] + 2, pond["radius_y"] + 2
         shore = []
         for y in range(max(0, pcy - pry), min(s.h, pcy + pry + 1)):
             for x in range(max(0, pcx - prx), min(s.w, pcx + prx + 1)):
-                if s.blocked(x, y):
+                if s.blocked(x, y) or s.surface(x, y) not in SHORE:
                     continue
                 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                     if s.surface(x + dx, y + dy) in ("water", "water_deep"):
@@ -266,9 +271,13 @@ class Crowd(object):
         s = self.app.scene
         ax, ay = anchor_tile
 
+        OFF_LIMITS = ("rock", "stepping_stone")
+
         def free(x, y):
             if s.blocked(x, y) or (x, y) in taken:
                 return False
+            if s.surface(x, y) in OFF_LIMITS:
+                return False   # the demon door's island is not a work anchor
             if min_gap > 0:
                 for t in taken:
                     if max(abs(t[0] - x), abs(t[1] - y)) < min_gap + 1:

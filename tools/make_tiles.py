@@ -30,8 +30,12 @@ T = 32
 # feathers into water rather than either meeting in a straight line.
 PRIORITY = {
     "g1": 0, "g2": 0, "g3": 0, "g4": 0, "forest": 0, "forest2": 0,
-    "tilled": 1, "sand": 2, "path": 3, "road": 4, "stair": 5,
-    "cobble": 5, "bridge": 6, "water": 7, "water_deep": 8,
+    "tilled": 1, "sand": 2, "rock": 2, "path": 3, "road": 4, "stair": 5,
+    "cobble": 5, "bridge": 6, "water": 7,
+    # A stepping stone shares deep water's priority so neither overlays the
+    # other: the tile already contains its own water, and shallow water lapping
+    # over its edge (priority 7, so it does overlay) is exactly what we want.
+    "water_deep": 8, "stepping_stone": 8,
 }
 
 # The autotile sets the prompt names. (outer surface that bleeds in, inner tile)
@@ -294,6 +298,64 @@ def paint_stair(img, base, seed):
     return img
 
 
+def paint_rock(img, base, seed):
+    """The island the demon door stands on: wet mossy rock. Bigger, flatter
+    clusters than grass, a few darker cracks, and green moss caught in them -
+    the door itself is mossy stone, so the rock it stands on should match."""
+    r = ramp(base, 4, 0.70, 1.14)
+    moss = (0x4C, 0x7A, 0x3E)
+    px = img.load()
+    for y in range(T):
+        for x in range(T):
+            px[x, y] = r[clustered(x, y, seed, 4, cell=6, jitter=0.26)]
+    # cracks: short dark runs, following the cluster grain
+    for i in range(5):
+        cx = int(h2(i, 0, seed + 21) * T)
+        cy = int(h2(i, 1, seed + 22) * T)
+        for k in range(int(3 + h2(i, 2, seed + 23) * 5)):
+            xx = (cx + k) % T
+            yy = (cy + (1 if h2(i, k, seed + 24) > 0.6 else 0)) % T
+            px[xx, yy] = r[0]
+    # moss in the low ground
+    for y in range(T):
+        for x in range(T):
+            if h2(x, y, seed + 31) > 0.90 and clustered(x, y, seed, 4, cell=6) == 0:
+                px[x, y] = moss
+    return img
+
+
+def paint_stepping_stone(img, base, seed, deep=True, phase=0):
+    """A stone standing in the water. The tile is the water it displaces plus a
+    rounded stone disc, so it drops straight into the pond with no transition
+    piece needed - which is why it shares deep water's autotile priority."""
+    water_base = (0x2F, 0x6F, 0xA8) if deep else (0x4A, 0x9B, 0xD4)
+    paint_water(img, water_base, seed=seed + 5, deep=deep, phase=phase)
+    px = img.load()
+    r = ramp(base, 4, 0.66, 1.16)
+    cx, cy = T / 2.0, T / 2.0 + 1.0
+    rx, ry = T * 0.40, T * 0.31
+    for y in range(T):
+        for x in range(T):
+            dx, dy = (x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry
+            d = dx * dx + dy * dy
+            # wobble the outline so the stone is not a clean ellipse
+            edge = 1.0 + (h2(x // 2, y // 2, seed + 41) - 0.5) * 0.22
+            if d > edge:
+                continue
+            # lit from the upper left, darker toward the waterline
+            v = 2 - int((dx * 0.6 + dy * 0.9) * 1.6)
+            if d > edge * 0.82:
+                v = 0                       # wet rim at the waterline
+            px[x, y] = r[max(0, min(3, v))]
+    # a highlight on the dry crown, and a couple of specks of moss
+    for i in range(5):
+        hx = int(cx + (h2(i, 0, seed + 51) - 0.5) * rx * 0.9)
+        hy = int(cy - ry * 0.35 + (h2(i, 1, seed + 52) - 0.5) * ry * 0.5)
+        if 0 <= hx < T and 0 <= hy < T:
+            px[hx, hy] = r[3]
+    return img
+
+
 def paint_forest(img, base, seed, dark=False):
     """The F tiles are canopy. This is the *ground* under it - a dark leafy
     floor - because Phase 2 draws the actual tree sprites on top."""
@@ -330,6 +392,18 @@ def surfaces(legend):
                 {"seed": 703, "part": "rail_n"}))
     out.append(("bridge_rail_s.png", paint_bridge, C["bridge"],
                 {"seed": 705, "part": "rail_s"}))
+    out.append(("rock_1.png", paint_rock, C["rock"], {"seed": 721}))
+    out.append(("rock_2.png", paint_rock, C["rock"], {"seed": 727}))
+    # two stepping-stone variants, and a shallow-water version for the one stone
+    # that stands in shallow water rather than deep
+    for f in range(4):
+        out.append(("stepping_stone_1_f%d.png" % f, paint_stepping_stone,
+                    C["stepping_stone"], {"seed": 731, "phase": f}))
+        out.append(("stepping_stone_2_f%d.png" % f, paint_stepping_stone,
+                    C["stepping_stone"], {"seed": 737, "phase": f}))
+        out.append(("stepping_stone_shallow_f%d.png" % f, paint_stepping_stone,
+                    C["stepping_stone"],
+                    {"seed": 743, "deep": False, "phase": f}))
     out.append(("forest_1.png", paint_forest, C["forest"], {"seed": 801}))
     out.append(("forest2_1.png", paint_forest, C["forest2"], {"seed": 811, "dark": True}))
     for f in range(4):
@@ -442,7 +516,8 @@ def main():
 
     # sand and bridge also need to bleed over anything harder than them
     for outer, src_name, rough in (("sand", "sand_1.png", 0.50),
-                                   ("bridge", "bridge_deck.png", 0.15)):
+                                   ("bridge", "bridge_deck.png", 0.15),
+                                   ("rock", "rock_1.png", 0.62)):
         tile = made[src_name]
         for i, piece in enumerate(PIECES):
             for v in range(VARIANTS):

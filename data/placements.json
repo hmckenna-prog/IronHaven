@@ -276,13 +276,13 @@
   {
    "id": "demon_door",
    "asset": "demon_door",
-   "x0": 5,
-   "y0": 19,
-   "x1": 8,
-   "y1": 21,
+   "x0": 45,
+   "y0": 37,
+   "x1": 48,
+   "y1": 39,
    "door": [
-    6,
-    22
+    46,
+    40
    ],
    "collider_inset": 1,
    "layer": "building"
@@ -534,8 +534,8 @@
   {
    "id": "duck_1",
    "asset": "duck",
-   "tile_x": 44,
-   "tile_y": 40,
+   "tile_x": 43,
+   "tile_y": 41,
    "pen": "pond",
    "behavior": "swim"
   },
@@ -550,16 +550,16 @@
   {
    "id": "duck_3",
    "asset": "duck",
-   "tile_x": 49,
-   "tile_y": 39,
+   "tile_x": 50,
+   "tile_y": 42,
    "pen": "pond",
    "behavior": "swim"
   },
   {
    "id": "fish_1",
    "asset": "fish",
-   "tile_x": 45,
-   "tile_y": 38,
+   "tile_x": 43,
+   "tile_y": 39,
    "pen": "pond",
    "behavior": "swim"
   },
@@ -1095,30 +1095,30 @@
   {
    "id": "brazier_1",
    "asset": "brazier",
-   "tile_x": 4,
-   "tile_y": 22,
-   "note": "flanks the demon door, left"
+   "tile_x": 44,
+   "tile_y": 40,
+   "note": "flanks the demon door on the island"
   },
   {
    "id": "brazier_2",
    "asset": "brazier",
-   "tile_x": 9,
-   "tile_y": 22,
-   "note": "flanks the demon door, right"
+   "tile_x": 49,
+   "tile_y": 40,
+   "note": "flanks the demon door on the island"
   },
   {
    "id": "torch_post_1",
    "asset": "torch_post",
-   "tile_x": 6,
-   "tile_y": 25,
-   "note": "lights the demon door trail"
+   "tile_x": 45,
+   "tile_y": 46,
+   "note": "lights the stepping-stone causeway from the south shore"
   },
   {
    "id": "torch_post_2",
    "asset": "torch_post",
-   "tile_x": 7,
-   "tile_y": 27,
-   "note": "lights the demon door trail"
+   "tile_x": 47,
+   "tile_y": 46,
+   "note": "lights the stepping-stone causeway from the south shore"
   },
   {
    "id": "gravestone_1",
@@ -1358,13 +1358,13 @@
   {
    "id": "demon_door",
    "asset": "demon_door",
-   "x0": 5,
-   "y0": 19,
-   "x1": 8,
-   "y1": 21,
+   "x0": 45,
+   "y0": 37,
+   "x1": 48,
+   "y1": 39,
    "approach_tile": [
-    6,
-    22
+    46,
+    40
    ],
    "facing": "south",
    "layer": "building",
@@ -1376,7 +1376,7 @@
     "open: doors parted, blue portal swirl, faint light spill on the ground"
    ],
    "trigger": "dormant until the player steps on the trail within 3 tiles, then awake; interact to speak; opens only after its riddle line is answered",
-   "notes": "two braziers flank it at (4,22) and (9,22); torch posts light the trail at (6,25) and (7,27)"
+   "notes": "stands on a rock island in the pond; two braziers flank it at (44,40) and (49,40), and torch posts light the causeway mouth at (45,46) and (47,46)"
   },
   {
    "id": "well",
@@ -1400,7 +1400,7 @@
  "notes": [
   "Coordinates are tile indices, origin top-left, x east, y south.",
   "Building rects are full footprints; inset colliders by 1 tile and y-sort by baseline.",
-  "The demon door trail is the one permitted dead end: it is a shrine, not a building.",
+  "The demon door stands on a rock island in the pond, reached only by the stepping stones down x=46. The old west forest trail is left in place as a woodland dead end.",
   "Props listed with a note belong to that structure and should not be moved independently."
  ]
 }
