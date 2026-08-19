@@ -317,3 +317,34 @@ its frame under a band of dead parchment.
 The frame is now sized to the portrait and centred vertically. Scaling the art up
 to fill the old frame would have meant a 1.34x runtime upscale of pixel art, which
 Ground Rule 6 rules out.
+
+## D18 — the gorilla redrawn to the supplied reference
+
+My first pass was wrong on almost every specific, and you sent a reference to show
+it. The gap between the two is worth recording, because it is the difference
+between "gorilla in business attire" as a phrase and as a picture:
+
+| | first pass | reference, and now |
+|---|---|---|
+| fur | near-black | **silverback grey**, mid-grey body, darker shading |
+| torso | navy suit jacket | **no jacket** — a broad white collar over a pale periwinkle shirt |
+| tie | plain red | **red regimental tie with yellow diagonal stripes** |
+| carrying | brown briefcase, hanging | **navy document folder**, tucked under one arm |
+| face | small dark muzzle | **large pale blue-grey mask**, heavy brow ridge, firm scowl |
+| height | 50px | 54px — he is a silverback, so he takes more room |
+
+The reference was supplied in conversation rather than as a file, so it is not in
+the repo. The spec above is therefore the record of what was matched, and it is
+also written into `sliced/gorilla/index.json` so the intent survives with the art.
+
+Two things needed a second attempt inside the redraw:
+
+- **The brow read as sunglasses.** Drawn as a 12px slab across the middle of the
+  face with the eyes inside it, he looked masked however the eyes were coloured.
+  The brow now stops *above* the eye row, with a lit top edge so it reads as bone,
+  and the eyes sit in a pool of shaded face tone rather than in black.
+- **The eyes were staring, not scowling.** They squint now — a heavy dark upper lid
+  does most of the work, which is what carries an expression at 7px across.
+
+His "don't ask about the suit" line went with the jacket. It is about the tie now,
+which is the better joke anyway given it is the loudest thing he owns.

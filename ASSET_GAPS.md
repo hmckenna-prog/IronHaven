@@ -184,9 +184,14 @@ Authored from scratch in `tools/make_gorilla.py`, following the precedent set by
 `tools/make_trees.py` for the forest: drawn from primitives in the pack's style,
 at final size so nothing resamples him, with three idle poses and a portrait bust.
 
-He holds up at 32px-tile scale and reads immediately as a gorilla in a suit — the
-sagittal crest and the heavy brow ridge are exaggerated on purpose, because they
-are the two shapes that stop him reading as a bear. He is still procedural art
-next to hand-drawn sheet characters: his face carries less expression than the
-dojo masters' portraits, and he has no walk cycle at all, which is fine while he
-holds position but would need authoring the moment he has to go anywhere.
+Redrawn once against a reference the user supplied (DECISIONS D18): silverback
+grey rather than near-black, shirtsleeves and a broad white collar rather than a
+suit jacket, a red regimental tie with yellow diagonals, and a navy folder under
+one arm rather than a briefcase. The heavy brow ridge is exaggerated on purpose —
+it and the pale face mask are the two shapes that stop him reading as a bear.
+
+He is still procedural art next to hand-drawn sheet characters: his face carries
+less expression than the dojo masters' portraits, and **he has no walk cycle at
+all**, which is fine while he holds position but would need authoring the moment
+he has to go anywhere. Getting him hand-drawn on a tenth sheet, in the same hand
+as the rest of the pack, would be the single biggest improvement available to him.

@@ -39,8 +39,9 @@ WIZARD_LINES = [
 # ---------------------------------------------------------------------------
 # the business gorilla
 # ---------------------------------------------------------------------------
-# He stands on the demon door's island in the pond, briefcase in one fist, and
-# treats a nine-hundred-year-old talking portal as an underperforming asset. The
+# He stands on the demon door's island in the pond - silverback grey, shirtsleeves
+# and a regimental tie, a navy folder under one arm - and treats a
+# nine-hundred-year-old talking portal as an underperforming asset. The
 # joke only works if he plays it completely straight, so he never winks at it.
 # Not a quest-giver, and he explains nothing.
 GORILLA_NAME = "Barnaby Knuckle"
@@ -51,8 +52,8 @@ GORILLA_LINES = [
     "monetised. I intend to correct that.",
     "It will not negotiate. I have tried mornings. I have tried flattery. "
     "I have tried a hamper.",
-    "Don't ask about the suit. Everyone asks about the suit. "
-    "It is a very good suit.",
+    "Don't ask about the tie. Everyone asks about the tie. "
+    "It is regimental, and I have earned it.",
     "If it ever opens properly, I would like first refusal on whatever is "
     "through there. In writing, ideally.",
 ]

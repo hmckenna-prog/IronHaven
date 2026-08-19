@@ -1,12 +1,13 @@
 {
  "sheet": "gorilla",
  "source": "authored by tools/make_gorilla.py",
+ "reference": "user-supplied bust, in conversation; not a file in this repo. Spec: silverback grey fur, no jacket, broad white collar over a pale periwinkle shirt, red regimental tie with yellow diagonals, navy document folder under one arm, large pale blue-grey face mask with a heavy brow ridge and a firm scowl.",
  "mode": "authored",
  "rows": [
   4
  ],
  "count": 4,
- "note": "The pack has no gorilla. Drawn from primitives in the pack's style at final size, so daylight.py copies it through without running the dusk->midday LUT.",
+ "note": "The pack has no gorilla. Drawn from primitives in the pack's style at final size, matched to the supplied reference: silverback grey, no jacket, white collar over a pale blue shirt, red tie with yellow diagonals, navy folder. daylight.py copies it through without the dusk->midday LUT.",
  "cells": [
   {
    "name": "idle_0",
@@ -16,14 +17,14 @@
    "crop": [
     0,
     0,
-    40,
-    50
+    44,
+    54
    ],
    "baseline": [
-    20,
-    50
+    22,
+    54
    ],
-   "opaque_px": 1453,
+   "opaque_px": 1792,
    "authored": true
   },
   {
@@ -34,14 +35,14 @@
    "crop": [
     0,
     0,
-    40,
-    50
+    44,
+    54
    ],
    "baseline": [
-    20,
-    50
+    22,
+    54
    ],
-   "opaque_px": 1449,
+   "opaque_px": 1785,
    "authored": true
   },
   {
@@ -52,14 +53,14 @@
    "crop": [
     0,
     0,
-    40,
-    50
+    44,
+    54
    ],
    "baseline": [
-    20,
-    50
+    22,
+    54
    ],
-   "opaque_px": 1357,
+   "opaque_px": 1712,
    "authored": true
   },
   {
@@ -77,7 +78,7 @@
     31,
     76
    ],
-   "opaque_px": 3205,
+   "opaque_px": 3956,
    "authored": true
   }
  ]

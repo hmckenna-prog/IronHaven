@@ -400,6 +400,15 @@ Adding him exposed a cosmetic bug in the dialogue box affecting **every** NPC �
 portraits are 76px tall but the frame was a fixed 102px, so every bust sat under a
 band of dead parchment. Frames are sized to the portrait and centred now (D17).
 
+**He was redrawn once.** The first pass had him near-black in a navy suit jacket
+with a plain red tie and a briefcase; the user sent a reference showing a
+silverback in shirtsleeves — broad white collar over a pale periwinkle shirt, a red
+regimental tie with yellow diagonals, and a navy folder under one arm. D18 tables
+the differences. Two problems inside the redraw needed a second look of their own:
+the brow ridge, drawn as a slab across the eyes, read as **sunglasses**, and the
+eyes were staring rather than scowling — both fixed by lifting the brow above the
+eye row and letting a heavy upper lid do the expression.
+
 Render: [`gorilla.png`](../renders/gorilla.png) — him mid-conversation, and the
 line that best explains him.
 
