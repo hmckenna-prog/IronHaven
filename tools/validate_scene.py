@@ -228,10 +228,17 @@ def main():
                 "(%d,%d) not in %s" % (f["tile_x"], f["tile_y"], pen_name))
 
     # --- sprites all resolve ---------------------------------------------
+    # Check sliced_day/ first: that is what the game loads, and it is what is
+    # committed. sliced/ is the regenerable intermediate and is gitignored, so
+    # checking only there fails on a fresh clone.
     missing = []
     for p in scene["placements"]:
-        if p.get("path") and not os.path.isfile(os.path.join(ROOT, "sliced", p["path"])):
-            missing.append(p["path"])
+        rel = p.get("path")
+        if not rel:
+            continue
+        if not any(os.path.isfile(os.path.join(ROOT, d, rel))
+                   for d in ("sliced_day", "sliced")):
+            missing.append(rel)
     r.check("every placement's sprite file exists", not missing,
             "%d missing, e.g. %s" % (len(missing), sorted(set(missing))[:4]))
 

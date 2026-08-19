@@ -56,7 +56,15 @@ def main():
     strict = "--strict" in sys.argv
     worst = []
     total_bad = 0
-    files = sorted(glob.glob(os.path.join(ROOT, "sliced", "*", "*.png")))
+    # sliced/ is the regenerable intermediate and is gitignored, so on a fresh
+    # clone check sliced_day/ instead - the graded sprites carry any surviving
+    # fringe through the LUT, so the test is still valid there.
+    tree = "sliced"
+    files = sorted(glob.glob(os.path.join(ROOT, tree, "*", "*.png")))
+    if not files:
+        tree = "sliced_day"
+        files = sorted(glob.glob(os.path.join(ROOT, tree, "*", "*.png")))
+    print("checking %s/" % tree)
     for f in files:
         bad, opaque = fringe_count(f)
         total_bad += bad
