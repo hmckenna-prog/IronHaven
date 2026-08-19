@@ -158,6 +158,92 @@ def main():
             fails.append("%s movement wrong: moved=%s expected=%s"
                          % (m.name, moved, want))
 
+    # ---- the business gorilla ---------------------------------------------
+    # Added at the user's request and authored from scratch, so he gets the same
+    # scrutiny as the supplied five: on his tile, holds position, cycles his
+    # poses, and a conversation that runs start to finish.
+    gor = [n for n in app.notables.npcs if n.pid == "business_gorilla"]
+    print("business gorilla present: %s" % ("yes" if gor else "NO"))
+    if not gor:
+        fails.append("no business gorilla")
+    else:
+        g = gor[0]
+        src = s.by_id["business_gorilla"]
+        gt = (int(g.x // t), int(g.y // t))
+        on_tile = gt == (src["tile_x"], src["tile_y"])
+        print("  on his listed tile (%d,%d): %s"
+              % (src["tile_x"], src["tile_y"], "yes" if on_tile else "NO %s" % (gt,)))
+        if not on_tile:
+            fails.append("gorilla not on his listed tile")
+
+        surf = s.surface(*gt)
+        print("  standing on: %s" % surf)
+        if surf != "rock":
+            fails.append("gorilla is not on the island's rock, but on %s" % surf)
+
+        # reachable on foot from the square, i.e. across the stepping stones
+        route = app.pathfinder.path(app.pathfinder.nearest_walkable(29, 31),
+                                   app.pathfinder.nearest_walkable(*gt))
+        print("  reachable on foot from the square: %s (%s tiles)"
+              % ("yes" if route else "NO", len(route) if route else 0))
+        if not route:
+            fails.append("gorilla is not reachable on foot")
+
+        # holds position, and cycles his poses
+        before = (g.x, g.y)
+        seen = set()
+        for _ in range(60 * 12):
+            app.update(dt)
+            img = g.image()
+            if img is not None:
+                seen.add(id(img))
+        print("  held position over 12 s: %s"
+              % ("yes" if (g.x, g.y) == before else "NO"))
+        if (g.x, g.y) != before:
+            fails.append("the gorilla moved; he is meant to hold position")
+        print("  distinct idle poses seen: %d" % len(seen))
+        if len(seen) < 3:
+            fails.append("gorilla cycles only %d poses, expected 3" % len(seen))
+
+        # conversation runs to the end, with his portrait
+        has_portrait = g.sprites.portrait(0) is not None
+        n_lines = len(g.lines)
+        g.talk()
+        steps = 0
+        while app.dialogue.active and steps < 40:
+            app.dialogue.reveal = float(len(app.dialogue.current()))
+            app.dialogue.advance()
+            steps += 1
+        print("  portrait: %s   %d lines, ran %d to the end: %s"
+              % ("yes" if has_portrait else "NO", n_lines, steps,
+                 "yes" if steps >= n_lines else "NO"))
+        if not has_portrait:
+            fails.append("gorilla has no portrait")
+        if not (4 <= n_lines <= 6):
+            fails.append("gorilla has %d lines, 4-6 expected" % n_lines)
+        if steps < n_lines:
+            fails.append("gorilla conversation did not run to the end")
+
+        # he must not swallow the door's own interaction, nor it his
+        door_tile = app.demon_door.approach
+        app.player.x = (door_tile[0] + 0.5) * t
+        app.player.y = (door_tile[1] + 0.5) * t
+        app.dialogue.close()
+        app.interact.update(dt)
+        pick_door = app.interact.candidate
+        app.player.x = (gt[0] + 0.5) * t
+        app.player.y = (gt[1] + 0.9) * t
+        app.interact.update(dt)
+        pick_gor = app.interact.candidate
+        dn = pick_door["id"] if pick_door else None
+        gn = pick_gor["id"] if pick_gor else None
+        print("  on the approach tile you get: %s" % dn)
+        print("  standing beside him you get: %s" % gn)
+        if dn != "demon_door":
+            fails.append("the gorilla swallows the door's interaction (%s)" % dn)
+        if gn != "npc_business_gorilla":
+            fails.append("the gorilla is not separately interactable (%s)" % gn)
+
     # ---- the demon door ---------------------------------------------------
     d = app.demon_door
     print("demon door starts: %s" % d.state)

@@ -77,6 +77,8 @@ docs/REPORT.md      what each phase produced, and what to do next
   image.
 - **[renders/demon_door_crossing.gif](renders/demon_door_crossing.gif)** — crossing
   the stepping stones to the door on its island in the pond.
+- **[renders/gorilla.png](renders/gorilla.png)** — Barnaby Knuckle, Acquisitions,
+  doing business at the demon door.
 - **[renders/final_walk.gif](renders/final_walk.gif)** — walking through the
   crowded square.
 

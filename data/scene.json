@@ -4351,6 +4351,27 @@
    "interact": "master_chef"
   },
   {
+   "id": "business_gorilla",
+   "kind": "character",
+   "asset": "business_gorilla",
+   "sprite": "gorilla/idle_0",
+   "path": "gorilla/idle_0.png",
+   "tile_x": 48,
+   "tile_y": 40,
+   "spawn": [
+    48,
+    40
+   ],
+   "size": [
+    40,
+    50
+   ],
+   "note": "the demon door's island, east of the approach tile; holds position",
+   "layer": "entity",
+   "collider": null,
+   "interact": "business_gorilla"
+  },
+  {
    "id": "interact_demon_door",
    "kind": "interactable",
    "asset": "demon_door",

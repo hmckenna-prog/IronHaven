@@ -246,8 +246,10 @@ def main():
     got = {}
     for p in scene["placements"]:
         got[p["kind"]] = got.get(p["kind"], 0) + 1
+    # 6 characters were supplied; the business gorilla was added later at the
+    # user's request (DECISIONS D16), so the expected count is 7.
     for kind, want in (("building", 20), ("pen", 4), ("prop", 96),
-                       ("fauna", 40), ("character", 6), ("interactable", 2)):
+                       ("fauna", 40), ("character", 7), ("interactable", 2)):
         r.check("%d %ss" % (want, kind), got.get(kind, 0) == want,
                 str(got.get(kind, 0)))
 

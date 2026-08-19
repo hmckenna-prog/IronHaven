@@ -28,6 +28,9 @@ ROOF_ALLOWANCE = 2.5
 # Character sheets scale by sheet, not by cell name: every frame of the player
 # has to end up the same height as his idle or he changes size when he walks.
 SHEET_RULES = {
+    # authored at 50px tall, a head over the villagers' 43 - he is a big animal.
+    # 1.5625 tiles is exactly 50px, so nothing resamples him.
+    "gorilla": ["h", 1.5625],
     "player": ["h", 1.6],
     "wizard": ["h", 1.7],
     "dojo_masters": ["h", 1.5],

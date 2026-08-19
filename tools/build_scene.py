@@ -114,6 +114,7 @@ CHARACTER_SPRITE = {
     "dojo_master_scribe": "dojo_masters/scribe_idle",
     "dojo_master_wild_one": "dojo_masters/wild_one_idle",
     "dojo_master_chef": "dojo_masters/chef_idle",
+    "business_gorilla": "gorilla/idle_0",
 }
 
 # Props you cannot walk through. Everything not listed here is ground dressing

@@ -36,6 +36,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "sliced")
 DST = os.path.join(ROOT, "sliced_day")
 ALPHA_CUT = 128
+
+# Sheets that were authored here rather than supplied, already drawn at final
+# size in midday colours. Running the dusk->midday LUT over them would brighten
+# colours that were picked for midday in the first place, so they are copied
+# through verbatim. tools/make_gorilla.py writes this one.
+AUTHORED_SHEETS = {"gorilla"}
 MAX_PALETTE = 384      # snap against at most this many colours per sprite
 
 
@@ -171,6 +177,15 @@ def process(rel, lut, sizes, report):
     a = np.asarray(im)
     sheet = rel.split(os.sep)[0]
     name = os.path.splitext(os.path.basename(rel))[0]
+
+    if sheet in AUTHORED_SHEETS:
+        dst = os.path.join(DST, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy(src, dst)
+        if report:
+            print("  %-34s %4dx%-4d authored, copied verbatim"
+                  % ("%s/%s" % (sheet, name), im.width, im.height))
+        return
 
     day_pal = build_palette(a, lut)
 

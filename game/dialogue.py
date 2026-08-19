@@ -112,13 +112,17 @@ class Dialogue(object):
 
         tx = x + 14
         if self.portrait is not None:
-            ph = BOX_H - 16
-            pw = int(self.portrait.get_width() * ph / float(self.portrait.get_height()))
-            frame = pygame.Rect(x + 8, y + 8, pw, ph)
+            # Frame the portrait at its own size and centre it vertically, rather
+            # than stretching a fixed-height frame around it. Every portrait is
+            # 76px tall by design (tools/scaling.PORTRAIT_H) while the box is
+            # taller, so a fixed frame left a band of dead parchment above each
+            # bust. Scaling the art to fill instead would mean a 1.34x runtime
+            # upscale of pixel art, which Ground Rule 6 rules out.
+            pw, ph = self.portrait.get_width(), self.portrait.get_height()
+            fy = y + (BOX_H - ph) // 2
+            frame = pygame.Rect(x + 8, fy, pw, ph)
             pygame.draw.rect(surf, (206, 190, 156), frame)
-            surf.blit(self.portrait, (frame.x, frame.bottom - self.portrait.get_height()),
-                      area=pygame.Rect(0, max(0, self.portrait.get_height() - ph),
-                                       self.portrait.get_width(), ph))
+            surf.blit(self.portrait, (frame.x, frame.y))
             pygame.draw.rect(surf, NAME_COL, frame, 2)
             tx = frame.right + 14
 

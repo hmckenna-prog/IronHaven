@@ -1,0 +1,84 @@
+{
+ "sheet": "gorilla",
+ "source": "authored by tools/make_gorilla.py",
+ "mode": "authored",
+ "rows": [
+  4
+ ],
+ "count": 4,
+ "note": "The pack has no gorilla. Drawn from primitives in the pack's style at final size, so daylight.py copies it through without running the dusk->midday LUT.",
+ "cells": [
+  {
+   "name": "idle_0",
+   "row": 0,
+   "col": 0,
+   "file": "gorilla/idle_0.png",
+   "crop": [
+    0,
+    0,
+    40,
+    50
+   ],
+   "baseline": [
+    20,
+    50
+   ],
+   "opaque_px": 1453,
+   "authored": true
+  },
+  {
+   "name": "idle_1",
+   "row": 0,
+   "col": 1,
+   "file": "gorilla/idle_1.png",
+   "crop": [
+    0,
+    0,
+    40,
+    50
+   ],
+   "baseline": [
+    20,
+    50
+   ],
+   "opaque_px": 1449,
+   "authored": true
+  },
+  {
+   "name": "idle_2",
+   "row": 0,
+   "col": 2,
+   "file": "gorilla/idle_2.png",
+   "crop": [
+    0,
+    0,
+    40,
+    50
+   ],
+   "baseline": [
+    20,
+    50
+   ],
+   "opaque_px": 1357,
+   "authored": true
+  },
+  {
+   "name": "portrait",
+   "row": 0,
+   "col": 3,
+   "file": "gorilla/portrait.png",
+   "crop": [
+    0,
+    0,
+    62,
+    76
+   ],
+   "baseline": [
+    31,
+    76
+   ],
+   "opaque_px": 3205,
+   "authored": true
+  }
+ ]
+}

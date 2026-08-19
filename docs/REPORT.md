@@ -365,6 +365,44 @@ the pond. The old west trail is left in place as a woodland dead end.
 
 **All ten verification tools still pass**, now 314 checks in `validate_scene`.
 
+---
+
+## After Phase 9 — the business gorilla
+
+**Barnaby Knuckle, Acquisitions** stands on the island's front shelf at (48,40),
+briefcase in fist, two tiles east of the door's approach tile.
+
+No gorilla exists on any of the nine sheets (G14), so he is authored from scratch
+in `tools/make_gorilla.py`, following the precedent `tools/make_trees.py` set for
+the forest: primitives in the house style — flat fills, discrete value steps, no
+gradients, no AA, hard `#0E0D14` outline, light from the upper left. Three idle
+poses and a portrait bust, drawn at final size so nothing resamples him.
+`tools/daylight.py` copies authored sheets through verbatim now, rather than
+running the dusk→midday LUT over colours already chosen for midday.
+
+Two drawing bugs are recorded in D16 because both were invisible in the code and
+obvious in the render: he had **no arms** (drawn before the torso, so the jacket
+painted over them — fixed by making them sleeves, which is the better costume
+anyway), and the tie-adjust pose **read as nothing** (raised forearm drawn behind
+the lapels).
+
+The placement is the part worth checking rather than trusting. The interact system
+picks the nearest candidate, so `tools/add_gorilla.py` asserts he is on rock,
+outside the door's footprint, and at least two tiles from its approach tile — and
+`verify_notables` now proves the outcome: **on the approach tile you get the door;
+standing beside him you get him.** He also holds position, cycles all three poses,
+and runs his five lines start to finish with his own portrait.
+
+His sprite is nudged 12px west within its tile: centred, his shoulder sat behind
+the east brazier's cage and read as a z-order bug. The tile is unchanged.
+
+Adding him exposed a cosmetic bug in the dialogue box affecting **every** NPC —
+portraits are 76px tall but the frame was a fixed 102px, so every bust sat under a
+band of dead parchment. Frames are sized to the portrait and centred now (D17).
+
+Render: [`gorilla.png`](../renders/gorilla.png) — him mid-conversation, and the
+line that best explains him.
+
 Current renders: [`final_map.png`](../renders/final_map.png) ·
 [`phase06_demon_door.png`](../renders/phase06_demon_door.png) (open) ·
 [`demon_door_dormant.png`](../renders/demon_door_dormant.png) ·

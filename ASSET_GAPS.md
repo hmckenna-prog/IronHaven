@@ -171,3 +171,22 @@ outline and the largest survivor was the small orange fish; 135 closes it.
 
 Result is a clean 108x59 fish on transparency. A fish drawn on the key like every
 other animal would not have needed any of this.
+
+## G14 — no gorilla, business or otherwise
+
+The brief later called for a business gorilla standing at the demon door. The
+fauna sheet covers livestock, pets, birds and critters — sheep, cows, pigs, hens,
+dogs, cats, waterfowl, a rabbit, a hedgehog, a frog, insects, a mouse — and
+nothing primate. Nothing on any of the nine sheets could be recoloured or
+recomposed into one.
+
+Authored from scratch in `tools/make_gorilla.py`, following the precedent set by
+`tools/make_trees.py` for the forest: drawn from primitives in the pack's style,
+at final size so nothing resamples him, with three idle poses and a portrait bust.
+
+He holds up at 32px-tile scale and reads immediately as a gorilla in a suit — the
+sagittal crest and the heavy brow ridge are exaggerated on purpose, because they
+are the two shapes that stop him reading as a bear. He is still procedural art
+next to hand-drawn sheet characters: his face carries less expression than the
+dojo masters' portraits, and he has no walk cycle at all, which is fine while he
+holds position but would need authoring the moment he has to go anywhere.

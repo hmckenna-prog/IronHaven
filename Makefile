@@ -4,6 +4,8 @@ VENV = .venv/bin
 art:            ## slice the sheets, author tiles, apply the daylight LUT
 	$(VENV)/python tools/slice_sheets.py --report
 	$(VENV)/python tools/make_tiles.py
+	$(VENV)/python tools/make_trees.py
+	$(VENV)/python tools/make_gorilla.py
 	$(VENV)/python tools/daylight.py
 
 scene:          ## merge the supplied layout files into data/scene.json

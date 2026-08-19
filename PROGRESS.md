@@ -350,3 +350,28 @@ animals moved to open water; two villagers' lines rewritten; the Phase 6 capture
 route crosses the pond.
 
 **All ten tools still pass** — `validate_scene` now 314 checks, 0 failed.
+
+## After Phase 9 — the business gorilla (requested)
+
+**Barnaby Knuckle, Acquisitions** now stands on the demon door's island at
+(48,40), briefcase in fist, treating a nine-hundred-year-old talking portal as an
+underperforming asset.
+
+No gorilla exists anywhere in the pack (ASSET_GAPS G14), so he is authored from
+scratch in `tools/make_gorilla.py` — primitives in the house style, at final size
+(50px, a head over the villagers), three idle poses and a portrait bust.
+`tools/daylight.py` now copies authored sheets through verbatim instead of running
+the dusk→midday LUT over colours already picked for midday. Placed by
+`tools/add_gorilla.py`, which validates that he is on the island's rock, outside
+the door's footprint, and far enough from its approach tile to be separately
+interactable.
+
+`verify_notables` was extended to hold him to the same standard as the supplied
+five, including the interaction check: **on the approach tile you get the door,
+standing beside him you get him.**
+
+Also fixed while in there: portraits are framed at their own size in the dialogue
+box and centred, instead of sitting under a band of dead parchment (D17). That
+affected every NPC, not just him.
+
+**All ten tools pass** — `validate_scene` now 315 checks, 0 failed.

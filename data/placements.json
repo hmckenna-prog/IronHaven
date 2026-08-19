@@ -1352,6 +1352,13 @@
    "tile_x": 35,
    "tile_y": 17,
    "note": "by the torii gate"
+  },
+  {
+   "id": "business_gorilla",
+   "asset": "business_gorilla",
+   "tile_x": 48,
+   "tile_y": 40,
+   "note": "the demon door's island, east of the approach tile; holds position"
   }
  ],
  "interactables": [

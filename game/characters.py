@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""The five you are meant to notice, and the door in the west woods.
+"""The notable characters: the wizard, the four masters of the dojo, and the
+gorilla who does business at the demon door.
 
 The wizard stands at the east edge of the square where placements.json puts him,
 with clear space around him. He does not patrol: he idles, works his way through
@@ -33,6 +34,27 @@ WIZARD_LINES = [
     "I expect.",
     "Go on then. I'll be here. I'm always here — it's the one trick I've "
     "properly mastered.",
+]
+
+# ---------------------------------------------------------------------------
+# the business gorilla
+# ---------------------------------------------------------------------------
+# He stands on the demon door's island in the pond, briefcase in one fist, and
+# treats a nine-hundred-year-old talking portal as an underperforming asset. The
+# joke only works if he plays it completely straight, so he never winks at it.
+# Not a quest-giver, and he explains nothing.
+GORILLA_NAME = "Barnaby Knuckle"
+GORILLA_LINES = [
+    "Barnaby Knuckle. Acquisitions. Mind the stones on your way back — "
+    "no handrail, no rail of any kind. I have filed twice.",
+    "Nine hundred years that face has sat on this rock and not one of them "
+    "monetised. I intend to correct that.",
+    "It will not negotiate. I have tried mornings. I have tried flattery. "
+    "I have tried a hamper.",
+    "Don't ask about the suit. Everyone asks about the suit. "
+    "It is a very good suit.",
+    "If it ever opens properly, I would like first refusal on whatever is "
+    "through there. In writing, ideally.",
 ]
 
 MASTERS = {
@@ -94,7 +116,7 @@ class StandingNpc(object):
     """Holds position, cycles frames, optional glow, talks when interacted."""
 
     def __init__(self, app, pid, name, sprites, lines, idle_names,
-                 glow=None, cycle=3.0):
+                 glow=None, cycle=3.0, nudge_x=0):
         self.app = app
         self.pid = pid
         self.name = name
@@ -107,7 +129,11 @@ class StandingNpc(object):
         p = app.scene.by_id.get(pid, {})
         tx, ty = app.scene.spawn_of(pid) or (30, 30)
         t = app.scene.tile
-        self.x = (tx + 0.5) * t
+        # nudge_x shifts the sprite within its own tile, for the one case where a
+        # tile-centred sprite collides with a neighbouring prop: the gorilla's
+        # right shoulder ended up behind the brazier's iron cage, which read as a
+        # z-order bug rather than as depth. The tile he occupies is unchanged.
+        self.x = (tx + 0.5) * t + nudge_x
         self.y = (ty + 0.85) * t
         self.tile_x, self.tile_y = tx, ty
         self.size = p.get("size")
@@ -222,6 +248,21 @@ class Notables(object):
                  "idle_front_0", "idle_front_3"],
                 glow=(30, (150, 205, 255), 150, 0.78), cycle=1.35)
             npc.glow_dx = 10
+            self.npcs.append(npc)
+
+        # --- the business gorilla ---------------------------------------
+        gor = s.by_id.get("business_gorilla")
+        if gor:
+            sprites = SpriteSet(
+                app.assets, "gorilla", gor.get("size"),
+                idle=["idle_0", "idle_1", "idle_2"],
+                portraits=["portrait"])
+            # weighted so he mostly stands still: at rest, a breath, at rest,
+            # then the tie. A flat cycle made him look like he was fidgeting.
+            npc = StandingNpc(
+                app, "business_gorilla", GORILLA_NAME, sprites, GORILLA_LINES,
+                ["idle_0", "idle_1", "idle_0", "idle_0", "idle_2", "idle_0"],
+                cycle=1.9, nudge_x=-12)
             self.npcs.append(npc)
 
         # --- the four masters -------------------------------------------

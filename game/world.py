@@ -95,6 +95,18 @@ def build_world(app):
     app.renderer.add_overlay(app.interact.draw)
     app.renderer.add_overlay(app.dialogue.draw)
 
+    if getattr(app.args, "talk", None):
+        # capture support: open a named NPC's conversation and hold it there
+        want = app.args.talk
+        for n in app.notables.npcs:
+            if n.pid == want:
+                n.talk()
+                for _ in range(max(0, getattr(app.args, "talk_line", 0))):
+                    app.dialogue.reveal = float(len(app.dialogue.current()))
+                    app.dialogue.advance()
+                app.dialogue.reveal = float(len(app.dialogue.current()))
+                break
+
     if getattr(app.args, "script", None):
         from .scripted import ScriptedWalk
         app.script = ScriptedWalk(app, app.args.script)

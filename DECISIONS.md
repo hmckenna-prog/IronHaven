@@ -265,3 +265,55 @@ there, so `brazier_cold` is now sub-cropped too, and `game/demondoor.py` draws
 both braziers itself — swapping cold for lit with its own state — rather than
 leaving them as ordinary static props. The beat the prompt asked for now actually
 lands.
+
+## D16 — the business gorilla, authored from scratch and placed on the island
+
+You asked for a business gorilla by the demon door. Like the door move (D14) this
+is a requested addition, so it overrides Ground Rule 5.
+
+**There is no gorilla in the pack.** The fauna sheet is livestock, pets, birds and
+critters; nothing remotely primate. So he is authored the same way the forest is
+(`tools/make_gorilla.py`, precedent `tools/make_trees.py`): drawn from primitives
+in the house style — flat fills in discrete value steps, no gradients, no
+anti-aliasing, a hard `#0E0D14` outline, light from the upper left. Three idle
+poses (at rest, a breath, adjusting his tie) and a portrait bust.
+
+**Drawn at final size, 50px tall** — a head over the villagers' 43, because he is
+a big animal. `tools/scaling.py` gives the sheet a rule of exactly 1.5625 tiles so
+nothing ever resamples him, and `tools/daylight.py` now copies *authored* sheets
+through verbatim rather than running the dusk→midday LUT over colours that were
+picked for midday to begin with.
+
+Two things came out wrong first and are worth recording:
+
+- **He had no arms.** The arms were drawn before the torso, so the jacket polygon
+  painted over them. The fix is also the better costume: he is wearing a suit, so
+  the arms are *sleeves* drawn over the torso with fur fists at the ends.
+- **The tie-adjust pose read as nothing**, because the raised forearm was drawn
+  with the other sleeve and ended up behind the lapels. It is drawn last now.
+
+**Placed at (48,40)** by `tools/add_gorilla.py`, on the island's front shelf, two
+tiles east of the door's approach tile at (46,40). The spacing is deliberate and
+verified: the interact system picks the nearest candidate, so standing on the
+approach tile selects the door and standing beside him selects him. Neither
+swallows the other, and `verify_notables` asserts exactly that.
+
+His sprite is nudged 12px west inside its own tile. Centred, his right shoulder sat
+behind the east brazier's iron cage, which read as a z-order bug rather than as
+depth. The tile he occupies is unchanged — only the draw position moved.
+
+He holds position, cycles his three poses on a weighted loop (mostly still, an
+occasional breath, then the tie), and has five lines in a dry corporate register:
+he treats a nine-hundred-year-old talking portal as an underperforming asset and
+never once winks at the joke. Not a quest-giver, and he explains nothing.
+
+## D17 — portraits are framed at their own size in the dialogue box
+
+Adding the gorilla exposed a cosmetic bug affecting every NPC. The dialogue box
+drew a fixed-height portrait frame of `BOX_H - 16` = 102px, but every portrait is
+76px tall by design (`tools/scaling.PORTRAIT_H`), so each bust sat at the bottom of
+its frame under a band of dead parchment.
+
+The frame is now sized to the portrait and centred vertically. Scaling the art up
+to fill the old frame would have meant a 1.34x runtime upscale of pixel art, which
+Ground Rule 6 rules out.

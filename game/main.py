@@ -37,6 +37,11 @@ def parse_args(argv=None):
                     help="RNG seed, so a capture is reproducible")
     ap.add_argument("--door", choices=["dormant", "awake", "speaking", "open"],
                     help="force the demon door into this state, for captures")
+    ap.add_argument("--talk", metavar="NPC_ID",
+                    help="open this NPC's conversation, for captures "
+                         "(e.g. business_gorilla, wizard_keith, master_chef)")
+    ap.add_argument("--talk-line", type=int, default=0,
+                    help="advance the conversation to this line before capturing")
     ap.add_argument("--debug-collision", action="store_true",
                     help="tint blocked tiles red")
     return ap.parse_args(argv)
