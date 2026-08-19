@@ -1,0 +1,1406 @@
+{
+ "metadata": {
+  "tile_size": 32,
+  "map_w": 60,
+  "map_h": 60,
+  "layers": [
+   "ground",
+   "ground_overlay",
+   "decor",
+   "building",
+   "entity",
+   "overhang"
+  ]
+ },
+ "buildings": [
+  {
+   "id": "chapel",
+   "asset": "chapel",
+   "x0": 20,
+   "y0": 15,
+   "x1": 26,
+   "y1": 20,
+   "door": [
+    23,
+    21
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "graveyard",
+   "asset": "yard",
+   "x0": 20,
+   "y0": 10,
+   "x1": 26,
+   "y1": 14,
+   "door": null,
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "cottage_nw_1",
+   "asset": "cottage",
+   "x0": 16,
+   "y0": 22,
+   "x1": 20,
+   "y1": 25,
+   "door": [
+    18,
+    26
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "cottage_nw_2",
+   "asset": "cottage",
+   "x0": 9,
+   "y0": 23,
+   "x1": 13,
+   "y1": 26,
+   "door": [
+    11,
+    27
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "cottage_ne_1",
+   "asset": "cottage",
+   "x0": 32,
+   "y0": 19,
+   "x1": 36,
+   "y1": 22,
+   "door": [
+    34,
+    23
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "cottage_ne_2",
+   "asset": "cottage",
+   "x0": 38,
+   "y0": 19,
+   "x1": 42,
+   "y1": 22,
+   "door": [
+    40,
+    23
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "bakery",
+   "asset": "shop",
+   "x0": 37,
+   "y0": 25,
+   "x1": 41,
+   "y1": 28,
+   "door": [
+    39,
+    29
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "inn",
+   "asset": "inn",
+   "x0": 20,
+   "y0": 38,
+   "x1": 26,
+   "y1": 43,
+   "door": [
+    23,
+    37
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "cottage_s_1",
+   "asset": "cottage",
+   "x0": 33,
+   "y0": 38,
+   "x1": 37,
+   "y1": 41,
+   "door": [
+    35,
+    37
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "cottage_s_2",
+   "asset": "cottage",
+   "x0": 21,
+   "y0": 46,
+   "x1": 25,
+   "y1": 49,
+   "door": [
+    23,
+    45
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "forge",
+   "asset": "forge",
+   "x0": 34,
+   "y0": 44,
+   "x1": 40,
+   "y1": 49,
+   "door": [
+    36,
+    43
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "watermill",
+   "asset": "mill",
+   "x0": 48,
+   "y0": 22,
+   "x1": 54,
+   "y1": 27,
+   "door": [
+    52,
+    28
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "windmill",
+   "asset": "mill",
+   "x0": 6,
+   "y0": 12,
+   "x1": 12,
+   "y1": 17,
+   "door": [
+    9,
+    18
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "hobbit_hole_1",
+   "asset": "hobbit",
+   "x0": 7,
+   "y0": 33,
+   "x1": 11,
+   "y1": 35,
+   "door": [
+    9,
+    32
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "hobbit_hole_2",
+   "asset": "hobbit",
+   "x0": 7,
+   "y0": 38,
+   "x1": 11,
+   "y1": 40,
+   "door": [
+    9,
+    41
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "hobbit_hole_3",
+   "asset": "hobbit",
+   "x0": 14,
+   "y0": 41,
+   "x1": 18,
+   "y1": 43,
+   "door": [
+    16,
+    40
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "barn",
+   "asset": "barn",
+   "x0": 14,
+   "y0": 33,
+   "x1": 19,
+   "y1": 38,
+   "door": [
+    20,
+    35
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "dojo_hall",
+   "asset": "dojo",
+   "x0": 33,
+   "y0": 5,
+   "x1": 40,
+   "y1": 10,
+   "door": [
+    36,
+    11
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "dojo_pagoda",
+   "asset": "dojo",
+   "x0": 41,
+   "y0": 11,
+   "x1": 45,
+   "y1": 16,
+   "door": null,
+   "collider_inset": 1,
+   "layer": "building"
+  },
+  {
+   "id": "demon_door",
+   "asset": "demon_door",
+   "x0": 5,
+   "y0": 19,
+   "x1": 8,
+   "y1": 21,
+   "door": [
+    6,
+    22
+   ],
+   "collider_inset": 1,
+   "layer": "building"
+  }
+ ],
+ "pens": {
+  "sheep_pasture": {
+   "x0": 4,
+   "y0": 45,
+   "x1": 12,
+   "y1": 51
+  },
+  "chicken_run": {
+   "x0": 14,
+   "y0": 46,
+   "x1": 18,
+   "y1": 50
+  },
+  "pig_pen": {
+   "x0": 20,
+   "y0": 52,
+   "x1": 25,
+   "y1": 56
+  },
+  "cow_paddock": {
+   "x0": 49,
+   "y0": 14,
+   "x1": 55,
+   "y1": 19
+  }
+ },
+ "fauna": [
+  {
+   "id": "sheep_1",
+   "asset": "sheep",
+   "tile_x": 6,
+   "tile_y": 47,
+   "pen": "sheep_pasture",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "sheep_2",
+   "asset": "sheep",
+   "tile_x": 7,
+   "tile_y": 46,
+   "pen": "sheep_pasture",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "sheep_3",
+   "asset": "sheep",
+   "tile_x": 7,
+   "tile_y": 48,
+   "pen": "sheep_pasture",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "sheep_4",
+   "asset": "sheep",
+   "tile_x": 7,
+   "tile_y": 50,
+   "pen": "sheep_pasture",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "sheep_5",
+   "asset": "sheep",
+   "tile_x": 8,
+   "tile_y": 48,
+   "pen": "sheep_pasture",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "sheep_6",
+   "asset": "sheep",
+   "tile_x": 11,
+   "tile_y": 46,
+   "pen": "sheep_pasture",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "lamb_1",
+   "asset": "lamb",
+   "tile_x": 8,
+   "tile_y": 50,
+   "pen": "sheep_pasture",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "lamb_2",
+   "asset": "lamb",
+   "tile_x": 9,
+   "tile_y": 47,
+   "pen": "sheep_pasture",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "hen_1",
+   "asset": "hen",
+   "tile_x": 15,
+   "tile_y": 48,
+   "pen": "chicken_run",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "hen_2",
+   "asset": "hen",
+   "tile_x": 16,
+   "tile_y": 47,
+   "pen": "chicken_run",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "hen_3",
+   "asset": "hen",
+   "tile_x": 16,
+   "tile_y": 48,
+   "pen": "chicken_run",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "hen_4",
+   "asset": "hen",
+   "tile_x": 17,
+   "tile_y": 47,
+   "pen": "chicken_run",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "hen_5",
+   "asset": "hen",
+   "tile_x": 17,
+   "tile_y": 49,
+   "pen": "chicken_run",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "rooster_1",
+   "asset": "rooster",
+   "tile_x": 17,
+   "tile_y": 47,
+   "pen": "chicken_run",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "pig_1",
+   "asset": "pig",
+   "tile_x": 21,
+   "tile_y": 55,
+   "pen": "pig_pen",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "pig_2",
+   "asset": "pig",
+   "tile_x": 23,
+   "tile_y": 55,
+   "pen": "pig_pen",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "pig_3",
+   "asset": "pig",
+   "tile_x": 24,
+   "tile_y": 54,
+   "pen": "pig_pen",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "cow_1",
+   "asset": "cow",
+   "tile_x": 51,
+   "tile_y": 15,
+   "pen": "cow_paddock",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "cow_2",
+   "asset": "cow",
+   "tile_x": 51,
+   "tile_y": 18,
+   "pen": "cow_paddock",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "cow_3",
+   "asset": "cow",
+   "tile_x": 53,
+   "tile_y": 18,
+   "pen": "cow_paddock",
+   "behavior": "bounded_random_walk"
+  },
+  {
+   "id": "dog_1",
+   "asset": "dog",
+   "tile_x": 28,
+   "tile_y": 28,
+   "pen": null,
+   "behavior": "roam_paths"
+  },
+  {
+   "id": "dog_2",
+   "asset": "dog",
+   "tile_x": 33,
+   "tile_y": 31,
+   "pen": null,
+   "behavior": "roam_paths"
+  },
+  {
+   "id": "dog_3",
+   "asset": "dog",
+   "tile_x": 30,
+   "tile_y": 37,
+   "pen": null,
+   "behavior": "roam_paths"
+  },
+  {
+   "id": "dog_4",
+   "asset": "dog",
+   "tile_x": 19,
+   "tile_y": 32,
+   "pen": null,
+   "behavior": "roam_paths"
+  },
+  {
+   "id": "cat_1",
+   "asset": "cat",
+   "tile_x": 26,
+   "tile_y": 33,
+   "pen": null,
+   "behavior": "roam_paths"
+  },
+  {
+   "id": "cat_2",
+   "asset": "cat",
+   "tile_x": 35,
+   "tile_y": 26,
+   "pen": null,
+   "behavior": "roam_paths"
+  },
+  {
+   "id": "cat_3",
+   "asset": "cat",
+   "tile_x": 22,
+   "tile_y": 41,
+   "pen": null,
+   "behavior": "roam_paths"
+  },
+  {
+   "id": "duck_1",
+   "asset": "duck",
+   "tile_x": 44,
+   "tile_y": 40,
+   "pen": "pond",
+   "behavior": "swim"
+  },
+  {
+   "id": "duck_2",
+   "asset": "duck",
+   "tile_x": 47,
+   "tile_y": 42,
+   "pen": "pond",
+   "behavior": "swim"
+  },
+  {
+   "id": "duck_3",
+   "asset": "duck",
+   "tile_x": 49,
+   "tile_y": 39,
+   "pen": "pond",
+   "behavior": "swim"
+  },
+  {
+   "id": "fish_1",
+   "asset": "fish",
+   "tile_x": 45,
+   "tile_y": 38,
+   "pen": "pond",
+   "behavior": "swim"
+  },
+  {
+   "id": "fish_2",
+   "asset": "fish",
+   "tile_x": 48,
+   "tile_y": 41,
+   "pen": "pond",
+   "behavior": "swim"
+  },
+  {
+   "id": "bird_1",
+   "asset": "songbird",
+   "tile_x": 22,
+   "tile_y": 14,
+   "pen": null,
+   "behavior": "perch"
+  },
+  {
+   "id": "bird_2",
+   "asset": "songbird",
+   "tile_x": 33,
+   "tile_y": 18,
+   "pen": null,
+   "behavior": "perch"
+  },
+  {
+   "id": "bird_3",
+   "asset": "songbird",
+   "tile_x": 37,
+   "tile_y": 6,
+   "pen": null,
+   "behavior": "perch"
+  },
+  {
+   "id": "bird_4",
+   "asset": "songbird",
+   "tile_x": 50,
+   "tile_y": 21,
+   "pen": null,
+   "behavior": "perch"
+  },
+  {
+   "id": "bird_5",
+   "asset": "songbird",
+   "tile_x": 10,
+   "tile_y": 11,
+   "pen": null,
+   "behavior": "perch"
+  },
+  {
+   "id": "butterfly_1",
+   "asset": "butterfly",
+   "tile_x": 6,
+   "tile_y": 44,
+   "pen": null,
+   "behavior": "flit"
+  },
+  {
+   "id": "butterfly_2",
+   "asset": "butterfly",
+   "tile_x": 18,
+   "tile_y": 52,
+   "pen": null,
+   "behavior": "flit"
+  },
+  {
+   "id": "butterfly_3",
+   "asset": "butterfly",
+   "tile_x": 30,
+   "tile_y": 22,
+   "pen": null,
+   "behavior": "flit"
+  }
+ ],
+ "props": [
+  {
+   "id": "well_1",
+   "asset": "well",
+   "tile_x": 29,
+   "tile_y": 29,
+   "note": "dead centre of the square, 2x2"
+  },
+  {
+   "id": "market_stall_1",
+   "asset": "market_stall",
+   "tile_x": 26,
+   "tile_y": 26,
+   "note": "faces inward"
+  },
+  {
+   "id": "market_stall_2",
+   "asset": "market_stall",
+   "tile_x": 32,
+   "tile_y": 26,
+   "note": "faces inward"
+  },
+  {
+   "id": "market_stall_3",
+   "asset": "market_stall",
+   "tile_x": 26,
+   "tile_y": 32,
+   "note": "faces inward"
+  },
+  {
+   "id": "market_stall_4",
+   "asset": "market_stall",
+   "tile_x": 32,
+   "tile_y": 32,
+   "note": "faces inward"
+  },
+  {
+   "id": "crate_1",
+   "asset": "crate",
+   "tile_x": 27,
+   "tile_y": 27,
+   "note": ""
+  },
+  {
+   "id": "crate_2",
+   "asset": "crate",
+   "tile_x": 31,
+   "tile_y": 27,
+   "note": ""
+  },
+  {
+   "id": "crate_3",
+   "asset": "crate",
+   "tile_x": 27,
+   "tile_y": 31,
+   "note": ""
+  },
+  {
+   "id": "crate_4",
+   "asset": "crate",
+   "tile_x": 31,
+   "tile_y": 31,
+   "note": ""
+  },
+  {
+   "id": "crate_5",
+   "asset": "crate",
+   "tile_x": 25,
+   "tile_y": 29,
+   "note": ""
+  },
+  {
+   "id": "crate_6",
+   "asset": "crate",
+   "tile_x": 34,
+   "tile_y": 30,
+   "note": ""
+  },
+  {
+   "id": "barrel_1",
+   "asset": "barrel",
+   "tile_x": 28,
+   "tile_y": 26,
+   "note": ""
+  },
+  {
+   "id": "barrel_2",
+   "asset": "barrel",
+   "tile_x": 33,
+   "tile_y": 28,
+   "note": ""
+  },
+  {
+   "id": "barrel_3",
+   "asset": "barrel",
+   "tile_x": 25,
+   "tile_y": 33,
+   "note": ""
+  },
+  {
+   "id": "barrel_4",
+   "asset": "barrel",
+   "tile_x": 34,
+   "tile_y": 25,
+   "note": ""
+  },
+  {
+   "id": "bench_1",
+   "asset": "bench",
+   "tile_x": 26,
+   "tile_y": 30,
+   "note": ""
+  },
+  {
+   "id": "bench_2",
+   "asset": "bench",
+   "tile_x": 33,
+   "tile_y": 33,
+   "note": ""
+  },
+  {
+   "id": "notice_board_1",
+   "asset": "notice_board",
+   "tile_x": 30,
+   "tile_y": 24,
+   "note": "north edge of the square"
+  },
+  {
+   "id": "signpost_1",
+   "asset": "signpost",
+   "tile_x": 32,
+   "tile_y": 36,
+   "note": "south road mouth"
+  },
+  {
+   "id": "lantern_post_1",
+   "asset": "lantern_post",
+   "tile_x": 28,
+   "tile_y": 22,
+   "note": "main roads, ~6 tiles apart"
+  },
+  {
+   "id": "lantern_post_2",
+   "asset": "lantern_post",
+   "tile_x": 28,
+   "tile_y": 16,
+   "note": "main roads, ~6 tiles apart"
+  },
+  {
+   "id": "lantern_post_3",
+   "asset": "lantern_post",
+   "tile_x": 22,
+   "tile_y": 32,
+   "note": "main roads, ~6 tiles apart"
+  },
+  {
+   "id": "lantern_post_4",
+   "asset": "lantern_post",
+   "tile_x": 15,
+   "tile_y": 32,
+   "note": "main roads, ~6 tiles apart"
+  },
+  {
+   "id": "lantern_post_5",
+   "asset": "lantern_post",
+   "tile_x": 38,
+   "tile_y": 32,
+   "note": "main roads, ~6 tiles apart"
+  },
+  {
+   "id": "lantern_post_6",
+   "asset": "lantern_post",
+   "tile_x": 50,
+   "tile_y": 32,
+   "note": "main roads, ~6 tiles apart"
+  },
+  {
+   "id": "lantern_post_7",
+   "asset": "lantern_post",
+   "tile_x": 32,
+   "tile_y": 39,
+   "note": "main roads, ~6 tiles apart"
+  },
+  {
+   "id": "lantern_post_8",
+   "asset": "lantern_post",
+   "tile_x": 32,
+   "tile_y": 46,
+   "note": "main roads, ~6 tiles apart"
+  },
+  {
+   "id": "lantern_post_9",
+   "asset": "lantern_post",
+   "tile_x": 37,
+   "tile_y": 18,
+   "note": "main roads, ~6 tiles apart"
+  },
+  {
+   "id": "lantern_post_10",
+   "asset": "lantern_post",
+   "tile_x": 26,
+   "tile_y": 44,
+   "note": "main roads, ~6 tiles apart"
+  },
+  {
+   "id": "trough_1",
+   "asset": "trough",
+   "tile_x": 21,
+   "tile_y": 33,
+   "note": ""
+  },
+  {
+   "id": "trough_2",
+   "asset": "trough",
+   "tile_x": 47,
+   "tile_y": 21,
+   "note": ""
+  },
+  {
+   "id": "laundry_line_1",
+   "asset": "laundry_line",
+   "tile_x": 15,
+   "tile_y": 21,
+   "note": ""
+  },
+  {
+   "id": "laundry_line_2",
+   "asset": "laundry_line",
+   "tile_x": 13,
+   "tile_y": 28,
+   "note": ""
+  },
+  {
+   "id": "flower_planter_1",
+   "asset": "flower_planter",
+   "tile_x": 21,
+   "tile_y": 22,
+   "note": ""
+  },
+  {
+   "id": "flower_planter_2",
+   "asset": "flower_planter",
+   "tile_x": 14,
+   "tile_y": 22,
+   "note": ""
+  },
+  {
+   "id": "flower_planter_3",
+   "asset": "flower_planter",
+   "tile_x": 31,
+   "tile_y": 23,
+   "note": ""
+  },
+  {
+   "id": "flower_planter_4",
+   "asset": "flower_planter",
+   "tile_x": 37,
+   "tile_y": 23,
+   "note": ""
+  },
+  {
+   "id": "flower_planter_5",
+   "asset": "flower_planter",
+   "tile_x": 19,
+   "tile_y": 39,
+   "note": ""
+  },
+  {
+   "id": "flower_planter_6",
+   "asset": "flower_planter",
+   "tile_x": 38,
+   "tile_y": 37,
+   "note": ""
+  },
+  {
+   "id": "woodpile_1",
+   "asset": "woodpile",
+   "tile_x": 41,
+   "tile_y": 45,
+   "note": ""
+  },
+  {
+   "id": "chopping_block_1",
+   "asset": "chopping_block",
+   "tile_x": 41,
+   "tile_y": 47,
+   "note": ""
+  },
+  {
+   "id": "anvil_1",
+   "asset": "anvil",
+   "tile_x": 36,
+   "tile_y": 50,
+   "note": "forge yard"
+  },
+  {
+   "id": "bellows_1",
+   "asset": "bellows",
+   "tile_x": 38,
+   "tile_y": 50,
+   "note": "forge yard"
+  },
+  {
+   "id": "hay_cart_1",
+   "asset": "hay_cart",
+   "tile_x": 17,
+   "tile_y": 32,
+   "note": ""
+  },
+  {
+   "id": "haystack_1",
+   "asset": "haystack",
+   "tile_x": 12,
+   "tile_y": 32,
+   "note": ""
+  },
+  {
+   "id": "wheelbarrow_1",
+   "asset": "wheelbarrow",
+   "tile_x": 16,
+   "tile_y": 26,
+   "note": ""
+  },
+  {
+   "id": "beehive_1",
+   "asset": "beehive",
+   "tile_x": 5,
+   "tile_y": 41,
+   "note": "orchard edge"
+  },
+  {
+   "id": "beehive_2",
+   "asset": "beehive",
+   "tile_x": 7,
+   "tile_y": 42,
+   "note": "orchard edge"
+  },
+  {
+   "id": "garden_gate_1",
+   "asset": "garden_gate",
+   "tile_x": 6,
+   "tile_y": 31,
+   "note": ""
+  },
+  {
+   "id": "garden_gate_2",
+   "asset": "garden_gate",
+   "tile_x": 13,
+   "tile_y": 45,
+   "note": ""
+  },
+  {
+   "id": "garden_gate_3",
+   "asset": "garden_gate",
+   "tile_x": 19,
+   "tile_y": 45,
+   "note": ""
+  },
+  {
+   "id": "milk_pail_1",
+   "asset": "milk_pail",
+   "tile_x": 50,
+   "tile_y": 20,
+   "note": ""
+  },
+  {
+   "id": "fishing_net_1",
+   "asset": "fishing_net",
+   "tile_x": 49,
+   "tile_y": 44,
+   "note": "pond bank"
+  },
+  {
+   "id": "ladder_1",
+   "asset": "ladder",
+   "tile_x": 21,
+   "tile_y": 28,
+   "note": ""
+  },
+  {
+   "id": "stone_lantern_1",
+   "asset": "stone_lantern",
+   "tile_x": 34,
+   "tile_y": 12,
+   "note": "dojo yard"
+  },
+  {
+   "id": "stone_lantern_2",
+   "asset": "stone_lantern",
+   "tile_x": 38,
+   "tile_y": 12,
+   "note": "dojo yard"
+  },
+  {
+   "id": "practice_dummy_1",
+   "asset": "practice_dummy",
+   "tile_x": 35,
+   "tile_y": 14,
+   "note": "dojo yard"
+  },
+  {
+   "id": "weapon_rack_1",
+   "asset": "weapon_rack",
+   "tile_x": 38,
+   "tile_y": 15,
+   "note": "dojo yard"
+  },
+  {
+   "id": "training_mat_1",
+   "asset": "training_mat",
+   "tile_x": 34,
+   "tile_y": 16,
+   "note": "dojo yard"
+  },
+  {
+   "id": "temple_bell_1",
+   "asset": "temple_bell",
+   "tile_x": 40,
+   "tile_y": 13,
+   "note": "dojo compound"
+  },
+  {
+   "id": "torii_gate_1",
+   "asset": "torii_gate",
+   "tile_x": 36,
+   "tile_y": 18,
+   "note": "dojo entrance, path runs west to the north road"
+  },
+  {
+   "id": "koi_pond_1",
+   "asset": "koi_pond",
+   "tile_x": 41,
+   "tile_y": 17,
+   "note": "inside the dojo walls, small"
+  },
+  {
+   "id": "footbridge_1",
+   "asset": "footbridge",
+   "tile_x": 42,
+   "tile_y": 18,
+   "note": "over the koi pond"
+  },
+  {
+   "id": "bamboo_cluster_1",
+   "asset": "bamboo_cluster",
+   "tile_x": 33,
+   "tile_y": 13,
+   "note": ""
+  },
+  {
+   "id": "pine_twisted_1",
+   "asset": "pine_twisted",
+   "tile_x": 39,
+   "tile_y": 16,
+   "note": ""
+  },
+  {
+   "id": "brazier_1",
+   "asset": "brazier",
+   "tile_x": 4,
+   "tile_y": 22,
+   "note": "flanks the demon door, left"
+  },
+  {
+   "id": "brazier_2",
+   "asset": "brazier",
+   "tile_x": 9,
+   "tile_y": 22,
+   "note": "flanks the demon door, right"
+  },
+  {
+   "id": "torch_post_1",
+   "asset": "torch_post",
+   "tile_x": 6,
+   "tile_y": 25,
+   "note": "lights the demon door trail"
+  },
+  {
+   "id": "torch_post_2",
+   "asset": "torch_post",
+   "tile_x": 7,
+   "tile_y": 27,
+   "note": "lights the demon door trail"
+  },
+  {
+   "id": "gravestone_1",
+   "asset": "gravestone",
+   "tile_x": 21,
+   "tile_y": 11,
+   "note": "graveyard behind the chapel"
+  },
+  {
+   "id": "gravestone_2",
+   "asset": "gravestone",
+   "tile_x": 24,
+   "tile_y": 12,
+   "note": "graveyard behind the chapel"
+  },
+  {
+   "id": "gravestone_3",
+   "asset": "gravestone",
+   "tile_x": 25,
+   "tile_y": 13,
+   "note": "graveyard behind the chapel"
+  },
+  {
+   "id": "water_wheel_1",
+   "asset": "water_wheel",
+   "tile_x": 47,
+   "tile_y": 24,
+   "note": "watermill, in the stream"
+  },
+  {
+   "id": "boulder_1",
+   "asset": "boulder",
+   "tile_x": 3,
+   "tile_y": 8,
+   "note": ""
+  },
+  {
+   "id": "boulder_2",
+   "asset": "boulder",
+   "tile_x": 52,
+   "tile_y": 10,
+   "note": ""
+  },
+  {
+   "id": "boulder_3",
+   "asset": "boulder",
+   "tile_x": 8,
+   "tile_y": 55,
+   "note": ""
+  },
+  {
+   "id": "boulder_4",
+   "asset": "boulder",
+   "tile_x": 50,
+   "tile_y": 52,
+   "note": ""
+  },
+  {
+   "id": "boulder_5",
+   "asset": "boulder",
+   "tile_x": 17,
+   "tile_y": 7,
+   "note": ""
+  },
+  {
+   "id": "boulder_6",
+   "asset": "boulder",
+   "tile_x": 44,
+   "tile_y": 50,
+   "note": ""
+  },
+  {
+   "id": "tree_stump_1",
+   "asset": "tree_stump",
+   "tile_x": 5,
+   "tile_y": 15,
+   "note": ""
+  },
+  {
+   "id": "tree_stump_2",
+   "asset": "tree_stump",
+   "tile_x": 55,
+   "tile_y": 20,
+   "note": ""
+  },
+  {
+   "id": "tree_stump_3",
+   "asset": "tree_stump",
+   "tile_x": 20,
+   "tile_y": 55,
+   "note": ""
+  },
+  {
+   "id": "tree_stump_4",
+   "asset": "tree_stump",
+   "tile_x": 40,
+   "tile_y": 54,
+   "note": ""
+  },
+  {
+   "id": "tree_stump_5",
+   "asset": "tree_stump",
+   "tile_x": 12,
+   "tile_y": 9,
+   "note": ""
+  },
+  {
+   "id": "wildflowers_1",
+   "asset": "wildflowers",
+   "tile_x": 4,
+   "tile_y": 35,
+   "note": ""
+  },
+  {
+   "id": "wildflowers_2",
+   "asset": "wildflowers",
+   "tile_x": 56,
+   "tile_y": 45,
+   "note": ""
+  },
+  {
+   "id": "wildflowers_3",
+   "asset": "wildflowers",
+   "tile_x": 25,
+   "tile_y": 57,
+   "note": ""
+  },
+  {
+   "id": "wildflowers_4",
+   "asset": "wildflowers",
+   "tile_x": 2,
+   "tile_y": 48,
+   "note": ""
+  },
+  {
+   "id": "wildflowers_5",
+   "asset": "wildflowers",
+   "tile_x": 35,
+   "tile_y": 3,
+   "note": ""
+  },
+  {
+   "id": "wildflowers_6",
+   "asset": "wildflowers",
+   "tile_x": 53,
+   "tile_y": 35,
+   "note": ""
+  },
+  {
+   "id": "mushrooms_1",
+   "asset": "mushrooms",
+   "tile_x": 3,
+   "tile_y": 26,
+   "note": ""
+  },
+  {
+   "id": "mushrooms_2",
+   "asset": "mushrooms",
+   "tile_x": 57,
+   "tile_y": 15,
+   "note": ""
+  },
+  {
+   "id": "mushrooms_3",
+   "asset": "mushrooms",
+   "tile_x": 45,
+   "tile_y": 56,
+   "note": ""
+  },
+  {
+   "id": "mushrooms_4",
+   "asset": "mushrooms",
+   "tile_x": 9,
+   "tile_y": 7,
+   "note": ""
+  },
+  {
+   "id": "scarecrow_1",
+   "asset": "scarecrow",
+   "tile_x": 8,
+   "tile_y": 26,
+   "note": "tilled rows"
+  },
+  {
+   "id": "birdhouse_1",
+   "asset": "birdhouse",
+   "tile_x": 28,
+   "tile_y": 19,
+   "note": ""
+  }
+ ],
+ "characters": [
+  {
+   "id": "player_spawn",
+   "asset": "player",
+   "tile_x": 30,
+   "tile_y": 57,
+   "note": "south road mouth, walks north into the square"
+  },
+  {
+   "id": "wizard_keith",
+   "asset": "wizard",
+   "tile_x": 34,
+   "tile_y": 27,
+   "note": "east edge of the square, clear space around him"
+  },
+  {
+   "id": "master_abbot",
+   "asset": "dojo_master_abbot",
+   "tile_x": 36,
+   "tile_y": 11,
+   "note": "hall porch"
+  },
+  {
+   "id": "master_scribe",
+   "asset": "dojo_master_scribe",
+   "tile_x": 39,
+   "tile_y": 15,
+   "note": "under the pine"
+  },
+  {
+   "id": "master_wild_one",
+   "asset": "dojo_master_wild_one",
+   "tile_x": 36,
+   "tile_y": 14,
+   "note": "paces the training yard"
+  },
+  {
+   "id": "master_chef",
+   "asset": "dojo_master_chef",
+   "tile_x": 35,
+   "tile_y": 17,
+   "note": "by the torii gate"
+  }
+ ],
+ "interactables": [
+  {
+   "id": "demon_door",
+   "asset": "demon_door",
+   "x0": 5,
+   "y0": 19,
+   "x1": 8,
+   "y1": 21,
+   "approach_tile": [
+    6,
+    22
+   ],
+   "facing": "south",
+   "layer": "building",
+   "collider": "full footprint",
+   "states": [
+    "dormant: eyes closed, braziers cold",
+    "awake: braziers lit, eyes open white, watches the player",
+    "speaking: mouth open, blue sparks, delivers its lines",
+    "open: doors parted, blue portal swirl, faint light spill on the ground"
+   ],
+   "trigger": "dormant until the player steps on the trail within 3 tiles, then awake; interact to speak; opens only after its riddle line is answered",
+   "notes": "two braziers flank it at (4,22) and (9,22); torch posts light the trail at (6,25) and (7,27)"
+  },
+  {
+   "id": "well",
+   "asset": "well",
+   "x0": 29,
+   "y0": 29,
+   "x1": 30,
+   "y1": 30,
+   "approach_tile": [
+    29,
+    31
+   ],
+   "layer": "decor",
+   "states": [
+    "idle",
+    "bucket lowered"
+   ],
+   "trigger": "interact"
+  }
+ ],
+ "notes": [
+  "Coordinates are tile indices, origin top-left, x east, y south.",
+  "Building rects are full footprints; inset colliders by 1 tile and y-sort by baseline.",
+  "The demon door trail is the one permitted dead end: it is a shrine, not a building.",
+  "Props listed with a note belong to that structure and should not be moved independently."
+ ]
+}

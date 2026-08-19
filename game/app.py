@@ -1,0 +1,137 @@
+"""The application: window, clock, update/draw loop, and capture.
+
+Phases add systems to `self.systems`; the loop itself does not change.
+"""
+import os
+import random
+
+import pygame
+
+from . import config
+from .assets import Assets
+from .camera import Camera
+from .scene import Scene
+
+
+class App(object):
+    def __init__(self, args):
+        self.args = args
+        random.seed(args.seed)
+        pygame.init()
+        pygame.display.set_caption("IronHaven")
+        flags = 0
+        self.screen = pygame.display.set_mode((config.SCREEN_W, config.SCREEN_H), flags)
+        self.clock = pygame.time.Clock()
+        self.font = pygame.font.SysFont("menlo,monaco,consolas,monospace", 12)
+        self.big = pygame.font.SysFont("georgia,times,serif", 20, bold=True)
+
+        self.scene = Scene()
+        self.assets = Assets()
+        self.camera = Camera(self.scene)
+        self.frame = 0
+        self.time = 0.0
+        self.running = True
+        self.systems = []
+        self.build()
+
+        # camera start: on the player if there is one, else the named tile
+        if self.args.at:
+            tx, ty = (float(v) for v in self.args.at.split(","))
+            self.camera.centre_on(tx * config.TILE, ty * config.TILE)
+        else:
+            sp = self.scene.spawn_of("player_spawn")
+            if sp:
+                self.camera.centre_on((sp[0] + 0.5) * config.TILE,
+                                      (sp[1] + 0.5) * config.TILE)
+
+    # ------------------------------------------------------------------
+    def build(self):
+        """Assemble the world. Overridden as phases land; kept as a hook so the
+        loop below never has to change."""
+        from .world import build_world
+        build_world(self)
+
+    # ------------------------------------------------------------------
+    def handle_events(self):
+        for e in pygame.event.get():
+            if e.type == pygame.QUIT:
+                self.running = False
+            elif e.type == pygame.KEYDOWN:
+                if e.key in (pygame.K_ESCAPE, pygame.K_q):
+                    self.running = False
+                for s in self.systems:
+                    if hasattr(s, "keydown") and s.keydown(e):
+                        break
+
+    def update(self, dt):
+        self.time += dt
+        self.frame += 1
+        for s in self.systems:
+            if hasattr(s, "update"):
+                s.update(dt)
+
+    def draw(self):
+        self.screen.fill((32, 44, 36))
+        for s in self.systems:
+            if hasattr(s, "draw"):
+                s.draw(self.screen)
+
+    # ------------------------------------------------------------------
+    def run(self):
+        if self.args.shot:
+            return self.capture_shot(self.args.shot)
+        if self.args.gif:
+            return self.capture_gif(self.args.gif)
+        dt = 1.0 / config.FPS
+        while self.running:
+            self.handle_events()
+            self.update(dt)
+            self.draw()
+            pygame.display.flip()
+            self.clock.tick(config.FPS)
+        pygame.quit()
+        return 0
+
+    # ------------------------------------------------------------------
+    def _warm(self):
+        dt = 1.0 / config.FPS
+        n = int(self.args.warmup * config.FPS)
+        for _ in range(n):
+            self.update(dt)
+
+    def capture_shot(self, path):
+        self._warm()
+        dt = 1.0 / config.FPS
+        self.update(dt)
+        self.draw()
+        os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
+        pygame.image.save(self.screen, path)
+        print("wrote %s (%dx%d)" % (path, config.SCREEN_W, config.SCREEN_H))
+        pygame.quit()
+        return 0
+
+    def capture_gif(self, path):
+        from PIL import Image
+        self._warm()
+        dt = 1.0 / config.FPS
+        step = max(1, int(round(config.FPS / float(self.args.fps))))
+        total = int(self.args.seconds * config.FPS)
+        frames = []
+        for i in range(total):
+            self.update(dt)
+            if i % step == 0:
+                self.draw()
+                raw = pygame.image.tostring(self.screen, "RGB")
+                frames.append(Image.frombytes(
+                    "RGB", (config.SCREEN_W, config.SCREEN_H), raw))
+        os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
+        # quantize with a shared palette so the GIF does not dither-crawl
+        pal = frames[0].quantize(colors=255, method=Image.MEDIANCUT)
+        frames = [f.quantize(palette=pal, dither=Image.NONE) for f in frames]
+        frames[0].save(path, save_all=True, append_images=frames[1:],
+                       duration=int(1000.0 / self.args.fps), loop=0,
+                       optimize=True, disposal=2)
+        kb = os.path.getsize(path) / 1024.0
+        print("wrote %s (%d frames, %.0f KB)" % (path, len(frames), kb))
+        pygame.quit()
+        return 0

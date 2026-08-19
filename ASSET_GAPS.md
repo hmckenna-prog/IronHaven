@@ -1,0 +1,89 @@
+# ASSET GAPS
+
+Places where the supplied art does not cover what the game needs, and what I
+did about it. Written as I hit them, so it grows phase by phase.
+
+---
+
+## G01 — No ground tiles anywhere in the pack (expected; Phase 1 authors them)
+
+`village_assets/manifest.json` states it outright: "There are NO ground tiles in
+this pack." Nine sheets of sprites, no terrain. Phase 1 authors all of them from
+scratch in `tools/make_tiles.py` with Pillow, in the pack's style and from
+`style/palette_day.json`: 4 weighted grass variants, 2 dirt, 2 cobble, tilled
+soil, sand, stair, bridge deck, 2 water plus a 4-frame shimmer, and the three
+12-piece autotile sets. Not a substitution — the prompt planned for this.
+
+## G02 — Villagers have no walk frames (the big one)
+
+`villagers_sheet.png` is 30 characters with exactly one front idle pose each and
+no walk rows, but Phase 5 needs two dozen of them visibly walking the town at
+all times. The manifest flags it and tells Phase 5 to synthesise the motion.
+
+What Phase 5 builds per villager, from the single idle frame:
+- a 2-frame step bob — the sprite lifts 1px on the up-beat, and the lower
+  third of the sprite (below the hip line) is offset horizontally by 1px in
+  alternating directions to read as a stride
+- horizontal mirror for the facing direction, so one pose yields left and right
+- a small phase offset per villager so the crowd does not bob in lockstep
+
+It reads as walking at 32px and in motion, which is what matters, but it is
+synthesised motion and not authored animation. Real 4-frame walk rows for the
+30 villagers would be the single biggest art upgrade available to this project.
+
+## G03 — Villagers have no back or side poses
+
+Same sheet, same cause: one *front* idle each. A villager walking north shows
+their face rather than the back of their head. With 24+ villagers at 32px in a
+crowd this reads as a stylisation rather than a bug, so I accepted it instead of
+faking a back view by flipping and recolouring, which looked worse in testing.
+Authored side and back poses would fix it properly.
+
+## G04 — the villagers sheet has 26 rosters, not the 30 the manifest claims
+
+`manifest.json` sets `expected_cells: 30` for `villagers_sheet.png` and the
+prompt says "30 villagers in a 5-wide grid". The sheet holds 26. Its own row
+listing in the manifest agrees with the sheet rather than with the count:
+5 + 5 + 5 + 5 + 6 children = 26. Component detection independently finds exactly
+26 cells in exactly that shape, and the contact sheet confirms 26 distinct
+characters with no duplicates and no blanks.
+
+No impact on the brief. Phase 5 wants 24-30 villagers on screen and 26 distinct
+rosters covers that with one instance each — humans, elves, halflings, elders and
+six children, which is the mix the prompt asks for.
+
+## G05 — there is no inn sprite
+
+The prompt lists the inn as one of the 20 structures and `placements.json` gives
+it a 7x6 footprint at (20,38)-(26,43), the second largest in town. The buildings
+sheet has no inn: its 12 cells are four cottages, a chapel, a forge, a
+watermill, a windmill, two hobbit-hole mounds, a bakery front and a barn.
+
+Substituted the large cottage (`buildings/cottage_large`, 187x246 — the biggest
+dwelling on the sheet) scaled to the inn's 7-tile width. It reads as the
+largest house in the village, which is roughly right for an inn, but it has no
+sign, no stable and no lit windows to distinguish it. A dedicated inn sprite
+with a hanging sign is the fix.
+
+## G06 — no torch post; the demon door trail uses lantern posts
+
+`placements.json` puts `torch_post` at (6,25) and (7,27) to light the demon door
+trail. The props sheet has two lantern posts and no torch post. Substituted
+`props/lantern_post`, and Phase 6 gives these two a warmer, more strongly
+flickering light than the road lanterns so the trail still reads as torchlit
+rather than as village street lighting.
+
+## G07 — the dojo training kit is painted onto the sand yard
+
+The dummy, weapon rack and training mat are drawn *on* the raked-sand yard
+sprite and share its connected component, so they cannot be separated by blob
+detection. `tools/slice_sheets.py` lifts them out with hand rects instead, which
+means each carries a few pixels of sand with it. Invisible in play: all three
+stand on the sand-tiled dojo yard the terrain grid already provides at
+(33,11)-(39,17), so the carried sand lands on matching sand.
+
+## G08 — no brazier sprite of its own; lifted from the demon door
+
+Two braziers flank the demon door at (4,22) and (9,22). The props sheet has none,
+so the lit brazier is sub-cropped out of the door's `awake` state, where it
+appears at full size. It is a clean extraction — flame, iron basket and all.

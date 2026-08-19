@@ -1,0 +1,16 @@
+# python
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# node (unused - pygame stack chosen, see DECISIONS.md)
+node_modules/
+
+# large intermediate slicing output: sliced/ is regenerable from the sheets
+# via tools/slice_sheets.py. sliced_day/ is what the game loads and IS tracked.
+sliced/
+
+# scratch
+tools/__pycache__/
+*.tmp

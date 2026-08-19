@@ -1,0 +1,228 @@
+{
+  "pack": "ironhaven_village_pack",
+  "version": 1,
+  "key_color": "#FF00FF",
+  "tile_size": 32,
+  "notes": [
+    "Every sheet is a PNG with flat magenta #FF00FF as the alpha key. Strip it to transparency before slicing.",
+    "The sheets were exported from JPEG originals, so the key has a 1-2px chroma fringe. Key with a tolerance (any pixel where R>110, B>110, G<R-35 and G<B-35), not an exact ==FF00FF match, then erode the resulting alpha edge by 1px.",
+    "Sheets are separated by thin dark grid lines. Trim them.",
+    "Layouts are IRREGULAR - cell sizes vary within a sheet. Do not assume a fixed grid. Slice by finding contiguous key-colour gutters (row/column projection of non-key pixels), then tight-crop each cell to its sprite bounding box and record the crop rect plus a baseline (bottom-centre of the sprite) in sliced/<category>/index.json.",
+    "Most sprites carry a baked purple drop-shadow ellipse under them. Phase 1 adds its own global shadow, so strip the baked ones during slicing (they fall inside the same magenta-ish predicate) or you will get doubled shadows.",
+    "There are NO ground tiles in this pack. Phase 1 authors them.",
+    "sliced/ and sliced_day/ do not exist yet - Phase 0 and Phase 1 create them."
+  ],
+  "sheets": [
+    {
+      "id": "player",
+      "category": "characters",
+      "path": "village_assets/characters/player_sheet.png",
+      "contents": "Main character: long dark hair, tan laced shirt, black trousers, brown boots, clay pipe, wooden staff with glowing blue crystal.",
+      "rows": [
+        "4 front idles (neutral, staff raised, pipe light, eyes-closed puff)",
+        "4-frame side walk, facing right - mirror for left",
+        "4 back frames",
+        "3 portrait busts (neutral, talking, grinning) plus 1 full-body hero pose"
+      ],
+      "expected_cells": 16,
+      "slice_as": {
+        "front_idle": "row 1",
+        "side_walk": "row 2",
+        "back_walk": "row 3",
+        "portraits": "row 4",
+        "hero": "oversized cell, bottom-right"
+      },
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "villagers",
+      "category": "characters",
+      "path": "village_assets/characters/villagers_sheet.png",
+      "contents": "30 villagers: humans, elves, halflings, elders and six children. One front idle pose each, no walk rows.",
+      "rows": [
+        "farmer, basket woman, smith, baker, innkeeper",
+        "angler, elder man, elder woman, monk, guard",
+        "elf woman, elf archer, halfling man, halfling baker, shepherd",
+        "grey elder, woodcutter, herbalist, scribe woman, water carrier",
+        "six children (last row is 6 wide, not 5)"
+      ],
+      "expected_cells": 30,
+      "slice_as": {
+        "front_idle": "every cell"
+      },
+      "asset_gap": "No walk frames. Phase 5 must synthesise a 2-frame step bob and mirror horizontally for direction.",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "wizard_keith",
+      "category": "characters",
+      "path": "village_assets/characters/wizard_keith_sheet.png",
+      "contents": "The wizard. Black robe with silver star trim, crimson slouched pointed hat, cigarette, crystal staff.",
+      "rows": [
+        "4 front idles (neutral, cigarette drag, exhale, eyes-closed)",
+        "4-frame side walk, facing right",
+        "4 back frames",
+        "3 portrait busts (wry, talking, laughing) plus 1 full-body hero pose"
+      ],
+      "expected_cells": 16,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "dojo_masters",
+      "category": "characters",
+      "path": "village_assets/characters/dojo_masters_sheet.png",
+      "contents": "The four wise men. One row each, in this order.",
+      "rows": [
+        "the Abbot - dark green robe, gold trim",
+        "the Scribe - blue robe, glasses, scroll and blades",
+        "the Wild One - orange robe, dreadlocks",
+        "the Chef - burgundy and vest, gold chain, bamboo staff"
+      ],
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "col_order": [
+          "front_idle",
+          "martial_stance",
+          "side_walk",
+          "portrait_bust"
+        ]
+      },
+      "expected_cells": 16,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "buildings",
+      "category": "buildings",
+      "path": "village_assets/buildings/buildings_sheet.png",
+      "contents": "Cottages, chapel, inn, forge, watermill, windmill, hobbit-holes, bakery, barn.",
+      "rows": [
+        "small cottage, large cottage, chapel with bell tower, cottage (dark timber)",
+        "green-trim cottage, forge with lit fire, watermill with wheel, windmill with sails",
+        "double hobbit-hole mound (oversized, spans the row)",
+        "single hobbit-hole mound, bakery stall front, barn"
+      ],
+      "expected_cells": 13,
+      "slice_as": {
+        "note": "Cells are multi-tile. Record each sprite's footprint in tiles and its door offset; match them to the 20 entries in data/placements.json by name."
+      },
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "dojo",
+      "category": "buildings",
+      "path": "village_assets/buildings/dojo_sheet.png",
+      "contents": "Dojo compound pieces.",
+      "rows": [
+        "main hall (oversized), pagoda",
+        "stone wall segment, torii gate, bamboo fence segment",
+        "raked sand training yard with dummy and weapon rack, stone lantern, koi pond with footbridge and pine",
+        "two stone lanterns, pine tree, bamboo cluster, hanging banner, temple bell under a frame"
+      ],
+      "expected_cells": 15,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "fauna",
+      "category": "fauna",
+      "path": "village_assets/fauna/fauna_sheet.png",
+      "contents": "Livestock, pets, birds and critters. Some have 2-frame variants.",
+      "rows": [
+        "sheep grazing, sheep A, black-face sheep A, black-face sheep B, lamb, lamb",
+        "bull, dairy cow, calf, pig, piglet",
+        "hen pecking, hen, white hen, rooster, 3 chicks",
+        "dog sitting, dog walking, border collie, puppy, ginger cat, black cat",
+        "horse, donkey, goat, goose, duck with ducklings, crow",
+        "rabbit, hedgehog, frog, butterfly + bees, dragonfly, pond fish, mouse"
+      ],
+      "expected_cells": 38,
+      "pairs": [
+        "sheep A/B = 2-frame walk",
+        "hen pecking/standing = 2-frame peck",
+        "dog sitting/walking = 2-frame"
+      ],
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "props",
+      "category": "props",
+      "path": "village_assets/props/props_sheet.png",
+      "contents": "Well, market stalls, fences, lanterns, crops, carts, ground detail.",
+      "rows": [
+        "well, red-stripe stall, blue-stripe produce stall, 3 crates of produce, sack, barrel, sack",
+        "hay cart, haystack, woodpile, axe in stump, anvil, bellows, water trough",
+        "laundry line, 3 flower planters, flower pot, 2 beehives, notice board, 2 lantern posts",
+        "hanging sign, split-rail fence x2, picket fence, stone wall, wooden platform",
+        "stone wall run, picket run, stone-and-gate run, picket run, garden gate, wooden platform",
+        "cabbage plot, carrot plot, ladder, fishing net, basket, 2 buckets, 2 benches, wheelbarrow, 2 low benches",
+        "stumps, boulders, pebbles, wildflowers, mushrooms, bushes, grass tufts, signpost, 2 gravestones, birdhouse, scarecrow"
+      ],
+      "expected_cells": 60,
+      "slice_as": {
+        "note": "Fence and wall runs are tileable strips - slice them into 32px repeatable segments plus end caps."
+      },
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "demon_door",
+      "category": "props",
+      "path": "village_assets/props/demon_door_states.png",
+      "contents": "The demon door, 4 states.",
+      "grid": {
+        "cols": 2,
+        "rows": 2,
+        "order": [
+          "dormant_cold_braziers",
+          "awake_braziers_lit_white_eyes",
+          "speaking_mouth_open_blue_sparks",
+          "open_doors_parted_blue_portal"
+        ]
+      },
+      "expected_cells": 4,
+      "notes": "This sheet arrived on a slate background rather than magenta; it has been re-keyed to #FF00FF by border flood fill, so the glowing eyes and blue sparks are preserved. Do not key by 'anything pale' or you will erase the eyes.",
+      "size": [
+        1376,
+        768
+      ]
+    }
+  ],
+  "layout_data": {
+    "terrain": "data/terrain.json",
+    "placements": "data/placements.json",
+    "validated": true,
+    "reference_renders": [
+      "docs/reference/ironhaven_terrain_map.png",
+      "docs/reference/ironhaven_placement_map.png"
+    ]
+  },
+  "missing_inputs": [
+    {
+      "path": "reference_style.png",
+      "impact": "Ground Rule 1 resolves ambiguity toward this file. If it is absent, treat the nine sheets plus docs/reference/*.png as the style target, log the substitution in DECISIONS.md and continue. Do not stop."
+    }
+  ]
+}
