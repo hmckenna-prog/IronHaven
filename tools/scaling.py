@@ -23,7 +23,7 @@ HERO_H = 104
 # building is fitted into a box of (footprint_w) x (footprint_h + this) tiles,
 # taking whichever constraint bites first. Scaling to footprint width alone
 # makes the chapel 13 tiles tall and it swallows half the square.
-ROOF_ALLOWANCE = 4
+ROOF_ALLOWANCE = 2.5
 
 # Character sheets scale by sheet, not by cell name: every frame of the player
 # has to end up the same height as his idle or he changes size when he walks.
@@ -48,8 +48,19 @@ def _match(table, base):
     return None
 
 
+# The demon door is the one structure whose sprite is deliberately wider than
+# its footprint. The supplied footprint is 4x3, which governs its collider, but
+# fitting the arch into 128px mushed the open state's parted doors and portal
+# swirl into a brown smear - the fine detail does not survive a 0.37x downscale.
+# An arch's base is narrower than its widest point anyway, so drawing it 6 tiles
+# wide over a 4-tile base is both more readable and more correct. See D11.
+DEMON_DOOR_TILES_W = 6.0
+
+
 def rule_for(sheet, name, scales, footprint_w=None):
-    """Return ('w'|'h', tiles) or ('px', pixels) for one sprite."""
+    """Return ('w'|'h', tiles), ('px', pixels) or ('box', w, h) for one sprite."""
+    if sheet == "demon_door" and name.startswith("door_"):
+        return ("w", DEMON_DOOR_TILES_W)
     if "portrait" in name:
         return ("px", PORTRAIT_H)
     if name == "hero":

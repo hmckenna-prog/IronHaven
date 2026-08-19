@@ -210,13 +210,22 @@ class Crowd(object):
         out["field"] = tilled or [(29, 31)]
         # the square: cobble tiles clear of the well
         sq = s.features["market_square"]
+        # Keep the square's standing spots clear of the wizard. He is meant to
+        # be readable at a glance, and a villager parked at his elbow is exactly
+        # what "clear space around him" rules out. They still walk past him.
+        wz = s.by_id.get("wizard_keith")
+        wzt = (wz["tile_x"], wz["tile_y"]) if wz else None
+
+        def near_wizard(x, y):
+            return wzt and max(abs(x - wzt[0]), abs(y - wzt[1])) <= 2
+
         wellr = s.by_id.get("interact_well", {}).get("rect")
         def on_well(x, y):
             return wellr and wellr[0] <= x <= wellr[2] and wellr[1] <= y <= wellr[3]
         cob = [(x, y) for y in range(sq["y0"], sq["y1"] + 1)
                for x in range(sq["x0"], sq["x1"] + 1)
                if s.surface(x, y) == "cobble" and not s.blocked(x, y)
-               and not on_well(x, y)]
+               and not on_well(x, y) and not near_wizard(x, y)]
         out["square"] = cob or [(29, 31)]
         # the pond shore. Restricted to the pond itself: taking every walkable
         # tile adjacent to water put the angler thirty tiles up the stream.

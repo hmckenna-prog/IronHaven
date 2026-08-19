@@ -78,6 +78,9 @@ class App(object):
         for s in self.systems:
             if hasattr(s, "update"):
                 s.update(dt)
+        forced = getattr(self.args, "door", None)
+        if forced and hasattr(self, "demon_door"):
+            self.demon_door.state = forced
         # camera follows the player, clamped to the map (game/camera.py)
         if hasattr(self, "player") and not getattr(self.args, "at", None):
             self.camera.follow(self.player.x, self.player.y)
@@ -108,6 +111,10 @@ class App(object):
 
     # ------------------------------------------------------------------
     def _warm(self):
+        forced = getattr(self.args, "door", None)
+        if forced and hasattr(self, "demon_door"):
+            self.demon_door.state = forced
+            self.demon_door.answered = (forced == "open")
         dt = 1.0 / config.FPS
         n = int(self.args.warmup * config.FPS)
         for _ in range(n):

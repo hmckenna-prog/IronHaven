@@ -99,7 +99,7 @@ class Renderer(object):
         for it in items:
             if it.get("glow"):
                 g, gr = it["glow"]
-                cx = it["x"] + it["img"].get_width() // 2
+                cx = it["x"] + it["img"].get_width() // 2 + it.get("glow_dx", 0)
                 cy = it.get("glow_y", it["y"] + it["img"].get_height() // 3)
                 blit(g, (cx - gr - ox, cy - gr - oy), special_flags=0)
             blit(it["img"], (it["x"] - ox, it["y"] - oy))

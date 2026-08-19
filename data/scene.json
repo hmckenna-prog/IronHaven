@@ -499,8 +499,8 @@
     19
    ],
    "size": [
-    163,
-    320
+    139,
+    272
    ],
    "layer": "building",
    "interact": null
@@ -581,8 +581,8 @@
     25
    ],
    "size": [
-    153,
-    256
+    124,
+    208
    ],
    "layer": "building",
    "interact": null
@@ -612,8 +612,8 @@
     21
    ],
    "size": [
-    160,
-    247
+    135,
+    208
    ],
    "layer": "building",
    "interact": null
@@ -705,8 +705,8 @@
     42
    ],
    "size": [
-    224,
-    295
+    207,
+    272
    ],
    "layer": "building",
    "interact": null
@@ -736,8 +736,8 @@
     40
    ],
    "size": [
-    153,
-    256
+    124,
+    208
    ],
    "layer": "building",
    "interact": null
@@ -767,8 +767,8 @@
     48
    ],
    "size": [
-    160,
-    247
+    135,
+    208
    ],
    "layer": "building",
    "interact": null
@@ -798,8 +798,8 @@
     48
    ],
    "size": [
-    224,
-    279
+    219,
+    272
    ],
    "layer": "building",
    "interact": null
@@ -829,8 +829,8 @@
     26
    ],
    "size": [
-    224,
-    281
+    217,
+    272
    ],
    "layer": "building",
    "interact": null
@@ -860,8 +860,8 @@
     16
    ],
    "size": [
-    224,
-    287
+    212,
+    272
    ],
    "layer": "building",
    "interact": null
@@ -1074,8 +1074,8 @@
     21
    ],
    "size": [
-    128,
-    129
+    192,
+    194
    ],
    "layer": "building",
    "interact": "demon_door"

@@ -161,3 +161,32 @@ prevent. So I split the two concerns:
 
 `style/asset_scales.json` holds every target size, so this is data, not code:
 buildings scale to their footprint width, characters to a height in tiles.
+
+## D11 — the demon door is drawn wider than its footprint; everything else is not
+
+Every other structure scales to its footprint width so its walls line up with its
+inset collider. The demon door is the exception: its supplied footprint is 4x3, and
+at 128px the open state's parted doors and portal swirl mushed into a brown smear
+— the fine detail does not survive a 0.37x downscale, and the dormant state's big
+simple face was the only one that read.
+
+It is now drawn 6 tiles wide over its 4-tile base. The **collider is unchanged**
+— still the supplied full footprint — so nothing about the layout or collision
+moves; only the sprite is bigger than its base. That is also more correct: an
+arch's base is narrower than its widest point. It is a forest shrine rather than
+a building with walls, so there is nothing for the extra width to fail to line up
+with.
+
+## D12 — roof allowance cut from 4 tiles to 2.5
+
+A building is fitted into a box of (footprint width) x (footprint depth +
+allowance) tiles. At 4 the cottages came out 8 tiles tall on a 4-tile-deep
+footprint, and cottage_ne_1's roof rose far enough to bury the Chef, who stands
+2 tiles north of it at the dojo gate.
+
+At 2.5 the town reads more like the top-down view it is, occlusion drops
+everywhere, and the Chef is clear apart from his feet. The remaining overlap is
+in the supplied layout — the dojo's south entrance at (35,17)-(36,18) sits
+directly above cottage_ne_1's footprint at (32,19)-(36,22) — so per Ground Rule 5
+I left both where they are rather than moving either. He is fully reachable, his
+conversation runs, and he reads clearly from the north and west.

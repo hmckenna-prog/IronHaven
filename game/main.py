@@ -35,6 +35,8 @@ def parse_args(argv=None):
                     help="run a named scripted walk instead of reading input")
     ap.add_argument("--seed", type=int, default=1734,
                     help="RNG seed, so a capture is reproducible")
+    ap.add_argument("--door", choices=["dormant", "awake", "speaking", "open"],
+                    help="force the demon door into this state, for captures")
     ap.add_argument("--debug-collision", action="store_true",
                     help="tint blocked tiles red")
     return ap.parse_args(argv)

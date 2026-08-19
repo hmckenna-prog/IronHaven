@@ -39,6 +39,18 @@ def build_world(app):
     app.renderer.add_provider(app.crowd.items)
     app.crowd.register_interactions()
 
+    # phase 6: the wizard, the four masters, the door in the west woods
+    from .characters import Notables
+    from .demondoor import DemonDoor
+    app.notables = Notables(app)
+    app.renderer.add_provider(app.notables.items)
+    app.notables.register_interactions()
+
+    app.demon_door = DemonDoor(app)
+    app.renderer.add_provider(lambda: [i for i in [app.demon_door.item()] if i]
+                              + app.demon_door.light_items())
+    app.demon_door.register_interactions()
+
     # the well is an interactable from the start - it is the centre of the town
     well = app.scene.by_id.get("interact_well")
     if well:
@@ -50,6 +62,8 @@ def build_world(app):
     # update order: player, then the systems that watch it, then the renderer
     app.systems.append(app.player)
     app.systems.append(app.crowd)
+    app.systems.append(app.notables)
+    app.systems.append(app.demon_door)
     app.systems.append(app.interact)
     app.systems.append(app.dialogue)
     app.systems.append(app.renderer)

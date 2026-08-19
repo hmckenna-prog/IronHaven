@@ -8,7 +8,7 @@
 | 3 | buildings | done | 20/20 on exact rects, doors walkable and connected | `renders/phase03_buildings.png` |
 | 4 | the player | **done - PLAYABLE** | reaches square + bridge, 19 colliders 0 breaches | `renders/phase04_walk.gif` |
 | 5 | villagers | done | 26 in motion, 130/130 legs walkable, 0 breaches | `renders/phase05_villagers.gif` |
-| 6 | the wizard and the dojo masters | pending | | |
+| 6 | the wizard and the dojo masters | done | all 5 conversations run, door cycles 4 states | `renders/phase06_*.png` |
 | 7 | animals, plots and props | pending | | |
 | 8 | ambient life | pending | | |
 | 9 | polish and report | pending | | |
@@ -202,3 +202,45 @@ and on legal surfaces; **130 of 130 patrol legs walkable end to end**; over a
 **0 collider breaches**; the square area holds 14-21 villagers throughout
 (target 13-17 once the prompt's separate stall and well counts are summed);
 6 children, 5 of them at the well, orchard or pond.
+
+## Phase 6 — the wizard and the dojo masters
+
+**The wizard** stands at (34,27), the east edge of the market square, exactly where
+`placements.json` puts him. He does not patrol — verified: he holds position over
+8 simulated seconds. He works through a cigarette rather than looping evenly: the
+neutral pose holds long, the drag and exhale hold briefly, so it reads as smoking
+rather than as an animation. His staff crystal throws a pale blue glow, offset onto
+the crystal itself rather than his chest, breathing slowly so the eye goes to him.
+Villagers' standing spots exclude a 2-tile radius around him — they still walk
+past, but nobody parks at his elbow, which is what "clear space around him" rules
+out. Five lines, dry and world-weary, not a quest-giver.
+
+**The four masters** hold the dojo compound, each on the tile the layout gives
+them: the Abbot on the hall porch, the Scribe under the pine, the Wild One loose
+in the middle of the sand yard, the Chef by the gate. All four are at least 2
+tiles apart so each is separately approachable, and each is reachable on foot from
+the well. The Wild One paces a loop derived from the dojo yard rect; the other
+three hold position and cycle between their idle and martial-stance frames —
+verified: only the Wild One moves over 10 seconds. Each uses the portrait bust
+from their own row in the dialogue box, and each has a distinct voice: the Abbot
+talks about the whole before the parts, the Scribe uses one line where others use
+five, the Wild One tells a story about a koi pond and enjoys it more than you do,
+the Chef explains balance as salt.
+
+**The demon door** cycles all four states. Dormant until the player is within 3
+tiles — verified it stays dormant at 14 tiles and wakes on the approach tile.
+Interact makes it speak. Its fourth line is a question and the dialogue **holds
+there**: closing without answering leaves it awake, and only pressing on past the
+question opens it. Once open the portal swirls and spills faint blue light on the
+ground. Its braziers at (4,22) and (9,22) and the trail torch posts at (6,25) and
+(7,27) light with it and flicker warm, on independent phases.
+
+Two visual calls logged as D11 and D12: the door is drawn wider than its footprint
+(its collider is unchanged) because the open state's detail did not survive the
+downscale, and the roof allowance came down from 4 tiles to 2.5, which reads more
+top-down and stopped a cottage roof burying the Chef.
+
+CHECK `tools/verify_notables.py`: all five conversations run first line to last,
+every master in the compound and reachable and separately approachable, only the
+Wild One moves, and the door cycles dormant → awake → speaking → open with all
+four states rendering and the question actually gating the opening. **PASS.**
