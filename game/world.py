@@ -61,6 +61,11 @@ def build_world(app):
                               + app.demon_door.light_items())
     app.demon_door.register_interactions()
 
+    # phase 9: ground dressing on the thinnest grass
+    from .dressing import Dressing
+    app.dressing = Dressing(app)
+    app.renderer.add_static(app.dressing.items())
+
     # phase 8: ambient life
     from .ambient import Ambient
     app.ambient = Ambient(app)

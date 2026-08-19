@@ -67,6 +67,27 @@ renders/            a screenshot or GIF per phase
 docs/REPORT.md      what each phase produced, and what to do next
 ```
 
+## Where to look first
+
+- **[docs/REPORT.md](docs/REPORT.md)** — the full build report: what each phase
+  produced, every decision and why, what could not be done, and the five
+  highest-impact things to do next.
+- **[renders/final.png](renders/final.png)** — the market square at midday.
+- **[renders/final_map.png](renders/final_map.png)** — the whole 60x60 town in one
+  image.
+- **[renders/final_walk.gif](renders/final_walk.gif)** — walking through the
+  crowded square.
+
+## Verifying it
+
+Ten tools, each proving one phase's check. All ten pass:
+
+```bash
+for t in validate_scene verify_terrain verify_key verify_walk verify_crowd          verify_notables verify_props verify_ambient check_palette check_density; do
+  .venv/bin/python tools/$t.py
+done
+```
+
 ## Docs
 
 - [docs/REPORT.md](docs/REPORT.md) — the full build report

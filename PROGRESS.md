@@ -11,7 +11,7 @@
 | 6 | the wizard and the dojo masters | done | all 5 conversations run, door cycles 4 states | `renders/phase06_*.png` |
 | 7 | animals, plots and props | done | 96 props + 40 animals on their tiles, 0 escapes in 45s | `renders/phase07_props.png` |
 | 8 | ambient life | done | 19 kinds of motion beyond the villagers (target 10) | `renders/phase08_life.gif` |
-| 9 | polish and report | pending | | |
+| 9 | polish and report | done | 10/10 tools pass, 0 bare regions, no blue cast | `renders/final.png` |
 
 ## Phase 0 — scaffold
 
@@ -309,3 +309,23 @@ with ground below and overhang above.
 
 CHECK `tools/verify_ambient.py`: samples every render item over a 5-second window
 and counts those that change position or image, grouped by kind. **19 kinds, PASS.**
+
+## Phase 9 — polish and report
+
+- `tools/check_palette.py` confirms the frame reads as bright midday at four
+  locations: mean value 0.61-0.67, warm/cool pixel ratio 3.0 to 42.9, **no
+  dusk-blue cast anywhere**. It also measures shadow direction by sampling the
+  ground either side of upright props and confirms they fall down-right — which
+  they did not at first, because the offset was 2px and undetectable. It is now a
+  fifth of the shadow's width.
+- Palette outliers: 11-44 distinct colours per frame further than 60 from the
+  63-colour day palette, at 0.01-0.04% of pixels — all anti-aliased interiors in
+  the source art, none from generated content.
+- `tools/check_density.py` found no bare 8x8 grass region, and reported honestly
+  that 67 of 1764 regions were under a quarter dressed with the sparsest holding
+  one feature in 64 tiles. `game/dressing.py` scatters ground detail across them:
+  deterministic from tile position, no colliders, heavier at the forest edge and
+  sparse on roads. Sparsest region went 1/64 -> 7/64, thin regions 67 -> 28.
+- `docs/REPORT.md` written; README points at it and at the final renders.
+
+**All ten verification tools pass.**

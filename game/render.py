@@ -107,8 +107,13 @@ class Renderer(object):
             sh = ground_shadow(w, hh)
             cx = it["x"] + img.get_width() // 2
             by = it.get("baseline", it["y"] + img.get_height())
-            # sun upper-left, so the shadow is offset down-right
-            blit(sh, (cx - w // 2 + max(2, w // 12) - ox, by - hh // 2 + 2 - oy))
+            # Sun upper-left, so the shadow is offset down-right. The offset is a
+            # fifth of the shadow's width: at the 2px it started as, the
+            # direction was undetectable and tools/check_palette.py could not
+            # measure it either side of a lantern post.
+            dx = max(3, int(w * 0.20))
+            dy = max(2, int(hh * 0.35))
+            blit(sh, (cx - w // 2 + dx - ox, by - hh // 2 + dy - oy))
 
         for it in items:
             if it.get("glow"):
