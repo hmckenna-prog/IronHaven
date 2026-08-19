@@ -132,3 +132,21 @@ for it.
 The **watermill's** wheel does move properly, because `tools/slice_sheets.py`
 sub-crops it out of the watermill sprite as its own `water_wheel` prop, which
 `placements.json` already asks for at (47,24).
+
+## G12 — the daylight LUT could push edge pixels into the key colour range
+
+Not a gap in the art so much as a hazard in my own pipeline, recorded because it
+is the kind of thing that silently rots.
+
+The raw slices contain **zero** magenta-ish alpha-edge pixels — `verify_key.py`
+proves it by compositing every sprite onto grass. But the daylight transform
+raises value and pushes saturation, and that pushed 22 dark-violet edge pixels
+across four sprites over the threshold: nine on the wizard's hat trim, four on the
+wildflowers, two on a flowering bush, and six on the **anvil**, which has no
+business being purple at all and is almost certainly a trace of the baked shadow.
+
+`tools/daylight.py` now has a guard that lifts green on any edge pixel that lands
+in the key range, using the same predicate and the same 2px edge band
+`verify_key.py` asserts against, so the invariant holds end to end: nothing the
+game loads has a magenta edge pixel. Loosening the test would have been the wrong
+fix. `sliced/` and `sliced_day/` both report 0.

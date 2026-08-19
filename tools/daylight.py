@@ -80,6 +80,56 @@ def write_palette_day():
     return out
 
 
+def degrade_edge_magenta(rgba):
+    """Pull any alpha-edge pixel that has landed in the magenta key range back
+    out of it.
+
+    The raw slices contain zero magenta-ish edge pixels - tools/verify_key.py
+    proves it - but the daylight transform raises value and pushes saturation, so
+    a handful of dark violet edge pixels cross the threshold on the way through:
+    22 pixels across four sprites, six of them on the anvil where they are almost
+    certainly a trace of the baked purple shadow rather than art.
+
+    Rather than loosen the test, this preserves the invariant end to end: nothing
+    the game loads has a magenta edge pixel. The correction lifts green until the
+    pixel is clear of the predicate, which desaturates it slightly and is
+    imperceptible at this count.
+    """
+    a = rgba
+    alpha = a[:, :, 3]
+    opaque = alpha > 0
+    if not opaque.any():
+        return a
+    # The edge band must match tools/verify_key.py exactly - a 2px box over all
+    # eight directions, not just the four cardinals. Checking only 4-neighbours
+    # left the pixels on diagonal edges uncorrected.
+    edge = np.zeros_like(opaque)
+    h, w = opaque.shape
+    for dy in range(-2, 3):
+        for dx in range(-2, 3):
+            if dy == 0 and dx == 0:
+                continue
+            shifted = np.ones_like(opaque)
+            ys = slice(max(0, dy), h + min(0, dy))
+            xs = slice(max(0, dx), w + min(0, dx))
+            yd = slice(max(0, -dy), h + min(0, -dy))
+            xd = slice(max(0, -dx), w + min(0, -dx))
+            shifted[yd, xd] = opaque[ys, xs]
+            edge |= ~shifted
+    edge &= opaque
+
+    r = a[:, :, 0].astype(np.int16)
+    g = a[:, :, 1].astype(np.int16)
+    b = a[:, :, 2].astype(np.int16)
+    # the same predicate tools/verify_key.py asserts against, with a margin
+    bad = edge & (r > g + 40) & (b > g + 40) & (r > 105) & (b > 105)
+    if bad.any():
+        lift = np.minimum(r, b) - 38
+        g = np.where(bad, np.maximum(g, lift), g)
+        a[:, :, 1] = np.clip(g, 0, 255).astype(np.uint8)
+    return a
+
+
 def snap(arr, day_pal):
     """Snap each RGB row in `arr` (N x 3) to the nearest colour in `day_pal`."""
     if len(day_pal) == 0 or len(arr) == 0:
@@ -147,6 +197,8 @@ def process(rel, lut, sizes, report):
     if keep.any() and len(day_pal):
         b[:, :, :3][keep] = snap(b[:, :, :3][keep], day_pal)
     b[:, :, :3][~keep] = 0
+
+    b = degrade_edge_magenta(b)
 
     dst = os.path.join(DST, rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
