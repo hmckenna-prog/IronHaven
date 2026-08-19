@@ -218,21 +218,63 @@ def paint_water(img, base, seed, deep=False, phase=0):
     return img
 
 
-def paint_bridge(img, base, seed):
-    r = ramp(base, 4, 0.74, 1.12)
+def paint_bridge(img, base, seed, part="deck"):
+    """The arched stone bridge over the stream. Three parts, because a top-down
+    bridge is a deck with a parapet along each side: `rail_n`, `deck`,
+    `rail_s`. The B tiles in terrain.json are a 6x3 span, so terrain.py picks
+    the part from whether a tile has bridge above and below it.
+
+    Stone, not planks - the prompt says arched stone bridge, and the wooden
+    plank version read as a jetty.
+    """
+    stone = (0x9C, 0xA3, 0xAA)
+    r = ramp(stone, 4, 0.66, 1.16)
     px = img.load()
-    # planks run across the span (east-west), one tone per plank plus grain
+    mortar = shade(stone, 0.52)
+
+    # voussoir courses: stone blocks running across the span
     for y in range(T):
-        plank = y // 8
-        tone = r[1 + int(h2(0, plank, seed) * 2)]
         for x in range(T):
-            g = h2(x // 2, plank, seed + 3)
-            px[x, y] = tone if g > 0.35 else shade(tone, 0.94)
-    for y in range(0, T, 8):
-        for x in range(T):
-            px[x, y] = r[0]          # the gap between planks
-            if y + 1 < T:
-                px[x, y + 1] = r[3]  # lit edge of the next plank
+            px[x, y] = mortar
+    bh = 8
+    for row, y0 in enumerate(range(0, T, bh)):
+        off = (row % 2) * 5
+        for x0 in range(-off, T, 10):
+            tone = r[1 + int(h2(x0, y0, seed) * 3)]
+            for y in range(y0, min(T, y0 + bh - 1)):
+                for x in range(max(0, x0), min(T, x0 + 9)):
+                    px[x, y] = tone
+            for x in range(max(0, x0), min(T, x0 + 9)):
+                px[x, y0] = shade(tone, 1.12)      # lit top, sun upper-left
+            if 0 <= x0 + 8 < T:
+                for y in range(y0, min(T, y0 + bh - 1)):
+                    px[x0 + 8, y] = shade(tone, 0.84)
+
+    if part in ("rail_n", "rail_s"):
+        # a parapet wall along the outer edge, capped and casting a thin shadow
+        cap = shade(stone, 1.20)
+        body = shade(stone, 0.92)
+        dark = shade(stone, 0.58)
+        rows = range(0, 11) if part == "rail_n" else range(T - 11, T)
+        for y in rows:
+            for x in range(T):
+                px[x, y] = body if (h2(x, y, seed + 9) > 0.35) else shade(body, 0.94)
+        if part == "rail_n":
+            for x in range(T):
+                px[x, 0] = dark
+                px[x, 1] = cap
+                px[x, 2] = cap
+                px[x, 10] = dark          # shadow the parapet throws onto the deck
+        else:
+            for x in range(T):
+                px[x, T - 1] = dark
+                px[x, T - 2] = cap
+                px[x, T - 3] = cap
+                px[x, T - 11] = dark
+        # joints in the parapet
+        for x in range(0, T, 9):
+            for y in rows:
+                px[x, y] = mortar
     return img
 
 
@@ -283,7 +325,11 @@ def surfaces(legend):
     out.append(("tilled_1.png", paint_dirt, C["tilled"], {"seed": 401, "furrows": True}))
     out.append(("sand_1.png", paint_sand, C["sand"], {"seed": 501}))
     out.append(("stair_1.png", paint_stair, C["stair"], {"seed": 601}))
-    out.append(("bridge_1.png", paint_bridge, C["bridge"], {"seed": 701}))
+    out.append(("bridge_deck.png", paint_bridge, C["bridge"], {"seed": 701}))
+    out.append(("bridge_rail_n.png", paint_bridge, C["bridge"],
+                {"seed": 703, "part": "rail_n"}))
+    out.append(("bridge_rail_s.png", paint_bridge, C["bridge"],
+                {"seed": 705, "part": "rail_s"}))
     out.append(("forest_1.png", paint_forest, C["forest"], {"seed": 801}))
     out.append(("forest2_1.png", paint_forest, C["forest2"], {"seed": 811, "dark": True}))
     for f in range(4):
@@ -396,7 +442,7 @@ def main():
 
     # sand and bridge also need to bleed over anything harder than them
     for outer, src_name, rough in (("sand", "sand_1.png", 0.50),
-                                   ("bridge", "bridge_1.png", 0.15)):
+                                   ("bridge", "bridge_deck.png", 0.15)):
         tile = made[src_name]
         for i, piece in enumerate(PIECES):
             for v in range(VARIANTS):

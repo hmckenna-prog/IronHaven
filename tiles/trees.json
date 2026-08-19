@@ -1,0 +1,149 @@
+{
+ "trees": [
+  {
+   "name": "tree_birch_s0_v0.png",
+   "species": "birch",
+   "scale": 0,
+   "variant": 0,
+   "w": 44,
+   "h": 57
+  },
+  {
+   "name": "tree_birch_s0_v1.png",
+   "species": "birch",
+   "scale": 0,
+   "variant": 1,
+   "w": 44,
+   "h": 57
+  },
+  {
+   "name": "tree_birch_s1_v0.png",
+   "species": "birch",
+   "scale": 1,
+   "variant": 0,
+   "w": 54,
+   "h": 70
+  },
+  {
+   "name": "tree_birch_s1_v1.png",
+   "species": "birch",
+   "scale": 1,
+   "variant": 1,
+   "w": 54,
+   "h": 70
+  },
+  {
+   "name": "tree_birch_s2_v0.png",
+   "species": "birch",
+   "scale": 2,
+   "variant": 0,
+   "w": 64,
+   "h": 83
+  },
+  {
+   "name": "tree_birch_s2_v1.png",
+   "species": "birch",
+   "scale": 2,
+   "variant": 1,
+   "w": 64,
+   "h": 83
+  },
+  {
+   "name": "tree_oak_s0_v0.png",
+   "species": "oak",
+   "scale": 0,
+   "variant": 0,
+   "w": 56,
+   "h": 72
+  },
+  {
+   "name": "tree_oak_s0_v1.png",
+   "species": "oak",
+   "scale": 0,
+   "variant": 1,
+   "w": 56,
+   "h": 72
+  },
+  {
+   "name": "tree_oak_s1_v0.png",
+   "species": "oak",
+   "scale": 1,
+   "variant": 0,
+   "w": 68,
+   "h": 88
+  },
+  {
+   "name": "tree_oak_s1_v1.png",
+   "species": "oak",
+   "scale": 1,
+   "variant": 1,
+   "w": 68,
+   "h": 88
+  },
+  {
+   "name": "tree_oak_s2_v0.png",
+   "species": "oak",
+   "scale": 2,
+   "variant": 0,
+   "w": 82,
+   "h": 106
+  },
+  {
+   "name": "tree_oak_s2_v1.png",
+   "species": "oak",
+   "scale": 2,
+   "variant": 1,
+   "w": 82,
+   "h": 106
+  },
+  {
+   "name": "tree_pine_s0_v0.png",
+   "species": "pine",
+   "scale": 0,
+   "variant": 0,
+   "w": 48,
+   "h": 74
+  },
+  {
+   "name": "tree_pine_s0_v1.png",
+   "species": "pine",
+   "scale": 0,
+   "variant": 1,
+   "w": 48,
+   "h": 74
+  },
+  {
+   "name": "tree_pine_s1_v0.png",
+   "species": "pine",
+   "scale": 1,
+   "variant": 0,
+   "w": 58,
+   "h": 89
+  },
+  {
+   "name": "tree_pine_s1_v1.png",
+   "species": "pine",
+   "scale": 1,
+   "variant": 1,
+   "w": 58,
+   "h": 89
+  },
+  {
+   "name": "tree_pine_s2_v0.png",
+   "species": "pine",
+   "scale": 2,
+   "variant": 0,
+   "w": 70,
+   "h": 108
+  },
+  {
+   "name": "tree_pine_s2_v1.png",
+   "species": "pine",
+   "scale": 2,
+   "variant": 1,
+   "w": 70,
+   "h": 108
+  }
+ ],
+ "note": "Authored by tools/make_trees.py - the pack ships no trees. Three species x three scales x two shapes, so the forest renderer can vary scale and never place two identical trees adjacent."
+}

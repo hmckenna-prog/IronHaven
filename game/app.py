@@ -78,6 +78,8 @@ class App(object):
 
     # ------------------------------------------------------------------
     def run(self):
+        if getattr(self.args, "map", None):
+            return self.capture_map(self.args.map)
         if self.args.shot:
             return self.capture_shot(self.args.shot)
         if self.args.gif:
@@ -107,6 +109,30 @@ class App(object):
         os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
         pygame.image.save(self.screen, path)
         print("wrote %s (%dx%d)" % (path, config.SCREEN_W, config.SCREEN_H))
+        pygame.quit()
+        return 0
+
+    def capture_map(self, path):
+        """Render the entire map to one image by panning a full-map surface.
+        Used to verify the whole town at once rather than one 26x16 window."""
+        self._warm()
+        self.update(1.0 / config.FPS)
+        w, h = self.scene.pixel_bounds()
+        full = pygame.Surface((w, h))
+        saved = (config.SCREEN_W, config.SCREEN_H)
+        # temporarily widen the viewport so culling does not clip the pan
+        config.SCREEN_W, config.SCREEN_H = w, h
+        try:
+            self.camera.world_w, self.camera.world_h = w, h
+            self.camera.x = self.camera.y = 0.0
+            for s in self.systems:
+                if hasattr(s, "draw"):
+                    s.draw(full)
+        finally:
+            config.SCREEN_W, config.SCREEN_H = saved
+        os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
+        pygame.image.save(full, path)
+        print("wrote %s (%dx%d, whole map)" % (path, w, h))
         pygame.quit()
         return 0
 

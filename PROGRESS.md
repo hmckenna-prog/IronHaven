@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | 0 | scaffold | done | window opens, validate_scene 312/312 | `renders/phase00.png` |
 | 1 | sunny palette and ground tiles | done | curved path + pond with a bay, 0 hard seams | `renders/phase01_tiles.png` |
-| 2 | terrain, roads and the square | pending | | |
+| 2 | terrain, roads and the square | done | 3600 tiles 0 mismatches, flood fill 2346/2346 | `renders/phase02_terrain.png` |
 | 3 | buildings | pending | | |
 | 4 | the player | pending | | |
 | 5 | villagers | pending | | |
@@ -61,3 +61,27 @@
 - CHECK: `renders/phase01_tiles.png` renders a curved path and a pond with a bay
   through the real resolver. No hard straight seam anywhere, and a scan of the
   frame finds **0** magenta-ish pixels.
+
+## Phase 2 — terrain, roads and the square
+
+- Ground built straight from the 60 supplied strings through the legend. Grass
+  variants 1-4 come from the characters as written, so the noise is stable
+  between runs.
+- Every boundary autotiled with the Phase 1 sets: grass<->dirt, grass<->cobble,
+  grass<->water, plus sand and bridge. Softer surface draws over harder, three
+  variants per piece, so no boundary repeats and none is straight.
+- The stream enters north and exits south on the supplied `w`/`W` tiles and
+  widens into the pond at (46,40), shorelines autotiled on both banks.
+- The bridge is drawn as **arched stone**, not planks: a top-down bridge is a
+  deck with a parapet down each side, so `game/terrain.py` picks
+  `bridge_rail_n` / `bridge_deck` / `bridge_rail_s` per B tile from whether it
+  has bridge above and below. The 15 B tiles come out 5 / 5 / 5.
+- Forest: the pack ships no trees at all, so `tools/make_trees.py` authors oak,
+  pine and birch at three scales and two shapes each (ASSET_GAPS G09). Species,
+  scale and shape are a hash of the tile position, forced to differ from the
+  west and north neighbours — never two identical trees adjacent — and scale
+  grows with depth into the canopy so the frame thins outward.
+- CHECK `tools/verify_terrain.py`: asks the renderer which tile it would draw for
+  all 3600 positions and maps each answer back to a terrain character.
+  **0 mismatches, per-character counts identical, flood fill from the well
+  reaches 2346 of 2346 walkable tiles.**

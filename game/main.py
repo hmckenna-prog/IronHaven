@@ -18,6 +18,8 @@ def parse_args(argv=None):
                     help="render with the SDL dummy driver, no window")
     ap.add_argument("--shot", metavar="PATH", help="write one PNG and exit")
     ap.add_argument("--gif", metavar="PATH", help="write an animated GIF and exit")
+    ap.add_argument("--map", metavar="PATH",
+                    help="render the whole 60x60 map to one PNG and exit")
     ap.add_argument("--seconds", type=float, default=10.0,
                     help="GIF length in seconds (default 10)")
     ap.add_argument("--fps", type=int, default=12, help="GIF frame rate")

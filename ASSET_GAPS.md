@@ -87,3 +87,20 @@ stand on the sand-tiled dojo yard the terrain grid already provides at
 Two braziers flank the demon door at (4,22) and (9,22). The props sheet has none,
 so the lit brazier is sub-cropped out of the door's `awake` state, where it
 appears at full size. It is a clean extraction — flame, iron basket and all.
+
+## G09 — no trees anywhere in the pack, and the forest needs three species
+
+Phase 2 asks for the forest canopy to "mix oak, pine and birch, vary the scale,
+never two identical trees adjacent" across 774 `F` tiles. The pack's only foliage
+is a bonsai pine, a bamboo clump and two bushes — nothing that reads as a forest
+tree.
+
+`tools/make_trees.py` authors them: oak (broad lumpy crown built from
+overlapping lobes), pine (three stacked triangular tiers) and birch (narrow
+upright oval, pale bark with dark ticks), at three scales and two shapes each,
+18 sprites in all. Same style rules as the ground tiles — dithered clusters,
+four discrete value steps, hard `#0E0D14` outline, light from the upper left.
+
+They hold up at 32px in a dense canopy. They are not as characterful as the
+hand-drawn sheet art, and a proper authored tree set — especially with a 2-frame
+sway baked in rather than the Phase 8 shear — would be a visible upgrade.

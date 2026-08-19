@@ -16,7 +16,7 @@ BASE_TILE = {
     "road": "road_1.png", "path": "path_1.png",
     "cobble": "cobble_1.png", "stair": "stair_1.png",
     "sand": "sand_1.png", "tilled": "tilled_1.png",
-    "bridge": "bridge_1.png",
+    "bridge": "bridge_deck.png",
 }
 WATER_FRAMES = 4
 WATER_FPS = 4.0
@@ -37,7 +37,20 @@ class Terrain(object):
         v = 1 if ((x * 7 + y * 13) % 5) < 3 else 2
         return self.assets.tile("water_%d_f%d.png" % (v, frame))
 
+    def bridge_tile(self, x, y):
+        """A top-down bridge is a deck with a parapet down each side, so the
+        part depends on whether this B tile has bridge above and below it."""
+        above = self.scene.surface(x, y - 1) == "bridge"
+        below = self.scene.surface(x, y + 1) == "bridge"
+        if not above and below:
+            return self.assets.tile("bridge_rail_n.png")
+        if above and not below:
+            return self.assets.tile("bridge_rail_s.png")
+        return self.assets.tile("bridge_deck.png")
+
     def base_for(self, surf, x, y, frame):
+        if surf == "bridge":
+            return self.bridge_tile(x, y)
         if surf in ("water", "water_deep"):
             return self.water_tile(surf, x, y, frame)
         if surf == "cobble":
