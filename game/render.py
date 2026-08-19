@@ -18,6 +18,20 @@ from .light import ground_shadow
 SORTED_LAYERS = ("decor", "building", "entity")
 LAYER_RANK = dict((n, i) for i, n in enumerate(config.LAYERS))
 
+# decor, building and entity share one rank so that BASELINE decides their order,
+# not the layer name. Ranking them separately means every entity draws above
+# every building, so the player can never walk behind a cottage - and Phase 3
+# asks explicitly for y-sorting by sprite baseline. Ground and ground_overlay
+# still sit below the band and overhang still sits above it, which is what
+# Ground Rule 8's ordering is for. See DECISIONS D13.
+BAND_RANK = LAYER_RANK["decor"]
+
+
+def _rank(layer):
+    if layer in SORTED_LAYERS:
+        return BAND_RANK
+    return LAYER_RANK.get(layer, BAND_RANK)
+
 
 class Renderer(object):
     def __init__(self, app):
@@ -40,7 +54,7 @@ class Renderer(object):
 
     @staticmethod
     def _sort_key(it):
-        return (LAYER_RANK.get(it.get("layer", "decor"), 2),
+        return (_rank(it.get("layer", "decor")),
                 it.get("baseline", it.get("y", 0)),
                 it.get("x", 0))
 

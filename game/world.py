@@ -20,9 +20,11 @@ def build_world(app):
     app.dialogue = Dialogue(app)
     app.interact = Interactables(app)
 
-    # phase 2: the canopy standing on the F tiles
+    # phase 2: the canopy standing on the F tiles.
+    # A provider rather than static items, because Phase 8 gives every canopy a
+    # slow 2-frame sway on its own phase, and the provider culls to the view.
     app.forest = Forest(app.scene, app.assets)
-    app.renderer.add_static(list(app.forest.items()))
+    app.renderer.add_provider(app.forest.provider(app))
 
     # phase 3: the 20 structures, exactly on their supplied footprints
     app.buildings = Buildings(app)
@@ -59,6 +61,11 @@ def build_world(app):
                               + app.demon_door.light_items())
     app.demon_door.register_interactions()
 
+    # phase 8: ambient life
+    from .ambient import Ambient
+    app.ambient = Ambient(app)
+    app.renderer.add_provider(app.ambient.items)
+
     # the well is an interactable from the start - it is the centre of the town
     well = app.scene.by_id.get("interact_well")
     if well:
@@ -73,6 +80,7 @@ def build_world(app):
     app.systems.append(app.menagerie)
     app.systems.append(app.notables)
     app.systems.append(app.demon_door)
+    app.systems.append(app.ambient)
     app.systems.append(app.interact)
     app.systems.append(app.dialogue)
     app.systems.append(app.renderer)

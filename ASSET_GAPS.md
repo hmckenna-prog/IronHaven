@@ -104,3 +104,31 @@ four discrete value steps, hard `#0E0D14` outline, light from the upper left.
 They hold up at 32px in a dense canopy. They are not as characterful as the
 hand-drawn sheet art, and a proper authored tree set — especially with a 2-frame
 sway baked in rather than the Phase 8 shear — would be a visible upgrade.
+
+## G10 — no audio in the pack; the hooks are stubbed
+
+Phase 8 asks for birdsong, a distant hammer, water and market murmur "if audio is
+trivial to add". It is not: the pack ships no sound files at all, and there is no
+`ffmpeg` on this machine to synthesise any.
+
+`game/ambient.py` has an `AudioStub` naming the four cues the prompt lists, with
+`play()` and `update()` that deliberately do nothing. Dropping four OGG files into
+an `assets/audio/` directory and filling in `play()` is the whole change. Stubbing
+it rather than leaving silence unexplained.
+
+## G11 — the windmill's sails cannot be rotated; they are painted into the sprite
+
+Phase 8 asks for the windmill's sails to turn. The sails are part of
+`windmill.png` and cross over the tower, so there is no way to isolate them:
+rotating the band of the sprite that contains them drags the tower cap round
+too, which renders as a brown lump orbiting the roof.
+
+What ships instead is a 2px shear of the sail band on a slow beat, so the sails
+visibly work in the wind with no artifact. It is less than asked for and I would
+rather say so than pretend. The fix is a sails-only sprite plus a tower-only
+sprite — then true rotation is about twenty lines, and the code is already shaped
+for it.
+
+The **watermill's** wheel does move properly, because `tools/slice_sheets.py`
+sub-crops it out of the watermill sprite as its own `water_wheel` prop, which
+`placements.json` already asks for at (47,24).

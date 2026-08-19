@@ -10,7 +10,7 @@
 | 5 | villagers | done | 26 in motion, 130/130 legs walkable, 0 breaches | `renders/phase05_villagers.gif` |
 | 6 | the wizard and the dojo masters | done | all 5 conversations run, door cycles 4 states | `renders/phase06_*.png` |
 | 7 | animals, plots and props | done | 96 props + 40 animals on their tiles, 0 escapes in 45s | `renders/phase07_props.png` |
-| 8 | ambient life | pending | | |
+| 8 | ambient life | done | 19 kinds of motion beyond the villagers (target 10) | `renders/phase08_life.gif` |
 | 9 | polish and report | pending | | |
 
 ## Phase 0 — scaffold
@@ -275,3 +275,37 @@ tiles; no prop collider on a doorway or the tile in front of one and every door
 tile still walkable; over **45 simulated seconds, 0 livestock outside a pen, 0
 swimmers out of the water, 0 birds off their roofs**; all four pens fenced with
 exactly the expected segment count and a gate each. **PASS.**
+
+## Phase 8 — ambient life
+
+19 distinct kinds of motion beyond the villagers, against a target of 10:
+
+chimney smoke (64 puffs across 16 occupied buildings) · tree canopy sway (79
+visible) · laundry swaying · the mill wheel · the windmill's sails · forge fire
+light · sheep and lambs · cattle · pigs · chickens pecking · dogs · cats · ducks
+on the pond · fish in the pond · birds on the roofs · butterflies · the wizard
+smoking · the dojo masters · the demon door.
+
+- Chimneys are derived from each building's footprint, not hardcoded: four puffs
+  per chimney at different ages, rising, drifting and fading. Deliberately thin —
+  against a bright midday sky, opaque grey circles read as blobs stuck to the roof.
+- The canopy sway is a real 2-frame shear of each tree's crown, on a per-tree
+  phase so the forest is not a marching band. The trees moved from static items to
+  a culled provider for this; measured cost is 2.0 ms/frame for the whole scene,
+  about 490 fps of headroom.
+- The forge throws a warm pool of light on the ground on a two-frequency flicker.
+- Audio is stubbed with the four cues the prompt names (ASSET_GAPS G10): the pack
+  ships no sound and there is no ffmpeg here.
+- The windmill's sails shear rather than rotate (ASSET_GAPS G11). They are painted
+  into the sprite and cross the tower, so rotating that band drags the tower cap
+  round with it. Said plainly rather than shipped broken; the watermill's wheel
+  does move properly because it exists as its own sub-cropped sprite.
+
+Found and fixed a real bug here (DECISIONS D13): taking Ground Rule 8's layer
+order literally meant every entity drew above every building, so you could never
+walk behind a cottage and a villager at the forge door sat on its roof. `decor`,
+`building` and `entity` now share one sort rank and baseline alone orders them,
+with ground below and overhang above.
+
+CHECK `tools/verify_ambient.py`: samples every render item over a 5-second window
+and counts those that change position or image, grouped by kind. **19 kinds, PASS.**

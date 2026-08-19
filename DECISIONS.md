@@ -190,3 +190,20 @@ in the supplied layout — the dojo's south entrance at (35,17)-(36,18) sits
 directly above cottage_ne_1's footprint at (32,19)-(36,22) — so per Ground Rule 5
 I left both where they are rather than moving either. He is fully reachable, his
 conversation runs, and he reads clearly from the north and west.
+
+## D13 — decor, building and entity share one sort rank so baseline decides
+
+Ground Rule 8 gives the layer order
+`ground < ground_overlay < decor < building < entity < overhang`. Implemented
+literally — sort by layer first, then baseline — every entity draws above every
+building, so the player can never walk behind a cottage and a villager standing
+at the forge door appears to be perched on its roof. That is exactly what I saw.
+
+It also contradicts Phase 3, which asks explicitly to "y-sort by sprite baseline".
+
+So `decor`, `building` and `entity` share a single sort rank and **baseline alone**
+decides their order. `ground` and `ground_overlay` still sit below the band and
+`overhang` still sits above it, which is what the rest of the ordering is for:
+smoke and the windmill's sails ride over everything, tiles stay underneath.
+Reading the rule as three bands rather than six strata is what makes it do the
+thing it is obviously for.
