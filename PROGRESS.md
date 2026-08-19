@@ -5,7 +5,7 @@
 | 0 | scaffold | done | window opens, validate_scene 312/312 | `renders/phase00.png` |
 | 1 | sunny palette and ground tiles | done | curved path + pond with a bay, 0 hard seams | `renders/phase01_tiles.png` |
 | 2 | terrain, roads and the square | done | 3600 tiles 0 mismatches, flood fill 2346/2346 | `renders/phase02_terrain.png` |
-| 3 | buildings | pending | | |
+| 3 | buildings | done | 20/20 on exact rects, doors walkable and connected | `renders/phase03_buildings.png` |
 | 4 | the player | pending | | |
 | 5 | villagers | pending | | |
 | 6 | the wizard and the dojo masters | pending | | |
@@ -85,3 +85,39 @@
   all 3600 positions and maps each answer back to a terrain character.
   **0 mismatches, per-character counts identical, flood fill from the well
   reaches 2346 of 2346 walkable tiles.**
+
+## Phase 3 — buildings
+
+All 20 structures placed on their exact supplied footprints, sprites planted by
+baseline (bottom-centre on the footprint's front edge) so walls line up with the
+1-tile inset collider and roofs rise above it. Shadows under each, y-sorted by
+baseline. No door moved.
+
+Two structures needed special handling:
+
+- **The graveyard has no sprite** — it is a fenced yard, so it is drawn as a low
+  stone wall around its rect with a gate on the south side facing the chapel.
+  The wall art is a horizontal run, so the east and west sides use a rotated
+  copy; using the horizontal art on all four sides read as loose grey dashes.
+  The interior stays walkable, which is what "a fenced yard, not a collider"
+  means.
+- **The demon door** is cropped to just its arch. Each state sprite is 549px
+  wide because it includes both flanking braziers, and the door's footprint is
+  only 4 tiles, so fitting the whole composite left the arch ~60px across — an
+  unreadable slab in the forest. Cropped to the arch it fills its 4 tiles and
+  reads as intended, and the braziers are drawn back at their own listed tiles.
+
+Fixed two slicing bugs found by looking at the render rather than the data:
+
+- The gridline detector was blanking **any** dark row or column that spanned a
+  sheet, with no thickness limit. That erased the demon door's dark arch
+  interior (a 40px column) and the dojo hall's roof (a 23px row). A real grid
+  line is 1-3px, so the detector now requires a run of at most 4px. The dojo
+  hall gained its whole roof back and went from 280px tall to 435px.
+- The dojo sheet's row 0 was consequently mis-identified; corrected to
+  hall / pagoda, then wall / torii / bamboo fence, then the yard and garden.
+
+CHECK: `validate_scene.py` 312/312 — every structure on its exact rect, every
+door tile walkable and connected to the square by flood fill, nothing overlapping
+water, road or another footprint. `tools/verify_placement.py` draws every
+footprint, collider and door over the map for visual confirmation.

@@ -1020,7 +1020,7 @@
    ],
    "size": [
     256,
-    110
+    171
    ],
    "layer": "building",
    "interact": null
@@ -1048,7 +1048,7 @@
    ],
    "size": [
     160,
-    152
+    236
    ],
    "layer": "building",
    "interact": null
@@ -1057,8 +1057,8 @@
    "id": "demon_door",
    "kind": "building",
    "asset": "demon_door",
-   "sprite": "demon_door/dormant",
-   "path": "demon_door/dormant.png",
+   "sprite": "demon_door/door_dormant",
+   "path": "demon_door/door_dormant.png",
    "tile_x": 6.5,
    "tile_y": 22,
    "footprint": [
@@ -1079,7 +1079,7 @@
    ],
    "size": [
     128,
-    84
+    129
    ],
    "layer": "building",
    "interact": "demon_door"

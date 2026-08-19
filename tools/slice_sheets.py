@@ -91,9 +91,24 @@ SHEETS = [
         "path": "village_assets/props/demon_door_states.png",
         "mode": "grid", "rows": 2, "cols": 2,
         "names": [["dormant", "awake"], ["speaking", "open"]],
-        # The lit brazier is worth having on its own: placements.json puts one
-        # at (4,22) and (9,22) flanking the door.
-        "subcrops": {"awake": {"brazier": [0, 250, 105, 110]}},
+        # Two sets of subcrops here.
+        #
+        # 1. The brazier on its own: placements.json puts one at (4,22) and
+        #    (9,22) flanking the door, and the props sheet has none (G08).
+        # 2. The door WITHOUT its braziers. Each state sprite is 549x360 because
+        #    it includes both braziers, and the door's footprint is only 4 tiles
+        #    wide, so scaling the whole composite to fit leaves the arch about
+        #    60px across - an unreadable grey slab in the forest. Cropping to
+        #    just the arch lets the door itself fill those 4 tiles and read as
+        #    the imposing thing it is meant to be. The braziers are drawn back
+        #    in at their own listed tiles.
+        "subcrops": {
+            "awake": {"brazier": [0, 250, 105, 110],
+                      "door_awake": [100, 0, 350, 360]},
+            "dormant": {"door_dormant": [100, 0, 350, 360]},
+            "speaking": {"door_speaking": [100, 0, 350, 360]},
+            "open": {"door_open": [100, 0, 350, 363]},
+        },
     },
     {
         "id": "villagers", "category": "characters",
@@ -131,7 +146,6 @@ SHEETS = [
         # fuses them and the dummy, rack and mat stop existing separately.
         "mode": "auto", "pad": 0, "min_area": 120, "merge": False,
         "names": [
-            ["wall_long", "pagoda_roof"],
             ["dojo_hall", "pagoda"],
             ["stone_wall", "torii_gate", "bamboo_fence"],
             ["sand_yard", "stone_lantern_a", "stone_lantern_b", "bamboo_cluster",

@@ -6,7 +6,7 @@
   2,
   2
  ],
- "count": 5,
+ "count": 9,
  "key": {
   "predicate": "R>110 and B>110 and G<R-35 and G<B-35",
   "erode_px": 1,
@@ -28,7 +28,25 @@
     274,
     360
    ],
-   "opaque_px": 60614
+   "opaque_px": 123670
+  },
+  {
+   "name": "door_dormant",
+   "row": 0,
+   "col": 0,
+   "file": "demon_door/door_dormant.png",
+   "crop": [
+    169,
+    12,
+    350,
+    354
+   ],
+   "baseline": [
+    175,
+    354
+   ],
+   "opaque_px": 109451,
+   "derived_from": "dormant"
   },
   {
    "name": "awake",
@@ -45,7 +63,7 @@
     274,
     360
    ],
-   "opaque_px": 98181
+   "opaque_px": 127880
   },
   {
    "name": "brazier",
@@ -66,6 +84,24 @@
    "derived_from": "awake"
   },
   {
+   "name": "door_awake",
+   "row": 0,
+   "col": 1,
+   "file": "demon_door/door_awake.png",
+   "crop": [
+    857,
+    12,
+    350,
+    354
+   ],
+   "baseline": [
+    175,
+    354
+   ],
+   "opaque_px": 109432,
+   "derived_from": "awake"
+  },
+  {
    "name": "speaking",
    "row": 1,
    "col": 0,
@@ -80,7 +116,25 @@
     275,
     360
    ],
-   "opaque_px": 60540
+   "opaque_px": 123068
+  },
+  {
+   "name": "door_speaking",
+   "row": 1,
+   "col": 0,
+   "file": "demon_door/door_speaking.png",
+   "crop": [
+    169,
+    396,
+    350,
+    352
+   ],
+   "baseline": [
+    175,
+    352
+   ],
+   "opaque_px": 108525,
+   "derived_from": "speaking"
   },
   {
    "name": "open",
@@ -97,7 +151,25 @@
     275,
     363
    ],
-   "opaque_px": 97809
+   "opaque_px": 127880
+  },
+  {
+   "name": "door_open",
+   "row": 1,
+   "col": 1,
+   "file": "demon_door/door_open.png",
+   "crop": [
+    857,
+    396,
+    350,
+    363
+   ],
+   "baseline": [
+    175,
+    363
+   ],
+   "opaque_px": 109959,
+   "derived_from": "open"
   }
  ]
 }

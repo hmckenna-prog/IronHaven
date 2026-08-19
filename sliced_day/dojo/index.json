@@ -4,11 +4,10 @@
  "mode": "auto",
  "rows": [
   2,
-  2,
   3,
   8
  ],
- "count": 21,
+ "count": 19,
  "key": {
   "predicate": "R>110 and B>110 and G<R-35 and G<B-35",
   "erode_px": 1,
@@ -16,76 +15,42 @@
  },
  "cells": [
   {
-   "name": "wall_long",
-   "row": 0,
-   "col": 0,
-   "file": "dojo/wall_long.png",
-   "crop": [
-    46,
-    18,
-    603,
-    130
-   ],
-   "baseline": [
-    301,
-    130
-   ],
-   "opaque_px": 61991
-  },
-  {
-   "name": "pagoda_roof",
-   "row": 0,
-   "col": 1,
-   "file": "dojo/pagoda_roof.png",
-   "crop": [
-    746,
-    22,
-    213,
-    126
-   ],
-   "baseline": [
-    106,
-    126
-   ],
-   "opaque_px": 7116
-  },
-  {
    "name": "dojo_hall",
-   "row": 1,
+   "row": 0,
    "col": 0,
    "file": "dojo/dojo_hall.png",
    "crop": [
     23,
-    173,
+    18,
     650,
-    280
+    435
    ],
    "baseline": [
     325,
-    280
+    435
    ],
-   "opaque_px": 150572
+   "opaque_px": 227532
   },
   {
    "name": "pagoda",
-   "row": 1,
+   "row": 0,
    "col": 1,
    "file": "dojo/pagoda.png",
    "crop": [
     709,
-    173,
+    22,
     288,
-    273
+    424
    ],
    "baseline": [
     144,
-    273
+    424
    ],
-   "opaque_px": 50845
+   "opaque_px": 63854
   },
   {
    "name": "stone_wall",
-   "row": 2,
+   "row": 1,
    "col": 0,
    "file": "dojo/stone_wall.png",
    "crop": [
@@ -102,7 +67,7 @@
   },
   {
    "name": "torii_gate",
-   "row": 2,
+   "row": 1,
    "col": 1,
    "file": "dojo/torii_gate.png",
    "crop": [
@@ -119,7 +84,7 @@
   },
   {
    "name": "bamboo_fence",
-   "row": 2,
+   "row": 1,
    "col": 2,
    "file": "dojo/bamboo_fence.png",
    "crop": [
@@ -136,7 +101,7 @@
   },
   {
    "name": "sand_yard",
-   "row": 3,
+   "row": 2,
    "col": 0,
    "file": "dojo/sand_yard.png",
    "crop": [
@@ -153,7 +118,7 @@
   },
   {
    "name": "practice_dummy",
-   "row": 3,
+   "row": 2,
    "col": 0,
    "file": "dojo/practice_dummy.png",
    "crop": [
@@ -171,7 +136,7 @@
   },
   {
    "name": "training_mat",
-   "row": 3,
+   "row": 2,
    "col": 0,
    "file": "dojo/training_mat.png",
    "crop": [
@@ -189,7 +154,7 @@
   },
   {
    "name": "weapon_rack",
-   "row": 3,
+   "row": 2,
    "col": 0,
    "file": "dojo/weapon_rack.png",
    "crop": [
@@ -207,7 +172,7 @@
   },
   {
    "name": "stone_lantern_a",
-   "row": 3,
+   "row": 2,
    "col": 1,
    "file": "dojo/stone_lantern_a.png",
    "crop": [
@@ -224,7 +189,7 @@
   },
   {
    "name": "stone_lantern_b",
-   "row": 3,
+   "row": 2,
    "col": 2,
    "file": "dojo/stone_lantern_b.png",
    "crop": [
@@ -241,7 +206,7 @@
   },
   {
    "name": "bamboo_cluster",
-   "row": 3,
+   "row": 2,
    "col": 3,
    "file": "dojo/bamboo_cluster.png",
    "crop": [
@@ -258,7 +223,7 @@
   },
   {
    "name": "stone_lantern",
-   "row": 3,
+   "row": 2,
    "col": 4,
    "file": "dojo/stone_lantern.png",
    "crop": [
@@ -275,7 +240,7 @@
   },
   {
    "name": "koi_garden",
-   "row": 3,
+   "row": 2,
    "col": 5,
    "file": "dojo/koi_garden.png",
    "crop": [
@@ -292,7 +257,7 @@
   },
   {
    "name": "footbridge",
-   "row": 3,
+   "row": 2,
    "col": 5,
    "file": "dojo/footbridge.png",
    "crop": [
@@ -310,7 +275,7 @@
   },
   {
    "name": "koi_pond",
-   "row": 3,
+   "row": 2,
    "col": 5,
    "file": "dojo/koi_pond.png",
    "crop": [
@@ -328,7 +293,7 @@
   },
   {
    "name": "pine_twisted",
-   "row": 3,
+   "row": 2,
    "col": 5,
    "file": "dojo/pine_twisted.png",
    "crop": [
@@ -346,7 +311,7 @@
   },
   {
    "name": "banner",
-   "row": 3,
+   "row": 2,
    "col": 6,
    "file": "dojo/banner.png",
    "crop": [
@@ -363,7 +328,7 @@
   },
   {
    "name": "temple_bell",
-   "row": 3,
+   "row": 2,
    "col": 7,
    "file": "dojo/temple_bell.png",
    "crop": [

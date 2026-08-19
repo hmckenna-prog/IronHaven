@@ -50,7 +50,7 @@ BUILDING_SPRITE = {
     "barn": "buildings/barn",
     "dojo_hall": "dojo/dojo_hall",
     "dojo_pagoda": "dojo/pagoda",
-    "demon_door": "demon_door/dormant",
+    "demon_door": "demon_door/door_dormant",
 }
 
 # props / fauna whose placements name differs from the sliced sprite name, or

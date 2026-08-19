@@ -54,17 +54,40 @@ def erode_alpha(bg, passes=1):
     return bg
 
 
-def gridline_mask(rgb, bg, dark_max=130, span=0.80):
-    """Rows/columns that are almost entirely dark and non-key: the thin dark
-    grid lines a few sheets use instead of a magenta gutter. Returned as a mask
-    so callers can fold them into the background."""
+def _thin_runs(idx, max_thickness):
+    """Keep only indices that belong to a consecutive run no thicker than
+    `max_thickness`."""
+    keep = []
+    run = []
+    for i in list(idx) + [None]:
+        if run and i is not None and i == run[-1] + 1:
+            run.append(i)
+            continue
+        if run and len(run) <= max_thickness:
+            keep.extend(run)
+        run = [] if i is None else [i]
+    return keep
+
+
+def gridline_mask(rgb, bg, dark_max=130, span=0.90, max_thickness=4):
+    """Rows/columns that are a thin dark line right across the sheet: the grid
+    some sheets use instead of a magenta gutter.
+
+    The thickness limit is load-bearing. Without it this also catches any dark
+    band that happens to run the full width or height of a sheet - the demon
+    door's dark arch interior is a 40px-wide column of near-black, and the dojo
+    hall's roof is a 23px-tall row - and blanking those erases half the sprite.
+    A real grid line is one to three pixels.
+    """
     darkish = rgb.max(axis=2) < dark_max
     cand = darkish & (~bg)
     out = np.zeros(bg.shape, dtype=bool)
-    rows = np.where(cand.mean(axis=1) > span)[0]
-    cols = np.where(cand.mean(axis=0) > span)[0]
-    out[rows, :] = True
-    out[:, cols] = True
+    rows = _thin_runs(np.where(cand.mean(axis=1) > span)[0], max_thickness)
+    cols = _thin_runs(np.where(cand.mean(axis=0) > span)[0], max_thickness)
+    if rows:
+        out[rows, :] = True
+    if cols:
+        out[:, cols] = True
     return out
 
 
