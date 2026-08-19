@@ -9,7 +9,7 @@
 | 4 | the player | **done - PLAYABLE** | reaches square + bridge, 19 colliders 0 breaches | `renders/phase04_walk.gif` |
 | 5 | villagers | done | 26 in motion, 130/130 legs walkable, 0 breaches | `renders/phase05_villagers.gif` |
 | 6 | the wizard and the dojo masters | done | all 5 conversations run, door cycles 4 states | `renders/phase06_*.png` |
-| 7 | animals, plots and props | pending | | |
+| 7 | animals, plots and props | done | 96 props + 40 animals on their tiles, 0 escapes in 45s | `renders/phase07_props.png` |
 | 8 | ambient life | pending | | |
 | 9 | polish and report | pending | | |
 
@@ -244,3 +244,34 @@ CHECK `tools/verify_notables.py`: all five conversations run first line to last,
 every master in the compound and reachable and separately approachable, only the
 Wild One moves, and the door cycles dormant → awake → speaking → open with all
 four states rendering and the question actually gating the opening. **PASS.**
+
+## Phase 7 — animals, plots and props
+
+All 96 props and all 40 animals at the tiles `placements.json` gives them. The
+well dead centre of the square, four stalls facing inward, crates and barrels and
+benches, notice board and signpost, lantern posts down the main roads, braziers
+and torch posts on the demon door trail, the dojo's stone lanterns and training
+kit, anvil and bellows and woodpile at the forge, hay cart and haystack and
+troughs, laundry lines, flower planters, beehives, gravestones behind the chapel,
+and ground detail heavier at the forest edge.
+
+The four pens are fenced from their supplied rects with the fence type the prompt
+specifies — split-rail for the pasture and paddock, picket for the smaller runs —
+each with a gate. A rotated fence sprite at full width read as a **ladder**, so
+the north-south runs are slimmed to half a tile, which reads as a fence line seen
+along its length. Same fix applied to the graveyard wall.
+
+Animal behaviour is per the supplied `behavior` field. Livestock are **clamped**
+to their pen rect every frame rather than merely steered toward it — steering
+alone lets an animal drift a pixel outside on a diagonal, and the check here is
+absolute. Ducks and fish are clamped to the pond ellipse, birds hold their roof
+ridge with a small hop, butterflies drift over the flower beds, dogs and cats
+roam the paths respecting the collision grid. The 2-frame pairs the sheet supplies
+outright — sheep grazing, hens pecking, dogs sitting and standing — are used as
+real animation.
+
+CHECK `tools/verify_props.py`: 96/96 props and 40/40 animals on their listed
+tiles; no prop collider on a doorway or the tile in front of one and every door
+tile still walkable; over **45 simulated seconds, 0 livestock outside a pen, 0
+swimmers out of the water, 0 birds off their roofs**; all four pens fenced with
+exactly the expected segment count and a gate each. **PASS.**

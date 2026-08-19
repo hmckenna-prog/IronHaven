@@ -73,7 +73,11 @@ class Buildings(object):
         if wall_h is None:
             return out
         import pygame
+        # slimmed, for the same reason as the pen fences in game/props.py: a
+        # rotated wall run at full width reads as a ladder rather than a wall
         wall_v = pygame.transform.rotate(wall_h, 90)
+        wall_v = pygame.transform.scale(
+            wall_v, (max(4, int(t * 0.55)), int(t * 1.02)))
         gate_x = (x0 + x1) // 2
 
         def seg(x, y, img, tag):
