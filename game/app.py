@@ -7,7 +7,7 @@ import random
 
 import pygame
 
-from . import config
+from . import config, fonts
 from .assets import Assets
 from .camera import Camera
 from .scene import Scene
@@ -22,8 +22,8 @@ class App(object):
         flags = 0
         self.screen = pygame.display.set_mode((config.SCREEN_W, config.SCREEN_H), flags)
         self.clock = pygame.time.Clock()
-        self.font = pygame.font.SysFont("menlo,monaco,consolas,monospace", 12)
-        self.big = pygame.font.SysFont("georgia,times,serif", 20, bold=True)
+        self.font = fonts.font("hud")
+        self.big = fonts.font("title")
 
         self.scene = Scene()
         self.assets = Assets()
@@ -90,6 +90,29 @@ class App(object):
         for s in self.systems:
             if hasattr(s, "draw"):
                 s.draw(self.screen)
+
+    # ------------------------------------------------------------------
+    async def run_async(self):
+        """The browser loop.
+
+        A browser build cannot spin a blocking `while` loop: the tab has one
+        thread and never yields, so the page locks up and nothing is ever
+        painted. pygbag's contract is to await once per frame, which hands
+        control back to the event loop to actually present the canvas and
+        deliver input. Everything else - update, draw, the whole system list -
+        is exactly the desktop path.
+        """
+        import asyncio
+        dt = 1.0 / config.FPS
+        while self.running:
+            self.handle_events()
+            self.update(dt)
+            self.draw()
+            pygame.display.flip()
+            self.clock.tick(config.FPS)
+            await asyncio.sleep(0)
+        pygame.quit()
+        return 0
 
     # ------------------------------------------------------------------
     def run(self):

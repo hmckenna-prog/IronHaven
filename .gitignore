@@ -19,3 +19,6 @@ tools/__pycache__/
 .env
 .env.*
 !.env.example
+
+# web build output - regenerate with tools/build_web.py
+build/

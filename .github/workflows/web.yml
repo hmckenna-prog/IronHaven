@@ -1,0 +1,78 @@
+# Build the browser version with pygbag and publish it to GitHub Pages.
+#
+# Enable it once, by hand: repo Settings -> Pages -> Source: "GitHub Actions".
+# After that every push to main that touches the game, its art or its data
+# republishes the playable build at
+#   https://hmckenna-prog.github.io/IronHaven/
+name: web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "game/**"
+      - "tools/**"
+      - "data/**"
+      - "style/**"
+      - "village_assets/**"
+      - ".github/workflows/web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pygame Pillow numpy pygbag
+
+      # sliced/ and the generated tiles are gitignored, so the art pipeline is
+      # re-run from the nine source sheets on every build. That also means CI
+      # proves the pipeline still works from a clean checkout.
+      - name: Build the art and the scene
+        run: |
+          python tools/slice_sheets.py --report
+          python tools/make_tiles.py
+          python tools/make_trees.py
+          python tools/make_gorilla.py
+          python tools/daylight.py
+          python tools/build_scene.py
+
+      - name: Verify before publishing
+        run: |
+          python tools/validate_scene.py
+          python tools/verify_terrain.py
+          python tools/verify_key.py --strict
+          python tools/verify_walk.py
+          python tools/verify_notables.py
+
+      - name: Build the web bundle
+        run: python tools/build_web.py --no-serve
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web/build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

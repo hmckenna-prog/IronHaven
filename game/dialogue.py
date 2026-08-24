@@ -5,7 +5,7 @@ conversation is open so you cannot walk away mid-sentence.
 """
 import pygame
 
-from . import config
+from . import config, fonts
 
 BOX_H = 118
 PAD = 12
@@ -25,9 +25,9 @@ class Dialogue(object):
         self.index = 0
         self.portrait = None
         self.reveal = 0.0
-        self.font = pygame.font.SysFont("georgia,times,serif", 15)
-        self.name_font = pygame.font.SysFont("georgia,times,serif", 15, bold=True)
-        self.hint_font = pygame.font.SysFont("menlo,monospace", 10)
+        self.font = fonts.font("dialogue")
+        self.name_font = fonts.font("speaker")
+        self.hint_font = fonts.font("hint")
         self.on_close = None
         self.on_advance = None
 

@@ -8,7 +8,7 @@ import math
 
 import pygame
 
-from . import config
+from . import config, fonts
 
 
 class Interactables(object):
@@ -16,7 +16,7 @@ class Interactables(object):
         self.app = app
         self.items = []
         self.candidate = None
-        self.font = pygame.font.SysFont("georgia,times,serif", 12, bold=True)
+        self.font = fonts.font("label")
 
     def register(self, ident, tile_x, tile_y, label, on_interact,
                  radius=None, height=40):

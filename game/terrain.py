@@ -22,6 +22,10 @@ BASE_TILE = {
 WATER_FRAMES = 4
 WATER_FPS = 4.0
 
+# Surfaces whose base tile animates. Everything else is static and can be baked
+# into one big surface once, at load.
+ANIMATED = ("water", "water_deep", "stepping_stone")
+
 
 class Terrain(object):
     def __init__(self, app):
@@ -30,6 +34,7 @@ class Terrain(object):
         self.assets = app.assets
         self.auto = Autotiler(app.scene, app.assets)
         self._cobble_alt = {}
+        self.baked = None
 
     def water_tile(self, surf, x, y, frame):
         if surf == "water_deep":
@@ -81,6 +86,46 @@ class Terrain(object):
         name = BASE_TILE.get(surf)
         return self.assets.tile(name) if name else None
 
+    # ------------------------------------------------------------------
+    def bake(self):
+        """Compose every static ground tile and autotile overlay into one
+        full-map surface, once.
+
+        A frame was issuing ~627 base-tile blits plus ~218 overlay blits, none of
+        which ever change. Baking them leaves one clipped blit per frame, which is
+        what makes a WebAssembly build viable - per-blit overhead through Python
+        is the thing that would sink it - and it costs nothing on the desktop
+        either.
+
+        Tiles whose base animates (water, deep water, stepping stones) are left
+        transparent here and drawn per frame *underneath* this surface, so their
+        static overlays - the grass shoreline creeping over the water - still come
+        from the bake and land on top of the moving water.
+        """
+        import pygame
+        t = self.scene.tile
+        w, h = self.scene.pixel_bounds()
+        baked = pygame.Surface((w, h), pygame.SRCALPHA)
+        blit = baked.blit
+        n_base = n_ov = 0
+        for y in range(self.scene.h):
+            for x in range(self.scene.w):
+                s = self.scene.surface_for_render(x, y)
+                px, py = x * t, y * t
+                if s not in ANIMATED:
+                    base = self.base_for(s, x, y, 0)
+                    if base is not None:
+                        blit(base, (px, py))
+                        n_base += 1
+                for nsurf, piece in self.auto.pieces_for(x, y):
+                    ov = self.auto.overlay(nsurf, piece, x, y)
+                    if ov is not None:
+                        blit(ov, (px, py))
+                        n_ov += 1
+        self.baked = baked
+        return n_base, n_ov
+
+    # ------------------------------------------------------------------
     def draw(self, surf_target):
         cam = self.app.camera
         t = self.scene.tile
@@ -88,15 +133,35 @@ class Terrain(object):
         x0, y0, x1, y1 = cam.visible_tiles()
         ox, oy = cam.ox, cam.oy
         blit = surf_target.blit
+
+        if self.baked is None:
+            # unbaked path, kept so the tile pipeline stays testable per tile
+            for y in range(y0, y1 + 1):
+                sy = y * t - oy
+                for x in range(x0, x1 + 1):
+                    sx = x * t - ox
+                    s = self.scene.surface_for_render(x, y)
+                    base = self.base_for(s, x, y, frame)
+                    if base is not None:
+                        blit(base, (sx, sy))
+                    for nsurf, piece in self.auto.pieces_for(x, y):
+                        ov = self.auto.overlay(nsurf, piece, x, y)
+                        if ov is not None:
+                            blit(ov, (sx, sy))
+            return
+
+        # animated bases first, only where the map actually has them
         for y in range(y0, y1 + 1):
             sy = y * t - oy
             for x in range(x0, x1 + 1):
-                sx = x * t - ox
                 s = self.scene.surface_for_render(x, y)
+                if s not in ANIMATED:
+                    continue
                 base = self.base_for(s, x, y, frame)
                 if base is not None:
-                    blit(base, (sx, sy))
-                for nsurf, piece in self.auto.pieces_for(x, y):
-                    ov = self.auto.overlay(nsurf, piece, x, y)
-                    if ov is not None:
-                        blit(ov, (sx, sy))
+                    blit(base, (x * t - ox, sy))
+
+        # then the whole static ground in one clipped blit
+        import pygame
+        blit(self.baked, (0, 0),
+             area=pygame.Rect(ox, oy, config.SCREEN_W, config.SCREEN_H))

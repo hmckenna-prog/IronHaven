@@ -38,7 +38,8 @@ def main():
         config.SCREEN_W, config.SCREEN_H = saved
 
     t = app.scene.tile
-    font = pygame.font.SysFont("menlo,monospace", 11)
+    from game import fonts
+    font = fonts.font("hint")
     for b in app.scene.kind("building"):
         x0, y0, x1, y1 = b["footprint"]
         r = pygame.Rect(x0 * t, y0 * t, (x1 - x0 + 1) * t, (y1 - y0 + 1) * t)

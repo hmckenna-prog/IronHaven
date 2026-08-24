@@ -17,6 +17,8 @@ from .terrain import Terrain
 def build_world(app):
     app.terrain = Terrain(app)
     app.renderer = Renderer(app)
+    # bake the static ground now; see Terrain.bake for why
+    app.terrain.bake()
     app.dialogue = Dialogue(app)
     app.interact = Interactables(app)
 

@@ -375,3 +375,26 @@ box and centred, instead of sitting under a band of dead parchment (D17). That
 affected every NPC, not just him.
 
 **All ten tools pass** — `validate_scene` now 315 checks, 0 failed.
+
+## After Phase 9 — the browser build (pygbag)
+
+Compiles to WebAssembly and deploys as a static site. Three changes plus one
+optimisation (DECISIONS D19):
+
+- **`game/fonts.py`** — six `SysFont` calls would have rendered nothing in wasm.
+  Everything routes through pygame's bundled face now, which also makes text
+  identical on every platform.
+- **`App.run_async`** — awaits once per frame so the browser can paint.
+- **`Terrain.bake`** — the real de-risk. ~845 of a frame's ~1,054 blits were
+  static ground, now composed once into a single surface: **276 blits/frame,
+  1.34 ms native**, and verified pixel-identical (0 of 425,984 pixels differ).
+- **`tools/build_web.py`** — stages only what the game reads (1.9 MB, vs shipping
+  `.git` and the source sheets), builds a 3.6 MB deployable, serves on the LAN
+  address to dodge pygbag's localhost dev mode.
+- **`.github/workflows/web.yml`** — rebuilds the art from the nine sheets, runs
+  the verification suite, publishes to Pages only if it passes.
+
+**Verified:** build works, entry point correct, desktop unchanged, all ten tools
+pass. **Not verified:** I have never seen it render — the browser available here
+issues no requests at all to the pygame-web CDN. One run on a real browser is the
+next step. See D20.

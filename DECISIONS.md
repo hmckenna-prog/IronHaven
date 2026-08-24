@@ -348,3 +348,72 @@ Two things needed a second attempt inside the redraw:
 
 His "don't ask about the suit" line went with the jacket. It is about the tie now,
 which is the better joke anyway given it is the loudest thing he owns.
+
+## D19 — the web build: pygbag, and the three things it needed
+
+You picked pygbag over a Phaser rewrite, so the Python codebase stays and
+compiles to WebAssembly. Three changes were needed, plus one that was worth
+making anyway.
+
+**Fonts (`game/fonts.py`).** Six `SysFont` calls looked up faces installed on the
+host. WebAssembly has none, so in a browser build every one of them silently
+degrades and the game's text disappears. Everything now goes through
+`pygame.font.Font(None, size)` — pygame's own bundled face, present on the desktop
+and in a pygbag build alike. Side benefit: the text is now pixel-identical
+everywhere, which `"georgia,times,serif"` never was. The default face is already
+bold, so calling `set_bold` on it stacked a synthetic bold and everything came out
+shouted; emphasis is done with size instead.
+
+**An async loop (`App.run_async`).** A browser tab has one thread. A blocking
+`while` loop never yields, so the page locks and nothing is ever painted. The new
+path awaits once per frame; update, draw and the system list are otherwise
+identical to the desktop loop.
+
+**Baking the ground (`Terrain.bake`).** This was the real risk. A frame was
+issuing ~1,054 blits, ~845 of which were terrain tiles and autotile overlays that
+never change — and Python-level per-blit overhead through wasm is exactly what
+sinks a port like this. Composing the static ground into one full-map surface at
+load leaves **one clipped blit per frame**: ~276 blits/frame now, measured at
+1.34 ms/frame natively. Verified pixel-identical to the per-tile path (0 of
+425,984 pixels differ), and the per-tile path is kept so the tile pipeline stays
+testable. Worth doing regardless of platform.
+
+**Staging (`tools/build_web.py`).** pygbag bundles its whole app directory into
+one archive the browser downloads. Pointed at the repo root that would ship
+`.git` (61 MB), the nine source sheets (8 MB) and the capture GIFs (18 MB), none
+of which the game opens. It stages only `game/`, `sliced_day/`, `tiles/` and three
+data files — 1.9 MB, packing to a 1.86 MB apk.
+
+Two traps found by actually running it, both now written into the tool so nobody
+rediscovers them:
+
+- **pygbag scans the top-level `main.py` for imports** to decide which wasm
+  packages to fetch. The generated entry point imported pygame lazily inside
+  `main()`, so pygbag never fetched it and the game died on startup with
+  `module 'pygame' has no attribute 'init'` against a stub. A bare top-level
+  `import pygame` fixes it.
+- **pygbag's runtime turns on a "DEV MODE" when the page is served from
+  localhost**, and then looks for a local CDN mirror that a normal build does not
+  ship — so it hangs on "Loading, please wait ..." forever. The built page is
+  fine; the hostname triggers it. `build_web.py --serve` therefore binds to the
+  LAN address and prints that URL. GitHub Pages is a real domain, so it never
+  applies there.
+
+## D20 — what is verified about the web build, and what is not
+
+Verified: the build runs and produces a 3.6 MB deployable (850 files packed into a
+1.86 MB apk); the generated entry point is correct; the desktop game is unchanged
+and all ten tools still pass; the ground bake is pixel-identical; DEV MODE is off
+when served from a non-localhost host.
+
+**Not verified: I have not seen it render in a browser.** The embedded browser
+available here never issues a single request to `pygame-web.github.io` — the
+runtime's cross-origin loads do not happen in its sandbox, though a plain JS
+`fetch()` to the same URL returns 200. That is an environment limit, not a
+finding about the build.
+
+So the honest status is: **built and deployable, not yet seen running.** The one
+in-browser boot that got furthest did run the staged `main.py` and failed on the
+pygame-import bug above, which is now fixed — that is real evidence the packaging
+is right, but it is not the same as having watched the town appear. It needs one
+run on a real browser to confirm, which is the first thing to do with it.

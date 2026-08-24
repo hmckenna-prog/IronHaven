@@ -46,6 +46,32 @@ make play
 
 Interactables glow faintly when you are close enough to use them.
 
+## Play it in a browser
+
+The game also compiles to WebAssembly with [pygbag](https://pypi.org/project/pygbag/),
+so it runs as a static site with no server.
+
+```bash
+.venv/bin/pip install pygbag && .venv/bin/python tools/build_web.py
+```
+
+That stages only what the game reads (1.9 MB), builds a 3.6 MB deployable into
+`build/web/build/web/`, and serves it — **open the LAN URL it prints, not
+localhost**. pygbag's runtime switches into a dev mode on localhost and hangs on
+"Loading, please wait ..."; the built page is fine, the hostname is what trips it.
+First load pulls ~12 MB of CPython/pygame wasm from the pygame-web CDN, cached
+after that.
+
+Pushing to `main` publishes it automatically via
+[`.github/workflows/web.yml`](.github/workflows/web.yml) — enable it once under
+**Settings → Pages → Source: GitHub Actions**, and it lands at
+`https://hmckenna-prog.github.io/IronHaven/`. The workflow rebuilds the art from
+the nine source sheets and runs the verification suite before it publishes, so a
+broken build never goes live.
+
+Status: built and deployable, **not yet seen running in a browser** — see
+DECISIONS D20 for exactly what is and is not verified.
+
 ## Layout of the repo
 
 ```
